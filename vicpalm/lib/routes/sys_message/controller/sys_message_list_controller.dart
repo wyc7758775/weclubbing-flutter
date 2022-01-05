@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/group_name_change.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/services/sys_message_service.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
@@ -66,7 +65,7 @@ class SysMessageListController extends GetxController with SysMessageService {
       );
     }
 
-    return ApiClientResult<SubbranchListEntity>();
+    return ApiClientResult<void>(); // SubbranchListEntity
   }
 
   ///消息通知类型权限设置
@@ -95,6 +94,6 @@ class SysMessageListController extends GetxController with SysMessageService {
       );
     }
 
-    return ApiClientResult<SubbranchListEntity>();
+    return ApiClientResult<void>(); // SubbranchListEntity
   }
 }

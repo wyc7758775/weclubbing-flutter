@@ -1,31 +1,21 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/partner_details/pages/member_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/controller/sys_message_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/pages/sys_message_list_cell.dart';
-export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/button/button.dart';
-import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
-import 'package:weclubbing_design/widgets/loader/loader.dart';
-import 'package:weclubbing_design/widgets/popover/popover.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
-
 export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
+export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 
 @GetXRouteGetPage(
     name: SysMessagePageKeys.sysMsglistPage, binding: SysMessageListPageBinding)
@@ -103,6 +93,7 @@ class SysMessageListPage extends GetView<dynamic>
 
   /// 设置控制器
   final _sysMessageListController = Get.find<SysMessageListController>();
+
   @override
   Widget build(BuildContext context) {
     // _sysMessageListController.msgListAction(index: "1", limit: "20", permission: "0");
