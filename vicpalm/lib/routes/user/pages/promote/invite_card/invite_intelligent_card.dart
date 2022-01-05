@@ -56,15 +56,6 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
   /// 经纬度
   final lat = 0.0.obs, lng = 0.0.obs;
 
-  /// 边框
-  final _outlineInputBorder = const OutlineInputBorder(
-    gapPadding: 0,
-    // borderSide: BorderSide(
-    //   color: Colors.grey,
-    // ),
-    borderSide: BorderSide.none,
-  );
-
   /// 配置的分享视图
   List<Map<String, Object>> itemList = [];
 
@@ -126,151 +117,6 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
     ];
   }
 
-  /// 其他item
-  Widget otherItemView({
-    String img = "assets/images/card/tempCard/icon_manager-head.png",
-    String hint = "标签",
-    String hintText = "请输入",
-    bool isRequired = true,
-    bool isBorder = true,
-    Widget? right,
-    Function()? onTap,
-  }) {
-    return DSTouchable(
-      onPress: onTap,
-      child: Container(
-        height: 48,
-        padding: EdgeInsets.only(
-          left: context.wbSize.s12,
-          right: context.wbSize.s12,
-        ),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: isBorder
-                ? BorderSide(color: context.color_f1f2f5)
-                : BorderSide.none,
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Image.asset(
-                    img,
-                    width: 20,
-                    height: 20,
-                  ),
-                  SizedBox(
-                    width: context.wbSize.s12,
-                  ),
-                  Text(
-                    hint,
-                    style: context.t14,
-                  ),
-                  if (isRequired)
-                    Text(
-                      "*",
-                      style: context.t14.color_red(context),
-                    ),
-                ],
-              ),
-            ),
-            right ?? Container(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// 输入框item
-  Widget inputItemView({
-    String img = "assets/images/card/tempCard/icon_manager-head.png",
-    String hint = "标签",
-    String hintText = "请输入",
-    bool isRequired = true,
-    bool isBorder = true,
-    TextInputType? keyboardType,
-    List<TextInputFormatter>? inputFormatters,
-    int maxLines = 1,
-    TextEditingController? controller,
-  }) {
-    return Container(
-      height: 48,
-      padding: EdgeInsets.only(
-        left: context.wbSize.s12,
-        right: context.wbSize.s12,
-      ),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: isBorder
-              ? BorderSide(color: context.color_f1f2f5)
-              : BorderSide.none,
-        ),
-      ),
-      child: Row(
-        children: [
-          Image.asset(
-            img,
-            width: 20,
-            height: 20,
-          ),
-          SizedBox(
-            width: context.wbSize.s12,
-          ),
-          Text(
-            hint,
-            style: const TextStyle(),
-          ),
-          if (isRequired)
-            Text(
-              "*",
-              style: context.t14.color_red(context),
-            ),
-          const SizedBox(
-            width: 12,
-          ),
-          Expanded(
-            child: TextField(
-              controller: controller, //控制器
-              // style: TextStyle(
-              //   fontSize: 14,
-              //   color: Colors.black87,
-              // ), //文字大小、颜色
-              maxLines: maxLines, //最多多少行
-              minLines: 1, //最少多少行
-              textAlign: TextAlign.start,
-              textDirection: TextDirection.rtl,
-              keyboardType: keyboardType,
-              inputFormatters: inputFormatters,
-              decoration: InputDecoration(
-                hintTextDirection: TextDirection.rtl,
-                hintText: hintText,
-                hintStyle: context.t14.color_858c96(context),
-                fillColor: Colors.transparent, //背景颜色，必须结合filled: true,才有效
-                filled: true, //重点，必须设置为true，fillColor才有效
-                isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
-                contentPadding: const EdgeInsets.symmetric(
-                    // horizontal: 8,
-                    // vertical: 10,
-                    ), //内容内边距，影响高度
-                border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
-                focusedBorder: _outlineInputBorder,
-                enabledBorder: _outlineInputBorder,
-                disabledBorder: _outlineInputBorder,
-                focusedErrorBorder: _outlineInputBorder,
-                errorBorder: _outlineInputBorder,
-              ),
-              onChanged: (value) {
-                // _editController.addAddr = value;
-              },
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   /// 处理头像右边文字显示问题
   String handleAvatarShow() {
     String text = "(可替换)";
@@ -317,42 +163,20 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
   Widget addAddr() {
     return Column(
       children: [
-        Container(
-          height: 36,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: DSColors.red,
-              ),
+        InputItemFirst(
+          padding: EdgeInsets.zero,
+          isRequired: true,
+          left: Padding(
+            padding: EdgeInsets.only(right: context.wbSize.s12),
+            child: Image.asset(
+              "assets/images/card/tempCard/icon_manager-head.png",
+              width: 20,
+              height: 20,
             ),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Image.asset(
-                      "assets/images/card/tempCard/icon_manager-head.png",
-                      width: 20,
-                      height: 20,
-                    ),
-                    SizedBox(
-                      width: context.wbSize.s12,
-                    ),
-                    const Text(
-                      "地址定位",
-                      style: TextStyle(),
-                    ),
-                    Text(
-                      "*",
-                      style: context.t14.color_red(context),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          hint: "地址定位",
         ),
+
         SizedBox(
           height: context.wbSize.s12,
         ),
@@ -496,8 +320,17 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
 
   /// 处理头像
   Widget handleHeadImgView() {
-    return otherItemView(
+    return InputItemFirst(
+      left: Padding(
+        padding: EdgeInsets.only(right: context.wbSize.s12),
+        child: Image.asset(
+          "assets/images/card/tempCard/icon_manager-head.png",
+          width: 20,
+          height: 20,
+        ),
+      ),
       hint: "头像",
+      isRequired: true,
       right: Row(
         children: [
           Padding(
@@ -559,14 +392,75 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         ],
       ),
     );
+    // return otherItemView(
+    //   hint: "头像",
+    //   right: Row(
+    //     children: [
+    //       Padding(
+    //         padding: const EdgeInsets.only(left: 10),
+    //         child: Obx(() {
+    //           return Text(
+    //             handleAvatarShow(),
+    //             style: const TextStyle(
+    //               color: Colors.grey,
+    //             ),
+    //           );
+    //         }),
+    //       ),
+    //       RepaintBoundary(
+    //         child: DSTouchable(
+    //           onPress: () async {
+    //             AliyunController().pickerFile(
+    //               context: context,
+    //               max: 1,
+    //               fileType: FileType.image,
+    //               pickBack: (List<FileInfo> path) {
+    //                 if (path.isNotEmpty) {
+    //                   _controller.headImgOssInfo = path[0];
+    //                   if (path[0].state == 0 && path[0].url != null) {
+    //                     _controller.headImg = path[0].url!;
+    //                   }
+    //                 }
+    //               },
+    //             );
+    //           },
+    //           child: Obx(
+    //             () {
+    //               return _controller.headImg.isNotEmpty
+    //                   ? DSImage.network(
+    //                       _controller.headImg,
+    //                       width: 36,
+    //                       height: 36,
+    //                       fit: BoxFit.fill,
+    //                     )
+    //                   : Container(
+    //                       width: 36,
+    //                       height: 36,
+    //                       decoration: BoxDecoration(
+    //                         border: Border.all(
+    //                           color: DSColors.borderColor,
+    //                         ),
+    //                         borderRadius: BorderRadius.circular(5),
+    //                       ),
+    //                       child: Icon(
+    //                         Icons.crop_original,
+    //                         size: 20,
+    //                         color: DSColors.color_9E,
+    //                       ),
+    //                     );
+    //             },
+    //           ),
+    //         ),
+    //       ),
+    //     ],
+    //   ),
+    // );
   }
 
   /// 处理行业分类
   Widget handleCategoryView() {
-    return otherItemView(
-      hint: "行业分类",
-      isBorder: false,
-      onTap: () {
+    return DSTouchable(
+      onPress: () {
         Get.toNamed<dynamic>(GoodsManagePageKeys.businessIndustry)!
             .then((dynamic value) {
           if (value != null) {
@@ -574,35 +468,87 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
           }
         });
       },
-      right: Row(
-        children: [
-          Obx(() {
-            return Text(
-              _controller.category.name ?? "",
-              style: context.t14,
-            );
-          }),
-          Icon(
-            Icons.arrow_forward_ios,
-            size: 15,
-            color: context.color_858c96,
+      child: InputItemFirst(
+        left: Padding(
+          padding: EdgeInsets.only(right: context.wbSize.s12),
+          child: Image.asset(
+            "assets/images/card/tempCard/icon_manager-head.png",
+            width: 20,
+            height: 20,
           ),
-        ],
+        ),
+        hint: "行业分类",
+        isRequired: true,
+        right: Row(
+          children: [
+            Obx(() {
+              return Text(
+                _controller.category.name ?? "",
+                style: context.t14,
+              );
+            }),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+              color: context.color_858c96,
+            ),
+          ],
+        ),
       ),
     );
+    // return otherItemView(
+    //   hint: "行业分类",
+    //   isBorder: false,
+    //   onTap: () {
+    //     Get.toNamed<dynamic>(GoodsManagePageKeys.businessIndustry)!
+    //         .then((dynamic value) {
+    //       if (value != null) {
+    //         _controller.category = value as TagTreeSubsSubs;
+    //       }
+    //     });
+    //   },
+    //   right: Row(
+    //     children: [
+    //       Obx(() {
+    //         return Text(
+    //           _controller.category.name ?? "",
+    //           style: context.t14,
+    //         );
+    //       }),
+    //       Icon(
+    //         Icons.arrow_forward_ios,
+    //         size: 15,
+    //         color: context.color_858c96,
+    //       ),
+    //     ],
+    //   ),
+    // );
   }
 
   /// 处理基础item
   Widget handleBaseItemView() {
+    TextStyle style = context.t15.color_27292b(context);
+    TextStyle hintStyle = context.t15.color_dadee2(context);
+
     List<Widget> viewList = List.generate(
       itemList.length,
       (index) {
         return InputItemFirst.input(
+          left: Padding(
+            padding: EdgeInsets.only(right: context.wbSize.s12),
+            child: Image.asset(
+              "assets/images/card/tempCard/icon_manager-head.png",
+              width: 20,
+              height: 20,
+            ),
+          ),
           hint: itemList[index]["hint"] as String,
           hintText: itemList[index]["hintText"] as String,
           isRequired: itemList[index]["isRequired"] as bool,
           controller: itemList[index]["controller"] as TextEditingController,
           keyboardType: itemList[index]["keyboardType"] as TextInputType,
+          style: style,
+          hintStyle: hintStyle,
         );
       },
     );

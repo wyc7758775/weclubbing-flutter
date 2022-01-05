@@ -2,20 +2,25 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_invite_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_share_item_common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:logger/logger.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_card_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -35,6 +40,9 @@ class InviteCardPage extends StatefulWidget {
 }
 
 class _InviteCardPageState extends State<InviteCardPage> {
+  /// 分享控制器
+  final _shareController = Get.find<ShareController>();
+
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
@@ -44,28 +52,29 @@ class _InviteCardPageState extends State<InviteCardPage> {
   /// 截图key
   GlobalKey repaint = GlobalKey();
 
-  /// 配置的分享视图
-  final shareList = [
-    {
-      "text": "微信",
-      "icon": CardCommon.wxIcon,
-    },
-    {
-      "text": "海报",
-      "icon": CardCommon.pyqIcon,
-    },
-    {
-      "text": "下载",
-      "icon": CardCommon.hpIcon,
-    },
-    {
-      "text": "一键邀请",
-      "icon": CardCommon.wxIcon,
-    },
-  ];
+  /// 分享参数
+  final _shareCallback = ShareCallbackEntity().obs;
+
+  @override
+  void initState() {
+    super.initState();
+    // _shareController.getShareParams(
+    //   model: ShareInviteEntity(
+    //     role: role,
+    //     userId: _userController.userId,
+    //     merchantCode: widget.data.merchantCode,
+    //     clerkCode: _userController.userInfo.code,
+    //   ),
+    //   path: SharePath.mini,
+    //   type: ShareType.invite,
+    //   callBack: (ShareCallbackEntity result) {
+    //     _shareCallback(result);
+    //   },
+    // );
+  }
 
   /// 点击事件
-  Future<void> click() async {
+  Future<void> click(int index) async {
     try {
       RenderRepaintBoundary boundary =
           repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
@@ -73,10 +82,20 @@ class _InviteCardPageState extends State<InviteCardPage> {
       final byteData = await image.toByteData(format: ImageByteFormat.png);
       if (byteData != null) {
         Uint8List pngBytes = byteData.buffer.asUint8List();
-        await ImageGallerySaver.saveImage(pngBytes);
-        DSToast.show(
-          text: '海报已保存到相册',
-        );
+
+        if (index == 0) {
+          /// 会话
+          // ShareUtil().shareImage(source: pngBytes);
+        } else if (index == 1) {
+          /// 海报
+          ShareUtil().shareImage(source: pngBytes, scene: WXScene.SESSION);
+        } else if (index == 2) {
+          /// 朋友圈
+          ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
+        } else if (index == 3) {
+          Navigator.pop(context);
+          Get.toNamed<dynamic>(UserPageKeys.inviteIntelligentCard);
+        }
       }
     } catch (e) {
       Logger().i(e.toString());
@@ -91,134 +110,16 @@ class _InviteCardPageState extends State<InviteCardPage> {
     }
   }
 
-  /// 分享视图
-  void shareView() {
-    showModalBottomSheet<Widget>(
-      context: context,
-      isScrollControlled: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      builder: (BuildContext context) {
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).padding.bottom,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  height: 48,
-                  color: Colors.transparent,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        width: 48,
-                        height: 48,
-                        color: Colors.transparent,
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.transparent,
-                        ),
-                      ),
-                      const Text("分享至"),
-                      DSTouchable(
-                        onPress: () async {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          width: 48,
-                          height: 48,
-                          color: Colors.transparent,
-                          child: Icon(
-                            Icons.close,
-                            color: DSColors.black,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // GridView.builder(
-                //   shrinkWrap: true,
-                //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                //     crossAxisCount: 4,
-                //     // crossAxisSpacing: 20,
-                //     // mainAxisSpacing: context.wbSize.s12,
-                //     // childAspectRatio: 1.5,
-                //   ),
-                //   itemBuilder: (BuildContext context, int index) {
-                //     return DSTouchable(
-                //       onPress: () {},
-                //       child: Container(
-                //         color: Colors.orange,
-                //         child: Column(
-                //           mainAxisAlignment: MainAxisAlignment.center,
-                //           children: [
-                //             DSImage.asset(
-                //               shareList[index]["icon"] as String,
-                //               width: 30,
-                //               height: 30,
-                //             ),
-                //             SizedBox(
-                //               height: context.wbSize.s4,
-                //             ),
-                //             Text(
-                //               shareList[index]["text"] as String,
-                //               overflow: TextOverflow.ellipsis,
-                //               style: context.t14,
-                //             ),
-                //           ],
-                //         ),
-                //       ),
-                //     );
-                //   },
-                //   itemCount: shareList.length,
-                // ),
-                GridView.custom(
-                  shrinkWrap: true,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4,
-                  ),
-                  childrenDelegate: SliverChildBuilderDelegate(
-                    (
-                      context,
-                      index,
-                    ) {
-                      return DSTouchable(
-                        onPress: () {
-                          handleTap(index: index);
-                        },
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            DSImage.asset(
-                              shareList[index]["icon"] as String,
-                              width: 30,
-                              height: 30,
-                            ),
-                            SizedBox(
-                              height: context.wbSize.s4,
-                            ),
-                            Text(
-                              shareList[index]["text"] as String,
-                              overflow: TextOverflow.ellipsis,
-                              style: context.t14,
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                    childCount: shareList.length,
-                  ),
-                )
-              ],
-            ),
-          ),
-        );
+  void handleShare() {
+    ShareItem.show(
+      types: [
+        ShareItemTypes.wechat,
+        ShareItemTypes.post,
+        ShareItemTypes.moments,
+        ShareItemTypes.invite,
+      ],
+      onTapCallBack: (index, type) {
+        click(index);
       },
     );
   }
@@ -239,9 +140,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
       titleLabel: "邀请开通名片",
       action: [
         GestureDetector(
-          onTap: () {
-            shareView();
-          },
+          onTap: handleShare,
           child: Icon(
             Icons.ios_share,
             color: DSColors.black,
@@ -249,71 +148,69 @@ class _InviteCardPageState extends State<InviteCardPage> {
           ),
         )
       ],
-      body: Container(
-        width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height,
-        // color: Colors.deepOrange,
-        margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom,
-        ),
-        alignment: Alignment.center,
-        child: RepaintBoundary(
-          key: repaint,
-          child: SingleChildScrollView(
-            child: SizedBox(
-              width: width,
-              height: height,
-              child: Stack(
-                // alignment: Alignment.bottomCenter,
-                children: [
-                  DSImage.asset(
-                    "assets/images/user/promote/invite365.png",
-                    width: width,
-                    height: height,
-                    fit: BoxFit.cover,
-                  ),
-                  Positioned(
-                    left: left,
-                    right: left,
-                    bottom: bottom,
-                    child: Row(
-                      children: [
-                        Obx(() {
-                          return _inviteCardController.qrUrl.isEmpty
-                              ? DSTouchable(
-                                  onPress: () {
-                                    _inviteCardController.getParamsSaves();
-                                  },
-                                  child: Container(
-                                    width: qrWidth,
-                                    height: qrWidth,
-                                    alignment: Alignment.center,
-                                    // color: DSColors.white,
-                                    color: context.color_858c96,
-                                    child: Text(
-                                      "二维码为空",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: DSColors.black,
+      body: GestureDetector(
+        onTap: handleShare,
+        child: Container(
+          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height,
+          // color: Colors.deepOrange,
+          margin: EdgeInsets.only(
+            bottom: MediaQuery.of(context).padding.bottom,
+          ),
+          alignment: Alignment.center,
+          child: RepaintBoundary(
+            key: repaint,
+            child: SingleChildScrollView(
+              child: SizedBox(
+                width: width,
+                height: height,
+                child: Stack(
+                  // alignment: Alignment.bottomCenter,
+                  children: [
+                    DSImage.asset(
+                      "assets/images/user/promote/invite365.png",
+                      width: width,
+                      height: height,
+                      fit: BoxFit.cover,
+                    ),
+                    Positioned(
+                      left: left,
+                      right: left,
+                      bottom: bottom,
+                      child: Row(
+                        children: [
+                          Obx(() {
+                            return _inviteCardController.qrUrl.isEmpty
+                                ? DSTouchable(
+                                    onPress: () {
+                                      _inviteCardController.getParamsSaves();
+                                    },
+                                    child: Container(
+                                      width: qrWidth,
+                                      height: qrWidth,
+                                      alignment: Alignment.center,
+                                      // color: DSColors.white,
+                                      color: context.color_858c96,
+                                      child: Text(
+                                        "二维码为空",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: DSColors.black,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                )
-                              : DSImage.network(
-                                  CardCommon.imgUrlOne,
-                                  width: qrWidth,
-                                  height: qrWidth,
-                                  fit: BoxFit.cover,
-                                );
-                        }),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        Expanded(
-                          child: DSTouchable(
-                            onLongPress: () {
-                              shareView();
-                            },
+                                  )
+                                : DSImage.network(
+                                    CardCommon.imgUrlOne,
+                                    width: qrWidth,
+                                    height: qrWidth,
+                                    fit: BoxFit.cover,
+                                  );
+                          }),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Expanded(
                             child: Container(
                               height: qrWidth,
                               width: MediaQuery.of(context).size.width,
@@ -325,7 +222,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                 children: [
                                   Flexible(
                                     child: Text(
-                                      "${_userController.userInfo.name} 邀请您开通智能名片",
+                                      "${_userController.userInfo.nickname} 邀请您开通智能名片",
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontWeight: FontWeight.bold,
@@ -345,12 +242,12 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                 ],
                               ),
                             ),
-                          ),
-                        )
-                      ],
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
