@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -12,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_source_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/shimmer.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
@@ -819,8 +822,12 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
               Get.find<UserController>().userInfo.merchantCode
           ? DSTouchable(
               onPress: () {
-                // TODO 跳转编辑货源
-                // Get.toNamed(page);
+                Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
+                  'sceneType': GoodsPublishSceneType.productEdit,
+                  'code': goods.value.code ?? "",
+                  'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+                      .contains(goods.value.typeCode ?? ""),
+                });
               },
               child: Container(
                 height: 44,
@@ -886,7 +893,7 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
                   children: [
                     DSTouchable(
                       onPress: () {
-                        showTips(isAll: true);
+                        showTips(isAll: false);
                       },
                       child: Container(
                         height: 30,
@@ -963,7 +970,7 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
   void showTips({bool isAll = false}) {
     DSDialog.show(
         titleText: "提示",
-        messageText: isAll ? "是否申请代理此货源" : "是否一键申请代理此店货源",
+        messageText: !isAll ? "是否申请代理此货源" : "是否一键申请代理此店货源",
         onConfirm: () {
           if (isAll) {
             sourceDelegateAll();
@@ -982,8 +989,15 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
 
   /// 整店货源代理
   void sourceDelegateAll() async {
-    if (await controller.sourceDelegateAll(goods.value.store?.code ?? "")) {
+    final temp =
+        await controller.sourceDelegateAll(goods.value.store?.code ?? "");
+
+    final result = temp!.data!;
+
+    if (result.isNotEmpty) {
       showDelegateSuccess();
+    } else {
+      DSToast.show(text: "当前店铺的货源已经全部代理完成，请勿重复代理");
     }
   }
 
