@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
@@ -87,6 +88,10 @@ class _FestivalPageState extends State<FestivalPage>
 
   /// 控制器
   late CardSoundController _soundController;
+
+  ///
+  final _chooseCardTemplateController =
+      Get.find<ChooseCardTemplateController>();
 
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
@@ -327,22 +332,25 @@ class _FestivalPageState extends State<FestivalPage>
           Expanded(
             child: DSTouchable(
               onPress: () async {
-                Get.put(EditCardController()).handleData().then((value) {
-                  if (value) {
-                    Get.back<dynamic>();
-                    Get.back<dynamic>();
-                    Get.back<dynamic>(result: "refresh");
+                final versionIndex =
+                    _chooseCardTemplateController.versionIndex.value;
 
-                    // final cardInfoResponseData = CardInfoResponseData();
-                    //
-                    // cardInfoResponseData.id = widget.item!.id;
-                    //
-                    // Get.offNamed<dynamic>(CardPageKeys.cardDetails, arguments: {
-                    //   "type": CardJumpType.card,
-                    //   "params": cardInfoResponseData,
-                    // });
-                  }
-                });
+                if (versionIndex == 0) {
+                  Get.put(EditCardController()).handleData().then((value) {
+                    if (value) {
+                      Get.back<dynamic>();
+                      Get.back<dynamic>();
+                      Get.back<dynamic>(result: "refresh");
+                    }
+                  });
+                } else if (versionIndex == 1) {
+                  Get.put(EditCardController()).handleData().then((value) {
+                    if (value) {
+                      Get.back<dynamic>();
+                      Get.back<dynamic>(result: "refresh");
+                    }
+                  });
+                }
               },
               child: Container(
                 height: 45,
@@ -678,28 +686,8 @@ class _FestivalPageState extends State<FestivalPage>
             child: widget.item?.bgmUrl != null
                 ? DSTouchable(
                     onPress: () {
-                      // if (_animationController.isAnimating) {
-                      //   _animationController.stop();
-                      // } else {
-                      //   _animationController.repeat();
-                      // }
-                      // MusicController.pause();
-                      // if (widget.musicPlayCallBack != null) {
-                      //   widget.musicPlayCallBack!();
-                      // }
-                      // if (_animationController.isAnimating) {
-                      //   _animationController.stop();
-                      // } else {
-                      //   _animationController.repeat();
-                      // }
-                      // recordPlugin.pausePlay();
-                      // MusicController.pause();
-
                       _soundController.toggle();
                     },
-                    // child: MusicPlay(
-                    //   controller: _musicPlayController,
-                    // ),
                     child: Obx(() {
                       return PlayMusicItemPage(
                         animating: _soundController.playing,
@@ -716,9 +704,7 @@ class _FestivalPageState extends State<FestivalPage>
   @override
   void dispose() {
     Get.delete<CardSoundController>(tag: _soundControllerTag, force: true);
-    print('print 11:20: 销毁了');
     MusicController.dispose();
-    // _animationController.dispose();
     _soundController.stop();
     super.dispose();
   }
