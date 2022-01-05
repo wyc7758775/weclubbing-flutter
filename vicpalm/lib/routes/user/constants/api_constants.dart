@@ -102,4 +102,7 @@ class ApiProfit {
 
   /// 图片转换3D全景图
   static const String imageTo3d = '/remote/convert/image/info';
+
+  /// 投诉举报
+  static const String promoter = '/remote/biz/service/complaint/handling/add';
 }
