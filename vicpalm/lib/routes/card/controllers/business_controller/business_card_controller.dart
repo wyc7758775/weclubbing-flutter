@@ -179,6 +179,28 @@ class BusinessCardController extends GetxController
     _iconColors(value);
   }
 
+  /// 名片详情
+  final _cardDetail = CardInfoResponseData().obs;
+
+  ///
+  CardInfoResponseData get cardDetail => _cardDetail.value;
+
+  ///
+  set cardDetail(CardInfoResponseData value) {
+    _cardDetail(value);
+  }
+
+  /// 是否显示头部
+  final _showListHead = false.obs;
+
+  ///
+  bool get showListHead => _showListHead.value;
+
+  ///
+  set showListHead(bool value) {
+    _showListHead(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -189,6 +211,12 @@ class BusinessCardController extends GetxController
   /// 初始化数据
   void iniData() {
     CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    _cardDetail(cardDetail);
+    if (cardDetail.merchantCode != null &&
+        _userController.userInfo.merchantCode != null &&
+        cardDetail.merchantCode == _userController.userInfo.merchantCode) {
+      _showListHead(true);
+    }
     String tempPhone = '*******', tempWx = '******';
     if (isLookEachOther()) {
       tempPhone = cardDetail.phone ?? '******';
@@ -578,10 +606,10 @@ class BusinessCardController extends GetxController
   final ItemScrollController itemScrollController = ItemScrollController();
 
   ///
-  final originList = <Languages>[].obs;
+  final originList = <LanguagesItsElite>[].obs;
 
   ///
-  final dataList = <Languages>[].obs;
+  final dataList = <LanguagesItsElite>[].obs;
 
   /// 获取旗下精英列表
   void getTheEliteMemberList({
@@ -600,7 +628,7 @@ class BusinessCardController extends GetxController
         if (_result.data!.isNotEmpty) {
           List<BusinessColleagueCardItemData> groupsClerks = _result.data ?? [];
           originList.assignAll(groupsClerks.map((v) {
-            Languages model = Languages.fromJson(v.toJson());
+            LanguagesItsElite model = LanguagesItsElite.fromJson(v.toJson());
             final String tag = PinyinHelper.getFirstWordPinyin(model.name)
                 .substring(0, 1)
                 .toUpperCase();
@@ -630,7 +658,7 @@ class BusinessCardController extends GetxController
     }
   }
 
-  void _handleList(List<Languages> list) {
+  void _handleList(List<LanguagesItsElite> list) {
     dataList.clear();
     if (ObjectUtil.isEmpty(list)) {
       return;

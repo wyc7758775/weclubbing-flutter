@@ -22,6 +22,9 @@ class MemberCardManagerKeys {
   /// 预充值页面
   static const String rechargePage = '/RechargePage';
 
+  /// 选择优惠券页
+  static const String chooseCouponPage = '/chooseCouponPage';
+
   /// page1
   static const String page1 = '/Page1';
 

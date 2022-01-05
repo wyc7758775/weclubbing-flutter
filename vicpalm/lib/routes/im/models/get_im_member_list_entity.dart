@@ -133,13 +133,52 @@ class Languages extends GithubLanguage with ISuspensionBean {
   @override
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> map = super.toJson();
-    void addIfNonNull(String fieldName, dynamic value) {
-      if (value != null) {
-        map[fieldName] = value;
-      }
-    }
+    return map;
+  }
 
-//    addIfNonNull('tagIndex', tagIndex);
+  @override
+  String getSuspensionTag() {
+    return tagIndex!;
+  }
+
+  @override
+  String toString() {
+    return json.encode(this);
+  }
+}
+
+class LanguagesItsElite extends GithubLanguage with ISuspensionBean {
+  ///
+  String? tagIndex;
+
+  ///
+  String? pinyin;
+
+  ///
+  String? shortPinyin;
+
+  ///
+  int? id;
+
+  ///
+  String? merchantCode;
+
+  ///
+  String? userId;
+
+  ///
+  String? headimg;
+
+  ///
+  int? role;
+
+  bool selected = false;
+
+  LanguagesItsElite.fromJson(Map<String, dynamic> json) : super.fromJson(json);
+
+  @override
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> map = super.toJson();
     return map;
   }
 
