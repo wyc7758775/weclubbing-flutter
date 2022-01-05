@@ -111,16 +111,30 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取企业信息
-  Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
+  Future<CompanyInfo> getCompanyInfo(String merchantCode,
+      {Rx<CompanyInfo>? info}) async {
     /// 记录访问
     merchantHot(merchantCode);
 
     if (companyMap.containsKey(merchantCode)) {
-      getCompanyInfoFromRemote(merchantCode);
-      return companyMap[merchantCode]!;
-    }
+      if (info != null) {
+        info(companyMap[merchantCode]!);
+      }
 
-    return await getCompanyInfoFromRemote(merchantCode);
+      getCompanyInfoFromRemote(merchantCode).then((value) {
+        if (info != null) {
+          info(value);
+        }
+      });
+
+      return companyMap[merchantCode]!;
+    } else {
+      final temp = await getCompanyInfoFromRemote(merchantCode);
+      if (info != null) {
+        info(temp);
+      }
+      return temp;
+    }
   }
 
   /// 获取企业详情
@@ -253,8 +267,9 @@ class CompanyController extends GetxController with CompanyService {
   Future<CompanyGoods> getMerchantGoodsList(
       {required String merchantCode,
       required int page,
+      String? role,
       String? typeCode}) async {
-    return await getCompanyGoods(merchantCode, page, typeCode: typeCode);
+    return await getCompanyGoods(merchantCode, role, page, typeCode: typeCode);
   }
 
   /// 获取动态详情
@@ -306,7 +321,7 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取企业货源分类列表
-  Future<ProductTypeEntity> getMerchantSourceTypeList(
+  Future<CompanyGoodsType> getMerchantSourceTypeList(
       {required String merchantCode}) async {
     return await getMerchantSourceTypeListService(merchantCode: merchantCode);
   }

@@ -220,16 +220,18 @@ class MerchantHeader extends StatelessWidget {
 
             final map = helper.getNewsY();
 
-            double y = map["y"]! +
-                helper.headerOffset.value -
-                map["height"]! -
-                MediaQueryData.fromWindow(window).padding.top -
-                10;
+            double y = map["height"]!;
 
-            if (helper.scrollController.position.maxScrollExtent <
-                y + MediaQuery.of(context).size.height) {
-              y = helper.scrollController.position.maxScrollExtent;
-            }
+            // double y = map["y"]! +
+            //     helper.headerOffset.value -
+            //     map["height"]! -
+            //     MediaQueryData.fromWindow(window).padding.top -
+            //     10;
+
+            // if (helper.scrollController.position.maxScrollExtent <
+            //     y + MediaQuery.of(context).size.height) {
+            //   y = helper.scrollController.position.maxScrollExtent;
+            // }
 
             helper.scrollController.animateTo(y,
                 duration: const Duration(seconds: 1), curve: Curves.ease);
@@ -365,8 +367,8 @@ class MerchantHeader extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(
                   headImage,
-                  width: 36,
-                  height: 36,
+                  width: 40,
+                  height: 40,
                   fit: BoxFit.cover,
                 ),
               ),

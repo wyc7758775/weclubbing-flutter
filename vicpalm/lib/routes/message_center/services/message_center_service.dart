@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/message_center/constants/api_keys.dart';
@@ -8,12 +10,12 @@ import 'package:com_weclubbing_vicpalm/routes/message_center/models/message_noti
 mixin MessageCenterService {
   ///消息列表
   Future<MessageListEntity?> getMessageList({
-    required String index,
-    required String limit,
-    required String permission, //系统/权限(0/1)
-    String types = "", //消息类型列表json[msg.type.xx]
-    String roles =
-        "", //身份权限json[roleSaleClerk, roleSaleManager, roleMerchant, roleChannel]
+    required int index,
+    required int limit,
+    required int permission, //系统/权限(0/1)
+    required List<String> types, //消息类型列表json[msg.type.xx]
+    required List<String>
+        roles, //身份权限json[roleSaleClerk, roleSaleManager, roleMerchant, roleChannel]
     int startDT = 0, //开始时间
     int endDT = 0, //结束时间
     String mainStoreCode =
@@ -26,8 +28,8 @@ mixin MessageCenterService {
             "index": index,
             "limit": limit,
             "permission": permission,
-            "types": types,
-            "roles": roles,
+            "types": const JsonEncoder().convert(types),
+            "roles": const JsonEncoder().convert(roles),
             "startDT": startDT,
             "endDT": endDT,
             "mainStoreCode": mainStoreCode,

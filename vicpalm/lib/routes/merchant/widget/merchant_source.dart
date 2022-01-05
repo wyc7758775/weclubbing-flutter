@@ -21,7 +21,10 @@ class MerchantSource extends StatelessWidget {
         (merchantInfo.companyStatus?.productCount ?? 0) > 0) {
       if (merchantInfo.merchant?.template?.templateCode == "estate") {
         return DSTouchable(
-          onPress: () {},
+          onPress: () {
+            Get.toNamed<dynamic>(CompanyPageKeys.merchantSourceList,
+                arguments: merchantInfo.merchant?.code ?? "");
+          },
           child: Container(
             margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
             child: Row(

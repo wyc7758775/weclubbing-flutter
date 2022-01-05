@@ -25,6 +25,8 @@ class SharePathKeys {
     "invite": "pages/transfer/index",
     'preShow': 'livePackage/pages/liveInfo/liveInfo',
     'learning': 'pages/tabBar_user_center/learning_garden/learning_garden',
+    'settleIn365': 'pages/transfer/index',
+    'settleInExclusive': 'pages/transfer/index',
   };
 
   ///小程序页面pagekey
@@ -43,6 +45,8 @@ class SharePathKeys {
     "invite": "applyPartner",
     'preShow': "",
     'learning': "learningCorner",
+    'settleIn365': "edit365",
+    'settleInExclusive': "exclusiveSettled",
   };
 
   ///小程序配置，就是分享跳转独立小程序的
@@ -60,6 +64,8 @@ class SharePathKeys {
     "invite": "",
     'preShow': "",
     'learning': "",
+    'settleIn365': "",
+    'settleInExclusive': "",
   };
 
   ///三码合一路径
@@ -77,7 +83,9 @@ class SharePathKeys {
     "invite": "https://www.vicpalm.com/codeRules/clerk_apply_life/d",
     'preShow': "",
     'learning': "",
-    "promoter": "https://www.vicpalm.com/codeRules/promoters_life/d"
+    "promoter": "https://www.vicpalm.com/codeRules/promoters_life/d",
+    "settleIn365": "",
+    'settleInExclusive': "",
   };
 
   ///是否强制需要userCode,一定需要的话就一定要处理
@@ -96,6 +104,8 @@ class SharePathKeys {
     "invite": true,
     'preShow': true,
     'learning': false,
+    'settleIn365': false,
+    'settleInExclusive': false,
   };
 
   ///普通主页，测试服和正式服

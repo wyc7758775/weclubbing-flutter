@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:amap_flutter_base/amap_flutter_base.dart';
@@ -62,10 +63,10 @@ class MerchantProjectMap extends StatelessWidget {
       }
 
       return Container(
-        margin: const EdgeInsets.only(top: 12, left: 12, right: 12),
+        margin: const EdgeInsets.only(left: 12, right: 12),
         padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(8)),
           color: DSColors.white,
         ),
         child: Column(
@@ -285,7 +286,29 @@ class MerchantProjectMap extends StatelessWidget {
                 )),
                 */
               ],
-            )
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(
+                      RealEstatePageKeys.realEstateHouseDetails);
+                },
+                child: Container(
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: DSColors.primaryColor,
+                    borderRadius: BorderRadius.circular(21),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "查看项目",
+                      style: TextStyle(color: DSColors.white, fontSize: 15),
+                    ),
+                  ),
+                )),
+            const SizedBox(height: 12),
           ],
         ),
       );
