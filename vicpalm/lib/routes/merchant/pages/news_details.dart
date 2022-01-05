@@ -14,6 +14,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -107,9 +110,9 @@ class _NewsDetailsState extends State<NewsDetails> {
             _time = "前天${_timeService.format(format: "HH:mm")}";
           } else if (difference.inDays > 2) {
             if (_timeNow.year != _timeService.year) {
-              _time = _timeService.format(format: "yyyy年MM月DD日HH:mm");
+              _time = _timeService.format(format: "yyyy年MM月dd日HH:mm");
             } else {
-              _time = _timeService.format(format: "MM月DD日HH:mm");
+              _time = _timeService.format(format: "MM月dd日HH:mm");
             }
           }
 
@@ -532,7 +535,13 @@ class _NewsDetailsState extends State<NewsDetails> {
   }
 
   /// 分享
-  void share() {}
+  void share() {
+    if (Get.find<UserController>().userInfo.id == null) {
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+      return;
+    }
+    Share.shareNews(news: newsDetails);
+  }
 
   /// 联系
   void contact() {}

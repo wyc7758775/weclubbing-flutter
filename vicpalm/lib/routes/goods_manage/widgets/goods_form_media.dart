@@ -54,10 +54,7 @@ class _GoodsFormMediaState extends State<GoodsFormMedia>
                 GoodsPublishSceneType.productEventNew ||
             _goodsFormController.sceneType ==
                 GoodsPublishSceneType.eventEdit) &&
-        (_goodsFormController.sourceType == "agent" ||
-            _goodsFormController.sourceType == "hide") &&
-        _goodsFormController.editProductInfo?.store?.userId !=
-            _userController.userInfo.id) {
+        _goodsFormController.isAgentProduct()) {
       showAddView = false;
       rightWidget = DSTouchable(
           onPress: () {

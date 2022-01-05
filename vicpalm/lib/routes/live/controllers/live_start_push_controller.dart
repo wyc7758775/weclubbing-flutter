@@ -279,7 +279,6 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     // 获取录播模板
     getRecordingTemplateList();
 
-    // _merchantInfo(_userController.merchantInfo as MerchantInfo);
     initMerchantInfo(code: _userController.userInfo.merchantCode.toString());
 
     return const DSLoaderEvent.done();
@@ -460,10 +459,6 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   }
 
   /// 获取商家信息
-  ///
-  /// 参数：
-  ///
-  /// * [code] 类型: [String], 企业code
   Future<void> initMerchantInfo({required String code}) async {
     merchantInfo = await getMerchantInfo(code: code);
   }
