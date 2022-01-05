@@ -11,4 +11,8 @@ final Map<String, String> appZhCNLocaleMap = {
   'cancel': '取消',
   'share': '分享',
   'delete': '删除',
+  'role2': '企业管理',
+  'role1': '事业合伙人',
+  'role0': '共享合伙人',
+  'role-1': '游客',
 };

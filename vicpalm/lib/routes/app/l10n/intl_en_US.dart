@@ -11,4 +11,8 @@ final Map<String, String> appEnUSLocaleMap = {
   'cancel': 'cancel',
   'share': 'share',
   'delete': 'delete',
+  'role2': '...',
+  'role1': '...',
+  'role0': '...',
+  'role-1': '...',
 };

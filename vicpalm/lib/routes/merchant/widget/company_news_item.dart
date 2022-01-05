@@ -344,6 +344,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             fileUrls.add((map["value"] as Map)["image"].toString());
           } else if (map["type"] == "text") {
             introduce = (map["value"] ?? "").toString();
+            news.introduce = introduce;
           }
         }
       }

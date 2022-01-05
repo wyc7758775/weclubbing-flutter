@@ -31,7 +31,7 @@ class AvatarPreview extends StatelessWidget {
   ///
   final double? borderRadius;
 
-  /// 是否可以语言
+  /// 是否可以预览
   final bool isPreview;
 
   // todo: 天骄替换src == '' 或者为空的时候的占位图标

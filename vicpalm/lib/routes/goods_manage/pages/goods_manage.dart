@@ -27,7 +27,7 @@ class GoodsManagePage extends GetView<dynamic> {
 
   final List<Tab> _appBarList = <Tab>[
     const Tab(
-      text: "自卖商品1",
+      text: "自卖商品",
     ),
     const Tab(
       text: "代理商品",

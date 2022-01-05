@@ -36,7 +36,7 @@ class _BusinessCardProductState extends State<BusinessCardProduct>
   @override
   void dispose() {
     super.dispose();
-    _cardDetailController.productSListController.dispose();
+    // _cardDetailController.productSListController.dispose();
   }
 
   ///

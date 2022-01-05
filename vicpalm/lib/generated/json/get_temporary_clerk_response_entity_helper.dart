@@ -157,8 +157,8 @@ getTemporaryClerkResponseDataListFromJson(GetTemporaryClerkResponseDataList data
 	if (json['bgskinUrl'] != null) {
 		data.bgskinUrl = json['bgskinUrl'];
 	}
-	if (json['relevance_userId'] != null) {
-		data.relevanceUserid = json['relevance_userId'];
+	if (json['relevanceUserid'] != null) {
+		data.relevanceUserid = json['relevanceUserid'];
 	}
 	if (json['relevance_merchantCode'] != null) {
 		data.relevanceMerchantcode = json['relevance_merchantCode'];
@@ -191,7 +191,7 @@ Map<String, dynamic> getTemporaryClerkResponseDataListToJson(GetTemporaryClerkRe
 	data['styleType'] = entity.styleType;
 	data['styleId'] = entity.styleId;
 	data['bgskinUrl'] = entity.bgskinUrl;
-	data['relevance_userId'] = entity.relevanceUserid;
+	data['relevanceUserid'] = entity.relevanceUserid;
 	data['relevance_merchantCode'] = entity.relevanceMerchantcode;
 	return data;
 }
