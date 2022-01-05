@@ -16,6 +16,8 @@ import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_pre_show_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_settle_365_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_settle_exclusive_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/services/share_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
@@ -62,6 +64,12 @@ enum ShareType {
 
   ///预播分享
   preShow,
+
+  ///邀请365入驻
+  settle365,
+
+  ///邀请专属名片
+  settleExclusive,
 }
 
 ///分享途径
@@ -134,6 +142,13 @@ class ShareController extends GetxController with ShareService {
     } else if (type == ShareType.preShow) {
       final obj = model as SharePreShowEntity;
       getSharePreShow(type: type, path: path, model: obj, callBack: callBack);
+    } else if (type == ShareType.settle365) {
+      final obj = model as ShareSettle365Entity;
+      getShareSettle365(type: type, path: path, model: obj, callBack: callBack);
+    } else if (type == ShareType.settleExclusive) {
+      final obj = model as ShareSettleExclusiveEntity;
+      getShareSettleExclusive(
+          type: type, path: path, model: obj, callBack: callBack);
     }
   }
 
@@ -601,6 +616,112 @@ class ShareController extends GetxController with ShareService {
     }
   }
 
+  ///分享邀请365
+  /// * [type] 分享类型
+  /// * [path] 分享途径，min,h5
+  /// * [model] 对应的数据model
+  /// * [callBack] 回调函数
+  void getShareSettle365(
+      {required ShareType type,
+      required SharePath path,
+      required ShareSettle365Entity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    final userId = model.userId ?? "";
+    String merchantCode = "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
+
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type,
+          path: path,
+          userId: userId,
+          wxMinId: wxMinId,
+          merchantCode: merchantCode,
+          model: model.toMap()));
+    }
+  }
+
+  ///分享邀请专属名片
+  /// * [type] 分享类型
+  /// * [path] 分享途径，min,h5
+  /// * [model] 对应的数据model
+  /// * [callBack] 回调函数
+  void getShareSettleExclusive(
+      {required ShareType type,
+      required SharePath path,
+      required ShareSettleExclusiveEntity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    final userId = model.userId ?? "";
+    String merchantCode = "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    String wxMinId = "gh_73fed31639fe";
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
+
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type,
+          path: path,
+          userId: userId,
+          wxMinId: wxMinId,
+          merchantCode: merchantCode,
+          model: model.toMap()));
+    }
+  }
+
   ///merchant组合参数,返回batchId
   Future<ShareCallbackEntity> packParams({
     required ShareType type,
@@ -631,7 +752,9 @@ class ShareController extends GetxController with ShareService {
 
     ///如果是海报的话
     if (path == SharePath.poster) {
-      String wxId = AppConfig.miniAppId;
+      String wxId = type != ShareType.settleExclusive
+          ? AppConfig.miniAppId
+          : "wx9a08252aae00842f";
       String miniPath = SharePathKeys.miniPath[miniShareKey] ?? "";
       if (wechatParams.appId != null &&
           wechatParams.appId != "" &&
