@@ -27,4 +27,24 @@ class MemberCardManagerApiKeys {
   ///  删除已失效优惠券
   static const String deleteTicket =
       "/cloud/vip/system/vip/coupon/template/delInvalidationCoupon";
+
+  ///  获取会员余额
+  static const String getByMerchantCode =
+      "/order/merchantMemberBalance/getByMerchantCode";
+
+  ///  获取用户可用的预充值优惠券列表
+  static const String checkPreChangeReturnCouponList =
+      "/cloud/vip/system/vip/coupon/issue/checkPreChangeReturnCouponList";
+
+  ///  根据预充值金额推荐得到优惠金额
+  static const String checkPreChangeReturnCouponPrice =
+      "/cloud/vip/system/vip/coupon/issue/checkPreChangeReturnCouponPrice";
+
+  ///  根据SKU和优惠券code检查返回可优惠卷列表
+  static const String checkSkuReturnCouponList =
+      "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList";
+
+  ///  根据SKU和优惠券code检查返回可优惠金额
+  static const String checkSkuReturnCouponPrice =
+      "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponPrice";
 }
