@@ -295,14 +295,14 @@ class Util {
     for (int i = 0; i < str.length; i++) {
       int hs = str.codeUnitAt(i);
       if (0xd800 <= hs && hs <= 0xdbff) {
-        if (str.length > 1) {
+        if (i + 1 < str.length) {
           int ls = str.codeUnitAt(i + 1);
           int uc = ((hs - 0xd800) * 0x400) + (ls - 0xdc00) + 0x10000;
           if (0x1d000 <= uc && uc <= 0x1f77f) {
             return true;
           }
         }
-      } else if (str.length > 1) {
+      } else if (i + 1 < str.length) {
         int ls = str.codeUnitAt(i + 1);
         if (ls == 0x20e3) {
           return true;
