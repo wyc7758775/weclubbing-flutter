@@ -21,17 +21,22 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
@@ -1090,8 +1095,17 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     if (code == null) {
                       return;
                     }
-                    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
-                        arguments: code);
+                    if (Get.find<UserController>().userInfo.id == null) {
+                      Get.toNamed<dynamic>(SignPageKeys.signIn);
+                      return;
+                    }
+                    Get.toNamed<void>(
+                      IMPageKeys.imChatDetail,
+                      arguments: IMChatDetailPageProps(
+                        id: goodsInfo.value.merchant!.id!,
+                        type: EMConversationType.GroupChat,
+                      ),
+                    );
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,

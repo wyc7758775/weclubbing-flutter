@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
@@ -195,37 +196,37 @@ mixin GoodsSourceSquareService {
   ///
   /// * [bool] - 是否申请成功
   ///
-  Future<bool> agentTheShop(String storeCode) async {
+  Future<ApiClientResult<List<dynamic>>?> agentTheShop(String storeCode) async {
     //判断公共事务  判断是否公共事务的方法
     if (_userController.userInfo.merchantType == 'official' ||
         (_userController.userInfo.merchantType == 'merchat' &&
             _userController.userInfo.official == 1)) {
       DSToast.show(text: '当前角色不适用');
-      return false;
+      return const ApiClientResult();
     }
     //判断企业状态是否过期
     final merchantStatus = _userController.userInfo.status;
     if (merchantStatus != 1) {
       if (merchantStatus == 3) {
         DSToast.show(text: '您的企业已过期');
-        return false;
+        return const ApiClientResult();
       } else {
         DSToast.show(text: '您还未入驻企业或品牌厂家');
-        return false;
+        return const ApiClientResult();
       }
     }
     try {
-      final _result = await ApiClient().postResult<dynamic>(
+      final _result = await ApiClient().postResult<List<dynamic>>(
           path: GoodsApi.agentTheShop,
           query: <String, String>{'storeCode': storeCode},
           showLoading: true);
       if (_result.data != null) {
-        return _result.result;
+        return _result;
       }
     } catch (e) {
       Logger().debug(e.toString());
     }
-    return false;
+    return const ApiClientResult();
   }
 
   /// 缓存货源商品

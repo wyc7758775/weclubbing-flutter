@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/message_center/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -119,7 +120,7 @@ class IMHomeHeadWidget extends StatelessWidget {
 
   void onHandlePress(int index) {
     if (index == 1) {
-      Get.toNamed<dynamic>(SysMessagePageKeys.sysMsglistPage);
+      Get.toNamed<dynamic>(MessageCenterKeys.messageCenterPage);
     } else if (index == 2) {
     } else if (index == 3) {
     } else if (index == 4) {
