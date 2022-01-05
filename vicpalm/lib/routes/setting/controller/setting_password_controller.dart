@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/services/setting_password_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -280,27 +279,17 @@ class SettingPasswordController extends GetxController
   /// 获取重置密码验证码
   Future<void> getResetPayPasswordPhoneCode() async {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '获取中');
-    try {
-      final _result = await getResetPayPasswordPhoneCodeService(
-        phone: userController.userInfo.phone!,
-      );
-      // 有效判断
-      if (_result.success) {
-        // 获取手机验证码成功，开始倒计时
-        startCountDown();
-      }
-      await _toastCancel();
-      DSToast.show(text: _result.message ?? '获取验证码失败');
-      return;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getResetPayPasswordPhoneCode',
-        error: error,
-        stackTrace: stackTrace,
-      );
+
+    final _result = await getResetPayPasswordPhoneCodeService(
+      phone: userController.userInfo.phone!,
+    );
+    // 有效判断
+    if (_result.success) {
+      // 获取手机验证码成功，开始倒计时
+      startCountDown();
     }
     await _toastCancel();
-    DSToast.show(text: '获取验证码失败');
+    DSToast.show(text: _result.message ?? '获取验证码失败');
   }
 
   /// 填写支付密码是否正确
@@ -329,33 +318,22 @@ class SettingPasswordController extends GetxController
       return;
     }
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '重置中');
-    try {
-      final _result = await resetPayPasswordService(
-        captcha: resetPayPasswordPhoneCode,
-        pin: resetPayPassword,
-      );
-      // 有效判断
-      if (!_result.success) {
-        await _toastCancel();
-        DSToast.show(text: _result.message ?? '重置失败');
-        return;
-      }
-      if (!signController.isSignIn) {
-        DSToast.show(text: _result.message ?? '重置成功');
-        Get.back<void>();
-      } else {
-        DSToast.show(text: '重置成功', multiline: true);
-        Get.until((route) => Get.currentRoute == SettingPageKeys.setting);
-      }
-      return;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'commitResetPayPassword',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
+    final _result = await resetPayPasswordService(
+      captcha: resetPayPasswordPhoneCode,
+      pin: resetPayPassword,
+    );
     await _toastCancel();
-    DSToast.show(text: '重置失败');
+    // 有效判断
+    if (!_result.success) {
+      DSToast.show(text: _result.message ?? '重置失败');
+      return;
+    }
+    if (!signController.isSignIn) {
+      DSToast.show(text: _result.message ?? '重置成功');
+      Get.back<void>();
+    } else {
+      DSToast.show(text: '重置成功', multiline: true);
+      Get.until((route) => Get.currentRoute == SettingPageKeys.setting);
+    }
   }
 }

@@ -59,6 +59,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_pag
 import 'package:com_weclubbing_vicpalm/generated/json/get_income_page_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_share_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/models/setting_get_authentication_wechat_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/setting_get_authentication_wechat_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/project_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/project_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
@@ -653,6 +655,8 @@ class JsonConvert<T> {
 				return getIncomePageResponseDataFromJson(data as GetIncomePageResponseData, json) as T;
 			case GetUserShareResponseData:
 				return getUserShareResponseDataFromJson(data as GetUserShareResponseData, json) as T;
+			case SettingGetAuthenticationWechatInfoEntity:
+				return settingGetAuthenticationWechatInfoEntityFromJson(data as SettingGetAuthenticationWechatInfoEntity, json) as T;
 			case ProjectInfo:
 				return projectInfoFromJson(data as ProjectInfo, json) as T;
 			case ProjectInfoOnshelf:
@@ -2058,6 +2062,8 @@ class JsonConvert<T> {
 				return getIncomePageResponseDataToJson(data as GetIncomePageResponseData);
 			case GetUserShareResponseData:
 				return getUserShareResponseDataToJson(data as GetUserShareResponseData);
+			case SettingGetAuthenticationWechatInfoEntity:
+				return settingGetAuthenticationWechatInfoEntityToJson(data as SettingGetAuthenticationWechatInfoEntity);
 			case ProjectInfo:
 				return projectInfoToJson(data as ProjectInfo);
 			case ProjectInfoOnshelf:
@@ -3528,6 +3534,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetUserShareResponseData).toString()){
 			return GetUserShareResponseData().fromJson(json);
+		}
+		if(type == (SettingGetAuthenticationWechatInfoEntity).toString()){
+			return SettingGetAuthenticationWechatInfoEntity().fromJson(json);
 		}
 		if(type == (ProjectInfo).toString()){
 			return ProjectInfo().fromJson(json);
@@ -5634,6 +5643,9 @@ class JsonConvert<T> {
 		}
 		if(<GetUserShareResponseData>[] is M){
 			return data.map<GetUserShareResponseData>((e) => GetUserShareResponseData().fromJson(e)).toList() as M;
+		}
+		if(<SettingGetAuthenticationWechatInfoEntity>[] is M){
+			return data.map<SettingGetAuthenticationWechatInfoEntity>((e) => SettingGetAuthenticationWechatInfoEntity().fromJson(e)).toList() as M;
 		}
 		if(<ProjectInfo>[] is M){
 			return data.map<ProjectInfo>((e) => ProjectInfo().fromJson(e)).toList() as M;

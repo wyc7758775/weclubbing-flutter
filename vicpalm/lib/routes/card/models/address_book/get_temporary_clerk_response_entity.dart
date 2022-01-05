@@ -48,7 +48,6 @@ class GetTemporaryClerkResponseDataList
   dynamic? styleType;
   dynamic? styleId;
   dynamic? bgskinUrl;
-  @JSONField(name: "relevance_userId")
   dynamic? relevanceUserid;
   @JSONField(name: "relevance_merchantCode")
   dynamic? relevanceMerchantcode;

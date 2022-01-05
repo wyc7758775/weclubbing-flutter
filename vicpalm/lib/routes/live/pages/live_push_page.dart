@@ -41,7 +41,7 @@ class LivePushPage extends GetView<LivePushController> {
             const LivePushHeadWidgets(),
             _buildClose(),
             const LivePushBottomWidgets(),
-            const LivePushRightWidget(),
+            LivePushRightWidget(),
             LivePushLeftWidget(),
           ],
         ),

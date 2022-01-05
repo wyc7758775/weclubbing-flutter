@@ -98,4 +98,7 @@ class LiveApiKeys {
   ///  主播端-停止播放源
   static const String postLiveRecordingStopPlay =
       "/im/recording/history/stopPlay";
+
+  /// 企业详情
+  static const String merchantInfo = '/remote/merchant/info';
 }

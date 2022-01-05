@@ -37,7 +37,7 @@ class SettingManualPage extends StatelessWidget {
               title: '账户注销',
               showArrow: true,
               onPress: () {
-                Get.toNamed<void>(SettingPageKeys.settingDeleteAccountAction);
+                Get.toNamed<void>(SettingPageKeys.settingDeleteAccount);
               },
             ),
           ],

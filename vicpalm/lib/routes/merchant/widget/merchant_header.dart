@@ -8,6 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_type_image.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
@@ -166,7 +168,12 @@ class MerchantHeader extends StatelessWidget {
                   ),
                 DSTouchable(
                   onPress: () {
-                    Share.shareMerchant(merchantData: merchantInfo);
+                    if (!Get.find<SignController>().isSignIn) {
+                      DSToast.show(text: "请先登录");
+                      Get.toNamed<dynamic>(SignPageKeys.signIn);
+                    } else {
+                      Share.shareMerchant(merchantData: merchantInfo);
+                    }
                   },
                   child: Container(
                     margin: const EdgeInsets.only(left: 10, right: 12),
