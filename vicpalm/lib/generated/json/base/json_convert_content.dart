@@ -107,8 +107,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/check_in_fee_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_merchant_tag_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_merchant_tag_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_package_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pay_package_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
@@ -231,8 +229,6 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_result_wechat_e
 import 'package:com_weclubbing_vicpalm/generated/json/pay_result_wechat_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_auth_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_type_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_type_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/my_collection_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
@@ -805,8 +801,6 @@ class JsonConvert<T> {
 				return getUserLowerInfoResponseDataMerchantFromJson(data as GetUserLowerInfoResponseDataMerchant, json) as T;
 			case CheckInFeeListEntity:
 				return checkInFeeListEntityFromJson(data as CheckInFeeListEntity, json) as T;
-			case DynamicNewsMerchantTagModelEntity:
-				return dynamicNewsMerchantTagModelEntityFromJson(data as DynamicNewsMerchantTagModelEntity, json) as T;
 			case PayPackageResponseData:
 				return payPackageResponseDataFromJson(data as PayPackageResponseData, json) as T;
 			case GetUserLowerTeamListResponseData:
@@ -1129,8 +1123,6 @@ class JsonConvert<T> {
 				return payResultWechatParamsFromJson(data as PayResultWechatParams, json) as T;
 			case GetImAuthData:
 				return getImAuthDataFromJson(data as GetImAuthData, json) as T;
-			case DynamicNewsTypeModelEntity:
-				return dynamicNewsTypeModelEntityFromJson(data as DynamicNewsTypeModelEntity, json) as T;
 			case MyCollectionResponseEntity:
 				return myCollectionResponseEntityFromJson(data as MyCollectionResponseEntity, json) as T;
 			case MyCollectionResponseList:
@@ -2150,8 +2142,6 @@ class JsonConvert<T> {
 				return getUserLowerInfoResponseDataMerchantToJson(data as GetUserLowerInfoResponseDataMerchant);
 			case CheckInFeeListEntity:
 				return checkInFeeListEntityToJson(data as CheckInFeeListEntity);
-			case DynamicNewsMerchantTagModelEntity:
-				return dynamicNewsMerchantTagModelEntityToJson(data as DynamicNewsMerchantTagModelEntity);
 			case PayPackageResponseData:
 				return payPackageResponseDataToJson(data as PayPackageResponseData);
 			case GetUserLowerTeamListResponseData:
@@ -2474,8 +2464,6 @@ class JsonConvert<T> {
 				return payResultWechatParamsToJson(data as PayResultWechatParams);
 			case GetImAuthData:
 				return getImAuthDataToJson(data as GetImAuthData);
-			case DynamicNewsTypeModelEntity:
-				return dynamicNewsTypeModelEntityToJson(data as DynamicNewsTypeModelEntity);
 			case MyCollectionResponseEntity:
 				return myCollectionResponseEntityToJson(data as MyCollectionResponseEntity);
 			case MyCollectionResponseList:
@@ -3650,9 +3638,6 @@ class JsonConvert<T> {
 		if(type == (CheckInFeeListEntity).toString()){
 			return CheckInFeeListEntity().fromJson(json);
 		}
-		if(type == (DynamicNewsMerchantTagModelEntity).toString()){
-			return DynamicNewsMerchantTagModelEntity().fromJson(json);
-		}
 		if(type == (PayPackageResponseData).toString()){
 			return PayPackageResponseData().fromJson(json);
 		}
@@ -4135,9 +4120,6 @@ class JsonConvert<T> {
 		}
 		if(type == (GetImAuthData).toString()){
 			return GetImAuthData().fromJson(json);
-		}
-		if(type == (DynamicNewsTypeModelEntity).toString()){
-			return DynamicNewsTypeModelEntity().fromJson(json);
 		}
 		if(type == (MyCollectionResponseEntity).toString()){
 			return MyCollectionResponseEntity().fromJson(json);
@@ -5666,9 +5648,6 @@ class JsonConvert<T> {
 		if(<CheckInFeeListEntity>[] is M){
 			return data.map<CheckInFeeListEntity>((e) => CheckInFeeListEntity().fromJson(e)).toList() as M;
 		}
-		if(<DynamicNewsMerchantTagModelEntity>[] is M){
-			return data.map<DynamicNewsMerchantTagModelEntity>((e) => DynamicNewsMerchantTagModelEntity().fromJson(e)).toList() as M;
-		}
 		if(<PayPackageResponseData>[] is M){
 			return data.map<PayPackageResponseData>((e) => PayPackageResponseData().fromJson(e)).toList() as M;
 		}
@@ -6151,9 +6130,6 @@ class JsonConvert<T> {
 		}
 		if(<GetImAuthData>[] is M){
 			return data.map<GetImAuthData>((e) => GetImAuthData().fromJson(e)).toList() as M;
-		}
-		if(<DynamicNewsTypeModelEntity>[] is M){
-			return data.map<DynamicNewsTypeModelEntity>((e) => DynamicNewsTypeModelEntity().fromJson(e)).toList() as M;
 		}
 		if(<MyCollectionResponseEntity>[] is M){
 			return data.map<MyCollectionResponseEntity>((e) => MyCollectionResponseEntity().fromJson(e)).toList() as M;
