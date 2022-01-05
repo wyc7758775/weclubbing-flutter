@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/business_card_page.dart';
@@ -71,7 +70,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "视频名片",
-          onTap: () => handleJumpEdit(jumpType: CardType.video),
         ),
         DSTouchable(
           onPress: () {
@@ -101,7 +99,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
       children: [
         TitleView(
           text: "海报名片",
-          onTap: () => handleJumpEdit(jumpType: CardType.placard),
         ),
         DSTouchable(
           onPress: () {
@@ -111,37 +108,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         )
       ],
     );
-  }
-
-  ///
-  void handleJumpEdit({CardType jumpType = CardType.business}) {
-    switch (jumpType) {
-      case CardType.business:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {"title": "商务", "type": "business"},
-        );
-        return;
-      case CardType.festival:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {"title": "贺卡", "type": "festival"},
-        );
-        return;
-      case CardType.placard:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {"title": "海报", "type": "placard"},
-        );
-        return;
-      case CardType.video:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {"title": "视频", "type": "video"},
-        );
-        return;
-      default:
-    }
   }
 
   @override
@@ -154,9 +120,11 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         IconButton(
           icon: const Icon(Icons.repeat),
           onPressed: () {
-            if (_chooseCardTemplateController.versionIndex.value == 0) {
+            final versionIndex =
+                _chooseCardTemplateController.versionIndex.value;
+            if (versionIndex == 0) {
               _chooseCardTemplateController.versionIndex(1);
-            } else if (_chooseCardTemplateController.versionIndex.value == 1) {
+            } else if (versionIndex == 1) {
               _chooseCardTemplateController.versionIndex(0);
             }
           },
@@ -186,24 +154,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         }
 
         return Text(versionIndex.toString());
-        // return _chooseCardTemplateController.versionIndex.value == 0
-        //     ? Container(
-        //         padding: EdgeInsets.only(
-        //             bottom: MediaQuery.of(context).padding.bottom),
-        //         child: SingleChildScrollView(
-        //           padding: const EdgeInsets.symmetric(horizontal: 16),
-        //           child: Column(
-        //             crossAxisAlignment: CrossAxisAlignment.start,
-        //             children: [
-        //               BusinessCardPage(),
-        //               FestivalCardPage(),
-        //               placardCardView(),
-        //               videoCardView(),
-        //             ],
-        //           ),
-        //         ),
-        //       )
-        //     : const EditCardSecondPage();
       }),
     );
   }

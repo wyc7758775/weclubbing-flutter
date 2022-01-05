@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -272,4 +273,142 @@ mixin GoodsPublishService {
     }
     return false;
   }
+
+  /// 新增货源（代理类型）
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> newProductReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.newAgentProduct,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'newProductReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 编辑货源信息
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> updateProductInfoReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.updateProductInfo,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'updateProductInfoReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 编辑货源库存
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> updateProductStockReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.updateProductStock,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'updateProductStockReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 编辑货源价格
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> updateProductPriceReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.updateProductPrice,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'updateProductPriceReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 货源发布商品
+  /// * [params] 类型: [Map<String, dynamic>], 必填, 提交接口的参数
+  /// * [eventType] 类型: [EventType], 活动类型
+  /// * [isAgent] 类型: [bool], 是否发布的是代理商品
+  /// 返回值 是否发布成功
+  Future<bool> productNewEventReq(
+      Map<String, dynamic> params, EventType eventType, bool isAgent) async {
+    String strPath = GoodsManageApiKeys.newSkuEventOriginal;
+    if (eventType == EventType.orginal) {
+      strPath = isAgent ? GoodsManageApiKeys.newAgentSkuEventOriginal : GoodsManageApiKeys.newSkuEventOriginal;
+    } else if (eventType == EventType.universalRebate) {
+      strPath = isAgent ? GoodsManageApiKeys.newAgentSkuEventRebate : GoodsManageApiKeys.newSkuEventRebate;
+    } else if (eventType == EventType.inreward) {
+      strPath = isAgent ? GoodsManageApiKeys.newAgentSkuEventInternal : GoodsManageApiKeys.newSkuEventInternal;
+    }
+
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: strPath,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        "productNewEventReq$strPath",
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
 }
+

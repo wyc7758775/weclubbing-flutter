@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/img_basic_page.dart';
@@ -28,8 +29,12 @@ class EditCardController extends GetxController with CardService {
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   ///
-  final info =
-      (Get.arguments != null ? Get.arguments as Map : <dynamic, dynamic>{}).obs;
+  final _chooseCardTemplateController =
+      Get.find<ChooseCardTemplateController>();
+
+  // ///
+  // final info =
+  //     (Get.arguments != null ? Get.arguments as Map : <dynamic, dynamic>{}).obs;
 
   /// 图片上传
   final ImgBasicPage imageBasePage = const ImgBasicPage();
@@ -399,6 +404,16 @@ class EditCardController extends GetxController with CardService {
     String cardType = "",
   }) async {
     // await handleOssVoiceUpload();
+
+    Map info = _chooseCardTemplateController
+        .cardTypeLists[_chooseCardTemplateController.currentIndex[0]];
+
+    if (info["type"] == "business" || info["type"] == "festival") {
+      if (_chooseCardTemplateController.currentIndex[1] == -1) {
+        DSToast.show(text: "请选择皮肤样式");
+        return false;
+      }
+    }
 
     final modelData = CardInfoResponseData();
 
