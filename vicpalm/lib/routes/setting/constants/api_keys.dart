@@ -8,6 +8,17 @@ class SettingApiKeys {
   /// 修改用户简介
   static const changeUserIntro = '/remote/personal/intro';
 
+  /// 获取注销账户验证码
+  static const getDeleteAccountPhoneCode =
+      '/remote/personal/profile/delete/apply/phone/captcha/client';
+
+  /// 注销账户申请
+  static const deleteAccountApply =
+      '/remote/personal/profile/delete/apply/phone';
+
+  /// 注销账户
+  static const deleteAccount = '/remote/auth/user/profile';
+
   /// 用户密码///////////////////////////////////////////////////////////////////
 
   /// 修改登录密码
@@ -30,4 +41,19 @@ class SettingApiKeys {
 
   /// 获取认证信息
   static const getAuthenticationInfo = '/remote/personal/cert/find';
+
+  /// 获取微信认证信息
+  static const getAuthenticationWechatInfo = '/remote/personal/wechat';
+
+  /// 绑定微信
+  static const bindWechat = '/remote/personal/profile/login/binding/wechat';
+
+  /// 解绑微信
+  static const unbindWechat = '/remote/personal/profile/login/unbinding/wechat';
+
+  /// 获取更改手机验证码
+  static const getChangePhoneCode = '/remote/personal/cert/captcha/client';
+
+  /// 更改手机
+  static const changePhone = '/remote/personal/cert/savePhone';
 }

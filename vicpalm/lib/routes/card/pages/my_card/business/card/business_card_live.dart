@@ -50,10 +50,11 @@ class BusinessCardLive extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  DSImage.asset(
-                      'assets/images/user/user_tab_page/icon_position.png',
-                      width: Get.context!.wbSize.iconSize24,
-                      height: Get.context!.wbSize.iconSize24),
+                  Icon(
+                    WBIcons.icon_square_live_broadcast_fill,
+                    color:
+                        Color(_businessCardController.iconColors['bgColor']!),
+                  ),
                   SizedBox(
                     width: Get.context!.wbSize.s10,
                   ),

@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 
@@ -15,5 +16,8 @@ class CardDetailsBinding implements Bindings {
     });
     Get.lazyPut<OtherCardDetailsController>(() => OtherCardDetailsController());
     Get.lazyPut<ShoppingPanelController>(() => ShoppingPanelController());
+
+    /// 选择模板控制器
+    Get.put(ChooseCardTemplateController());
   }
 }

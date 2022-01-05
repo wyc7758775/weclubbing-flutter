@@ -33,8 +33,6 @@ class Loader extends StatefulWidget {
     this.onNoData,
     this.refreshColor,
     this.preloadHeight = 100,
-    this.enableLoadMore = true,
-    this.enableRefresh = true,
     this.noDataMsg = "暂无数据，点击重试",
     this.errorMsg = "加载错误，点击重试",
   }) : super(key: key);
@@ -72,12 +70,6 @@ class Loader extends StatefulWidget {
   /// 预加载高度
   final double preloadHeight;
 
-  /// 是否可以加载更多
-  final bool enableLoadMore;
-
-  /// 是否可以下拉刷新
-  final bool enableRefresh;
-
   /// 控制器
   final LoaderController controller;
 
@@ -100,25 +92,6 @@ class _LoaderState extends State<Loader> {
       setState(() {});
     });
 
-    if (widget.child is ScrollView) {
-      scrollController =
-          (widget.child as ScrollView).controller ?? ScrollController();
-
-      setState(() {});
-    }
-
-    scrollController.addListener(() {
-      if (scrollController.position.maxScrollExtent - widget.preloadHeight <=
-          scrollController.position.pixels) {
-        if (widget.onLoad != null &&
-            controller.state != LoaderState.completed &&
-            !controller.isLoading) {
-          controller.isLoading = true;
-          widget.onLoad!();
-        }
-      }
-    });
-
     if (widget.onRefresh != null) {
       widget.onRefresh!();
     }
@@ -130,63 +103,158 @@ class _LoaderState extends State<Loader> {
       builder: (BuildContext context, BoxConstraints constraints) {
         List<Widget> slivers = [];
 
+        Widget content;
+
         switch (controller.state) {
           case LoaderState.loading:
-            slivers = getLoadingView(constraints);
-            break;
-          case LoaderState.finish:
-            slivers = getContent();
-            break;
-          case LoaderState.completed:
-            slivers = getContent();
+            content = getLoadingView(constraints);
             break;
           case LoaderState.error:
-            slivers = getErrorView(constraints);
+            content = getErrorView(constraints);
             break;
           case LoaderState.noData:
-            slivers = getNoDataView(constraints);
+            content = getNoDataView(constraints);
+            break;
+          case LoaderState.finish:
+          case LoaderState.completed:
+            slivers = _buildSliversByChild();
+            content = widget.child is ScrollView
+                ? _buildListBodyByChild(slivers, null, null)
+                : widget.child;
             break;
         }
 
-        Widget content = widget.child is NestedScrollView
-            ? NestedScrollView(
-                headerSliverBuilder:
-                    (widget.child as NestedScrollView).headerSliverBuilder,
-                body: (widget.child as NestedScrollView).body,
-                key: (widget.child as NestedScrollView).key,
-                controller: scrollController,
-                scrollDirection:
-                    (widget.child as NestedScrollView).scrollDirection,
-                reverse: (widget.child as NestedScrollView).reverse,
-                physics: (widget.child as NestedScrollView).physics,
-                dragStartBehavior:
-                    (widget.child as NestedScrollView).dragStartBehavior,
-                floatHeaderSlivers:
-                    (widget.child as NestedScrollView).floatHeaderSlivers,
-                clipBehavior: (widget.child as NestedScrollView).clipBehavior,
-                restorationId: (widget.child as NestedScrollView).restorationId,
-                scrollBehavior:
-                    (widget.child as NestedScrollView).scrollBehavior,
-              )
-            : CustomScrollView(
-                controller: scrollController,
-                slivers: slivers,
-              );
-
-        if (widget.enableRefresh) {
-          return RefreshIndicator(
-            notificationPredicate: (notification) {
-              return true;
-            },
-            color: Theme.of(context).primaryColor,
-            onRefresh: _refresh,
-            child: content,
-          );
-        } else {
-          return content;
-        }
+        return NotificationListener<ScrollNotification>(
+          onNotification: _handleScrollNotification,
+          child: NotificationListener<OverscrollIndicatorNotification>(
+            onNotification: _handleGlowNotification,
+            child: widget.onRefresh == null
+                ? content
+                : RefreshIndicator(
+                    notificationPredicate: (notification) {
+                      return true;
+                    },
+                    onRefresh: _refresh,
+                    child: content,
+                  ),
+          ),
+        );
       },
     );
+  }
+
+  List<Widget> _buildSliversByChild() {
+    Widget? child = widget.child;
+    List<Widget> slivers = [];
+    if (child is ScrollView) {
+      if (child is BoxScrollView) {
+        // ignore: invalid_use_of_protected_member
+        Widget sliver = child.buildChildLayout(context);
+        if (child.padding != null) {
+          slivers = [SliverPadding(sliver: sliver, padding: child.padding!)];
+        } else {
+          slivers = [sliver];
+        }
+      } else {
+        // ignore: invalid_use_of_protected_member
+        slivers = List.from(child.buildSlivers(context), growable: true);
+      }
+    } else if (child is SingleChildScrollView) {
+      if (child.child != null) {
+        slivers = [
+          SliverPadding(
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([child.child!]),
+            ),
+            padding: child.padding ?? EdgeInsets.zero,
+          ),
+        ];
+      }
+    } else if (child is! Scrollable) {
+      slivers = [
+        SliverToBoxAdapter(
+          child: child,
+        )
+      ];
+    }
+    if (widget.header != null) {
+      slivers.insert(
+          0,
+          SliverToBoxAdapter(
+            child: Column(
+              children: widget.header!,
+            ),
+          ));
+    }
+    if (widget.footer != null) {
+      slivers.add(SliverToBoxAdapter(
+        child: Column(
+          children: widget.footer!,
+        ),
+      ));
+    }
+    if (widget.onLoad != null) {
+      slivers.add(SliverToBoxAdapter(
+        child: getLoadFooter(),
+      ));
+    }
+    return slivers;
+  }
+
+  // 通过child构建列表组件
+  Widget _buildListBodyByChild(
+      List<Widget> slivers, Widget? header, Widget? footer) {
+    Widget child = widget.child;
+    if (child is ScrollView) {
+      return CustomScrollView(
+        cacheExtent: child.cacheExtent,
+        key: child.key,
+        scrollDirection: child.scrollDirection,
+        semanticChildCount: child.semanticChildCount,
+        slivers: slivers,
+        dragStartBehavior: child.dragStartBehavior,
+        reverse: child.reverse,
+      );
+    } else if (child is SingleChildScrollView) {
+      return CustomScrollView(
+        scrollDirection: child.scrollDirection,
+        slivers: slivers,
+        dragStartBehavior: child.dragStartBehavior,
+        reverse: child.reverse,
+      );
+    } else if (child is Scrollable) {
+      return Scrollable(
+        axisDirection: child.axisDirection,
+        semanticChildCount: child.semanticChildCount,
+        dragStartBehavior: child.dragStartBehavior,
+        viewportBuilder: (context, position) {
+          Viewport viewport =
+              child.viewportBuilder(context, position) as Viewport;
+          return viewport;
+        },
+      );
+    } else {
+      return CustomScrollView(
+        slivers: slivers,
+      );
+    }
+  }
+
+  bool _handleScrollNotification(ScrollNotification notification) {
+    if (notification.metrics.extentAfter >= 50) {
+      if (widget.onLoad != null &&
+          controller.state != LoaderState.completed &&
+          !controller.isLoading) {
+        controller.isLoading = true;
+        widget.onLoad!();
+      }
+    }
+
+    return false;
+  }
+
+  bool _handleGlowNotification(OverscrollIndicatorNotification notification) {
+    return false;
   }
 
   Future<void> _refresh() async {
@@ -196,93 +264,99 @@ class _LoaderState extends State<Loader> {
   }
 
   /// 加载组件
-  List<Widget> getLoadingView(BoxConstraints constraints) {
-    return [
-      SliverToBoxAdapter(
-        child: SizedBox(
-          width: constraints.maxWidth,
-          height: constraints.maxHeight,
-          child: Center(
-            child: Image.asset(
-              "assets/images/loadings.gif",
-              width: 100,
+  Widget getLoadingView(BoxConstraints constraints) {
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: SizedBox(
+            width: constraints.maxWidth,
+            height: constraints.maxHeight + 1,
+            child: Center(
+              child: Image.asset(
+                "assets/images/icon_loading.png",
+                width: 100,
+              ),
             ),
           ),
-        ),
-      )
-    ];
+        )
+      ],
+    );
   }
 
   /// 空数据组件
-  List<Widget> getNoDataView(BoxConstraints constraints) {
-    return [
-      SliverToBoxAdapter(
-        child: InkWell(
-          onTap: () {
-            if (widget.onNoData != null) {
-              widget.onError!();
-            }
-          },
-          child: SizedBox(
-            width: constraints.maxWidth,
-            height: constraints.maxHeight,
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    "assets/images/ic_load_no_data.gif",
-                    width: 200,
-                  ),
-                  const SizedBox(height: 20),
-                  const Text(
-                    "暂无数据，点击重新加载",
-                    style: TextStyle(color: Colors.black),
-                  )
-                ],
+  Widget getNoDataView(BoxConstraints constraints) {
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: InkWell(
+            onTap: () {
+              if (widget.onNoData != null) {
+                widget.onError!();
+              }
+            },
+            child: SizedBox(
+              width: constraints.maxWidth,
+              height: constraints.maxHeight + 1,
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      "assets/images/icon_no_data.png",
+                      width: 200,
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      "暂无数据，点击重新加载",
+                      style: TextStyle(color: Colors.black),
+                    )
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      )
-    ];
+        )
+      ],
+    );
   }
 
   /// 错误组件
-  List<Widget> getErrorView(BoxConstraints constraints) {
-    return [
-      SliverToBoxAdapter(
-        child: InkWell(
-          onTap: () {
-            if (widget.onError != null) {
-              widget.onError!();
-            }
-          },
-          child: SizedBox(
-            width: constraints.maxWidth,
-            height: constraints.maxHeight,
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    "assets/images/ic_load_error.gif",
-                    width: 200,
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  const Text(
-                    "加载错误，点击重试",
-                    style: TextStyle(color: Colors.black),
-                  )
-                ],
+  Widget getErrorView(BoxConstraints constraints) {
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: InkWell(
+            onTap: () {
+              if (widget.onError != null) {
+                widget.onError!();
+              }
+            },
+            child: SizedBox(
+              width: constraints.maxWidth,
+              height: constraints.maxHeight + 1,
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Image.asset(
+                      "assets/images/icon_error.png",
+                      width: 200,
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    const Text(
+                      "加载错误，点击重试",
+                      style: TextStyle(color: Colors.black),
+                    )
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      )
-    ];
+        )
+      ],
+    );
   }
 
   /// 内容
@@ -294,6 +368,11 @@ class _LoaderState extends State<Loader> {
       if (child is BoxScrollView) {
         // ignore: invalid_use_of_protected_member
         Widget sliver = child.buildChildLayout(context);
+        if (child is ListView) {
+          sliver = SliverToBoxAdapter(
+            child: child,
+          );
+        }
         if (child.padding != null) {
           slivers = [SliverPadding(sliver: sliver, padding: child.padding!)];
         } else {
@@ -327,7 +406,7 @@ class _LoaderState extends State<Loader> {
         ),
       ));
     }
-    if (widget.enableLoadMore) {
+    if (widget.onLoad != null) {
       slivers.add(SliverToBoxAdapter(
         child: getLoadFooter(),
       ));
@@ -386,18 +465,31 @@ class LoaderController extends ChangeNotifier {
   }
 
   /// 加载完成
-  void loadFinish({List<dynamic>? data, bool noMore = false}) {
-    if ((data ?? <dynamic>[]).isEmpty) {
-      setLoadState(LoaderState.noData);
-    } else if (noMore) {
+  void loadFinish({dynamic data, bool noMore = false}) {
+    final temp = LoaderState.values[state.index];
+    if (data != null) {
+      if (data is List) {
+        if (temp == LoaderState.loading && data.isEmpty) {
+          setLoadState(LoaderState.noData);
+        } else if (noMore) {
+          loadEnd.value = true;
+          setLoadState(LoaderState.completed);
+        } else {
+          loadEnd.value = false;
+          setLoadState(LoaderState.finish);
+        }
+      } else {
+        loadEnd.value = true;
+        setLoadState(LoaderState.completed);
+      }
+    } else {
       loadEnd.value = true;
       setLoadState(LoaderState.completed);
-    } else {
-      loadEnd.value = false;
-      setLoadState(LoaderState.finish);
     }
     isLoading = false;
-    notifyListeners();
+    if (temp != state) {
+      notifyListeners();
+    }
   }
 
   /// 加载无数据
@@ -415,42 +507,3 @@ class LoaderController extends ChangeNotifier {
     notifyListeners();
   }
 }
-
-/*
-class LoaderController {
-  LoaderNotifier _notify = LoaderNotifier();
-
-  ///
-  LoaderNotifier get notify => _notify;
-
-  ///
-  void setNotifier(LoaderNotifier notifier) {
-    _notify = notifier;
-  }
-
-  /// 加载出错
-  void loadError({String? msg}) {
-    notify.loadError(msg: msg);
-  }
-
-  /// 加载完成
-  Future<void> loadFinish({List<dynamic>? data, bool noMore = false}) async {
-    if ((data ?? []).isEmpty) {
-      notify.loadNullData();
-    } else {
-      notify.loadFinish(noMore: noMore);
-    }
-  }
-
-  /// 加载无数据
-  void loadNullData({String? msg}) {
-    notify.loadNullData(msg: msg);
-  }
-
-  /// 正在加载
-  void loading() {
-    notify.loading();
-  }
-}
-
- */

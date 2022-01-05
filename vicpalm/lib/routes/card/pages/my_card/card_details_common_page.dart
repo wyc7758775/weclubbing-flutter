@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/12/31 16:34
 /// 说明:
@@ -93,6 +92,10 @@ class _InviteShowPageState extends State<InviteShowPage> {
     String role = "0",
     Function(ShareCallbackEntity result)? callBack,
   }) {
+    if (widget.data.merchantCode == null) {
+      DSToast.show(text: "商家code为空, 未能生成分享参数");
+    }
+
     _shareController.getShareParams(
       model: ShareInviteEntity(
         role: role,
@@ -164,10 +167,11 @@ class _InviteShowPageState extends State<InviteShowPage> {
                   url: "assets/images/share/IMBusinessManager.png",
                   onTap: () {
                     if ((_shareCallback2or3.value.webPageUrl ?? "")
-                        .isNotEmpty) {
+                            .isNotEmpty &&
+                        (_shareCallback2or3.value.userName ?? "").isNotEmpty) {
                       ShareUtil().shareMiniProgram(
                         webPageUrl: _shareCallback2or3.value.webPageUrl!,
-                        userName: _userController.userInfo.username ?? "",
+                        userName: _shareCallback2or3.value.userName!,
                         title: title,
                         image: image,
                       );
@@ -180,10 +184,11 @@ class _InviteShowPageState extends State<InviteShowPage> {
                 text: "邀请共享合伙人",
                 url: "assets/images/share/IMsalesman.png",
                 onTap: () {
-                  if ((_shareCallback0.value.webPageUrl ?? "").isNotEmpty) {
+                  if ((_shareCallback0.value.webPageUrl ?? "").isNotEmpty &&
+                      (_shareCallback0.value.userName ?? "").isNotEmpty) {
                     ShareUtil().shareMiniProgram(
                       webPageUrl: _shareCallback0.value.webPageUrl!,
-                      userName: _userController.userInfo.username ?? "",
+                      userName: _shareCallback0.value.userName!,
                       title: title,
                       image: image,
                     );

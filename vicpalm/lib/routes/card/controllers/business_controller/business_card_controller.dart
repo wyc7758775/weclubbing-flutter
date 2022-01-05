@@ -2,29 +2,29 @@ import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_button_icon_colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_colleague_card_item_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_exchange_list_entity.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_exchange.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_details_common_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_list_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
@@ -47,7 +47,6 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../other_card_details_controller.dart';
@@ -168,6 +167,40 @@ class BusinessCardController extends GetxController
     changeSwitchAllowModify(value, 'modify');
   }
 
+  final _iconColors = <String, int>{
+    'bgColor': 0xff45A2F4,
+    'iconColor': 0xffffffff,
+  }.obs;
+
+  ///
+  Map<String, int> get iconColors => _iconColors;
+
+  set iconColors(Map<String, int> value) {
+    _iconColors(value);
+  }
+
+  /// 名片详情
+  final _cardDetail = CardInfoResponseData().obs;
+
+  ///
+  CardInfoResponseData get cardDetail => _cardDetail.value;
+
+  ///
+  set cardDetail(CardInfoResponseData value) {
+    _cardDetail(value);
+  }
+
+  /// 是否显示头部
+  final _showListHead = false.obs;
+
+  ///
+  bool get showListHead => _showListHead.value;
+
+  ///
+  set showListHead(bool value) {
+    _showListHead(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -178,6 +211,12 @@ class BusinessCardController extends GetxController
   /// 初始化数据
   void iniData() {
     CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    _cardDetail(cardDetail);
+    if (cardDetail.merchantCode != null &&
+        _userController.userInfo.merchantCode != null &&
+        cardDetail.merchantCode == _userController.userInfo.merchantCode) {
+      _showListHead(true);
+    }
     String tempPhone = '*******', tempWx = '******';
     if (isLookEachOther()) {
       tempPhone = cardDetail.phone ?? '******';
@@ -195,6 +234,14 @@ class BusinessCardController extends GetxController
     }
 
     getMenuNames();
+
+    _iconColors(BusinessIconColors.getColors(cardDetail.styleId ?? ''));
+    _cardDetailController.iconColorByInvite = {
+      'bgColor':
+          BusinessIconColors.getColors(cardDetail.styleId ?? '')['bgColor']
+              as int,
+      'fontColor': 0xffffffff,
+    };
   }
 
   /// 是否有查看联系方式的权限
@@ -298,63 +345,63 @@ class BusinessCardController extends GetxController
     List<Map<String, dynamic>> tempWidgets = [
       <String, dynamic>{
         'text': BusinessFunctions.jumpMiniProgram.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_crm_outline,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.clerkEdit.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_edit_fill,
         'isShow':
             (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
                 _cardDetailController.isMind,
       },
       <String, dynamic>{
         'text': BusinessFunctions.poster.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_image_fill,
         'isShow': true,
         'router': BusinessCardRouteKeys.dailyPoster,
       },
       <String, dynamic>{
         'text': BusinessFunctions.share.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_share_arrow_fill,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.market.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_commodity_fill,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.takeClerk.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_photograph_fill,
         'isShow': _cardDetailController.isMind,
         'router': BusinessCardRouteKeys.takeClerk,
       },
       <String, dynamic>{
         'text': BusinessFunctions.linkPhone.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_phone_fill,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.exchange.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_exchange_fill,
         'isShow': !_cardDetailController.isMind,
       },
       <String, dynamic>{
         'text': BusinessFunctions.teamIm.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_comunite_fill,
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.teamIm,
       },
       <String, dynamic>{
         'text': BusinessFunctions.myTeam.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_shared_partner_fill,
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.myTeam,
       },
       <String, dynamic>{
         'text': teamText(),
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_team_fill,
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.colleagueAddressList,
       },
@@ -555,9 +602,14 @@ class BusinessCardController extends GetxController
     }
   }
 
+  ///
   final ItemScrollController itemScrollController = ItemScrollController();
-  final originList = <Languages>[].obs;
-  final dataList = <Languages>[].obs;
+
+  ///
+  final originList = <LanguagesItsElite>[].obs;
+
+  ///
+  final dataList = <LanguagesItsElite>[].obs;
 
   /// 获取旗下精英列表
   void getTheEliteMemberList({
@@ -572,11 +624,11 @@ class BusinessCardController extends GetxController
           limit: limit,
           merchantCode: cardDetail.merchantCode ?? '',
           filter: filter);
-      if (_result != null && _result.data != null) {
+      if (_result.data != null) {
         if (_result.data!.isNotEmpty) {
           List<BusinessColleagueCardItemData> groupsClerks = _result.data ?? [];
           originList.assignAll(groupsClerks.map((v) {
-            Languages model = Languages.fromJson(v.toJson());
+            LanguagesItsElite model = LanguagesItsElite.fromJson(v.toJson());
             final String tag = PinyinHelper.getFirstWordPinyin(model.name)
                 .substring(0, 1)
                 .toUpperCase();
@@ -606,7 +658,7 @@ class BusinessCardController extends GetxController
     }
   }
 
-  void _handleList(List<Languages> list) {
+  void _handleList(List<LanguagesItsElite> list) {
     dataList.clear();
     if (ObjectUtil.isEmpty(list)) {
       return;
@@ -697,7 +749,14 @@ class BusinessCardController extends GetxController
 
   ///
   void navMyTeam() {
-    Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+    Get.toNamed<dynamic>(
+      CardPageKeys.selfTeam,
+      arguments: SelfTeamPageProps(
+        storeCode: _cardDetailController.cardDetails.merchantCode ?? '',
+        userCode: _cardDetailController.cardDetails.userCode ?? '',
+        merchantName: _cardDetailController.cardDetails.merchantName ?? '',
+      ),
+    );
   }
 
   ///
@@ -926,7 +985,6 @@ class BusinessCardController extends GetxController
       if (_resultSort != null && _resultSort.isNotEmpty) {
         for (final item in _resultSort) {
           if (item.code != null && item.code == "clerk.position.edit") {
-            print(item.value);
             _switchAllowModifyValue(item.value == '1' ? true : false);
             break;
           }
@@ -943,6 +1001,7 @@ class BusinessCardController extends GetxController
     } finally {}
   }
 
+  ///
   Future<void> changeSwitchAllowModify(bool value, String type) async {
     try {
       CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
@@ -953,6 +1012,9 @@ class BusinessCardController extends GetxController
         );
         if (_resultLookCard) {
           DSToast.show(text: '修改成功');
+          final merchantInfo = _userController.merchantInfo;
+          merchantInfo.lookEachOther = value ? 1 : 0;
+          _userController.merchantInfo = merchantInfo;
         } else {
           _switchAllowSeeValue(!value);
           DSToast.show(text: '修改失败');
@@ -985,5 +1047,24 @@ class BusinessCardController extends GetxController
     } catch (error) {
       Logger().debug('changeSwitchAllowModify', error: error);
     } finally {}
+  }
+
+  ///
+  void handleCardDetailsCommon() {
+    CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    final role = cardDetail.role;
+    final merchantCode = cardDetail.merchantCode;
+    final title = "${cardDetail.merchantName}, 诚邀您的加入!";
+    final image =
+        cardDetail.merchantBgUrls != null ? cardDetail.merchantBgUrls![0] : "";
+
+    CardDetailsCommonPage.inviteShow(
+      data: InvitePartnersRequest(
+        role: role,
+        merchantCode: merchantCode,
+        title: title,
+        image: image,
+      ),
+    );
   }
 }

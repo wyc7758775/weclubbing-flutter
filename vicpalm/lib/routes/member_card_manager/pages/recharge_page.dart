@@ -16,7 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recharge_page_bindings.dart';
@@ -837,12 +836,14 @@ class RechargePage extends GetView<RechargePageController>
                       SizedBox(
                         width: 8,
                       ),
-                      Text(cellList[index],
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style:
-                              TextStyle(color: Color(0xff37424D), fontSize: 16),
-                          textAlign: TextAlign.center,),
+                      Text(
+                        cellList[index],
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style:
+                            TextStyle(color: Color(0xff37424D), fontSize: 16),
+                        textAlign: TextAlign.center,
+                      ),
                     ],
                   ),
                   index == 0

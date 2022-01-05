@@ -12,10 +12,6 @@ class EditCardBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    /// 选择模板控制器
-    Get.lazyPut<ChooseCardTemplateController>(
-        () => ChooseCardTemplateController());
-
     /// 名片编辑控制器
     Get.lazyPut<EditCardController>(() => EditCardController());
 

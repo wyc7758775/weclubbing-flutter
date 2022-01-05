@@ -63,8 +63,11 @@ class BusinessCardSign extends StatelessWidget {
         style: Get.context!.t16.fw700,
       ),
       if (_cardDetailController.isMind)
-        DSImage.asset('assets/images/user/user_tab_page/icon_position.png',
-            width: Get.context!.wbSize.s16, height: Get.context!.wbSize.s16),
+        Icon(
+          WBIcons.icon_square_edit_outline,
+          size: Get.context!.wbSize.s16,
+          color: Color(_businessCardController.iconColors['bgColor']!),
+        ),
     ]);
   }
 

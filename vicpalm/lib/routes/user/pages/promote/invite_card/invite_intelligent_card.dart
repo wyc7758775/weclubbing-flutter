@@ -597,7 +597,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
     List<Widget> viewList = List.generate(
       itemList.length,
       (index) {
-        return InputItemFirst(
+        return InputItemFirst.input(
           hint: itemList[index]["hint"] as String,
           hintText: itemList[index]["hintText"] as String,
           isRequired: itemList[index]["isRequired"] as bool,

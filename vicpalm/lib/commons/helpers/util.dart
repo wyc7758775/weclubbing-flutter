@@ -5,6 +5,7 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/constants/role_texts.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:crypton/crypton.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +64,8 @@ class Util {
   }
 
   /// yuan2fen kg2g
-  static String getPriceInYuan2Fen(String paramsPrice, {int coefficient = 100}) {
+  static String getPriceInYuan2Fen(String paramsPrice,
+      {int coefficient = 100}) {
     final double? tempPrice = double.tryParse(paramsPrice);
     if (tempPrice == null) {
       return "";
@@ -75,7 +77,8 @@ class Util {
   }
 
   /// fen2yuan kg2g
-  static String getPriceInFen2yuan(String paramsPrice, {bool sample = false, int coefficient = 100}) {
+  static String getPriceInFen2yuan(String paramsPrice,
+      {bool sample = false, int coefficient = 100}) {
     final double? tempPrice = double.tryParse(paramsPrice);
     if (tempPrice == null) {
       return "";
@@ -295,14 +298,14 @@ class Util {
     for (int i = 0; i < str.length; i++) {
       int hs = str.codeUnitAt(i);
       if (0xd800 <= hs && hs <= 0xdbff) {
-        if (str.length > 1) {
+        if (i + 1 < str.length) {
           int ls = str.codeUnitAt(i + 1);
           int uc = ((hs - 0xd800) * 0x400) + (ls - 0xdc00) + 0x10000;
           if (0x1d000 <= uc && uc <= 0x1f77f) {
             return true;
           }
         }
-      } else if (str.length > 1) {
+      } else if (i + 1 < str.length) {
         int ls = str.codeUnitAt(i + 1);
         if (ls == 0x20e3) {
           return true;
@@ -316,13 +319,30 @@ class Util {
           return true;
         } else if (0x3297 <= hs && hs <= 0x3299) {
           return true;
-        } else if (hs == 0xa9 || hs == 0xae || hs == 0x303d || hs == 0x3030
-            || hs == 0x2b55 || hs == 0x2b1c || hs == 0x2b1b
-            || hs == 0x2b50) {
+        } else if (hs == 0xa9 ||
+            hs == 0xae ||
+            hs == 0x303d ||
+            hs == 0x3030 ||
+            hs == 0x2b55 ||
+            hs == 0x2b1c ||
+            hs == 0x2b1b ||
+            hs == 0x2b50) {
           return true;
         }
       }
     }
     return false;
+  }
+
+  /// 根据当前角色返回对应的名称
+  /// todo: 这里的负一，dart可以使用么？
+  static String getRoleText(int role) {
+    Map<int, String> tempRoleText = {
+      2: RoleText.role2,
+      1: RoleText.role1,
+      0: RoleText.role0,
+      -1: RoleText.roleMinusOne,
+    };
+    return tempRoleText[role] ?? RoleText.roleMinusOne;
   }
 }

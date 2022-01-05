@@ -21,6 +21,9 @@ class MerchantMap extends StatefulWidget {
     required this.dataList,
     required this.mainPoint,
     required this.province,
+    this.lineColor = Colors.black,
+    this.backGroundColor = Colors.blue,
+    this.provinceTap,
   }) : super(key: key);
 
   /// 宽
@@ -37,6 +40,15 @@ class MerchantMap extends StatefulWidget {
 
   /// 省
   final String province;
+
+  /// 线颜色
+  final Color lineColor;
+
+  /// 背景颜色
+  final Color backGroundColor;
+
+  /// 点击省回调
+  final Function(MerchantMapPoint data)? provinceTap;
 
   @override
   _MerchantMapState createState() => _MerchantMapState();
@@ -374,6 +386,9 @@ class _MerchantMapState extends State<MerchantMap>
               }
             }
             if (dataIndex != -1) {
+              if (widget.provinceTap != null) {
+                widget.provinceTap!(amapGeoList[dataIndex]);
+              }
               loadData(code: mapEntity.adCode ?? 10000);
             }
           }
@@ -489,6 +504,8 @@ class _MerchantMapState extends State<MerchantMap>
                             center: start,
                             level: 0,
                             province: widget.province,
+                            backGroundColor: widget.backGroundColor,
+                            lineColor: widget.lineColor,
                           ),
                         ),
                       )
@@ -567,165 +584,6 @@ class _MerchantMapState extends State<MerchantMap>
 }
 
 ///
-class TestPaint extends CustomPainter {
-  ///
-  TestPaint(this.animation, this.repait) : super(repaint: repait);
-  final ValueNotifier<double> animation;
-  final Listenable repait;
-  @override
-  void paint(Canvas canvas, Size size) {
-    // canvas.drawCircle(Offset(100, 100), 3, Paint()..color = Colors.red);
-
-    // Path path = Path();
-    //
-    // Offset p1 = const Offset(100, 100);
-    // // Offset p2 = const Offset(300, 100);
-    // // Offset p3 = const Offset(500, 300);
-    //
-    // // List<Offset> points = [p1, p2, p3];
-    //
-    // double p0x = 200;
-    // double p0y = 200;
-    //
-    // final point = p1;
-    //
-    // // for (final point in points) {
-    // final p1x = p0x + (p0x - point.dx) * 0.75;
-    // final p1y = p0y + (p0y - point.dy) * 0.25;
-    //
-    // path.moveTo(p0x, p0y);
-    //
-    // path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
-    //
-    // final paint = Paint()
-    //   ..color = Colors.red[400]!
-    //   ..style = PaintingStyle.stroke
-    //   ..strokeWidth = 2;
-    //
-    // /// 画曲线
-    // // canvas.drawPath(
-    // //     path,
-    // //     Paint()
-    // //       ..color = Colors.red[400]!
-    // //       ..style = PaintingStyle.stroke
-    // //       ..strokeWidth = 2);
-    //
-    // PathMetrics pms = path.computeMetrics();
-    //
-    // Path plane = Path();
-    // for (var pm in pms) {
-    //   final tangent = pm.getTangentForOffset(pm.length * (animation.value));
-    //   if (tangent != null) {
-    //     plane.moveTo(0, 0);
-    //     // plane.moveTo(tangent.position.dx, tangent.position.dy);
-    //
-    //     double a = 10;
-    //     double b = 20;
-    //
-    //     plane.relativeLineTo(-a, -b);
-    //     plane.relativeLineTo(b, 0);
-    //     plane.relativeLineTo(-a, b);
-    //
-    //     plane.close();
-    //     canvas.drawCircle(tangent.position, 3, Paint());
-    //
-    //     // canvas.translate(tangent.position.dx, tangent.position.dy);
-    //     // canvas.rotate(3 * pi / 2 - tangent.angle);
-    //     // canvas.drawPath(plane, paint);
-    //     // canvas.rotate(-(3 * pi / 2 - tangent.angle));
-    //     // canvas.translate(-tangent.position.dx, -tangent.position.dy);
-    //   }
-    // }
-    // }
-  }
-
-  @override
-  bool shouldRepaint(TestPaint oldDelegate) {
-    return oldDelegate.repait != repait;
-  }
-}
-
-/*
-///
-class TestPaint extends CustomPainter {
-  ///
-  TestPaint(this.animation) : super(repaint: MapListenable([animation]));
-
-  ///
-  final ValueNotifier<double> animation;
-
-  @override
-  void paint(Canvas canvas, Size size) async {
-    // Path path = Path();
-    //
-    // Offset p1 = const Offset(100, 100);
-    // Offset p2 = const Offset(300, 100);
-    // Offset p3 = const Offset(500, 300);
-    //
-    // List<Offset> points = [p1, p2, p3];
-    //
-    // double p0x = 200;
-    // double p0y = 200;
-    //
-    // for (final point in points) {
-    //   final p1x = p0x + (p0x - point.dx) * 0.75;
-    //   final p1y = p0y + (p0y - point.dy) * 0.25;
-    //
-    //   path.moveTo(p0x, p0y);
-    //
-    //   path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
-    //
-    //   final paint = Paint()
-    //     ..color = Colors.red[400]!
-    //     ..style = PaintingStyle.stroke
-    //     ..strokeWidth = 2;
-    //
-    //   /// 画曲线
-    //   canvas.drawPath(
-    //       path,
-    //       Paint()
-    //         ..color = Colors.red[400]!
-    //         ..style = PaintingStyle.stroke
-    //         ..strokeWidth = 2);
-    //
-    //   PathMetrics pms = path.computeMetrics();
-    //
-    //   for (var pm in pms) {
-    //     final tangent = pm.getTangentForOffset(pm.length * (animation.value));
-    //     if (tangent != null) {
-    //       Path plane = Path();
-    //
-    //       plane.moveTo(0, 0);
-    //       // plane.moveTo(tangent.position.dx, tangent.position.dy);
-    //
-    //       double a = 10;
-    //       double b = 20;
-    //
-    //       plane.relativeLineTo(-a, -b);
-    //       plane.relativeLineTo(b, 0);
-    //       plane.relativeLineTo(-a, b);
-    //
-    //       plane.close();
-    //
-    //       canvas.translate(tangent.position.dx, tangent.position.dy);
-    //       canvas.rotate(3 * pi / 2 - tangent.angle);
-    //       canvas.drawPath(plane, paint);
-    //       canvas.rotate(-(3 * pi / 2 - tangent.angle));
-    //       canvas.translate(-tangent.position.dx, -tangent.position.dy);
-    //     }
-    //   }
-    // }
-  }
-
-  @override
-  bool shouldRepaint(covariant TestPaint oldDelegate) {
-    return oldDelegate.animation != animation;
-  }
-}
-
- */
-
-///
 class AnimationPaint extends CustomPainter {
   /// 动画
   final ValueNotifier<double> animation;
@@ -766,7 +624,7 @@ class AnimationPaint extends CustomPainter {
   /// 绘画
   void draw(Canvas canvas) {
     final paint = Paint()
-      ..color = Colors.red[400]!
+      ..color = Colors.yellow[400]!
       ..style = PaintingStyle.fill
       ..strokeWidth = 2;
 
@@ -777,8 +635,6 @@ class AnimationPaint extends CustomPainter {
       }
       double p0x = center.x.toDouble();
       double p0y = center.y.toDouble();
-
-      // final temp = dataList[0];
 
       double p2x = temp.lng!;
       double p2y = temp.lat!;
@@ -883,6 +739,8 @@ class MapPaint extends CustomPainter {
     required this.dataList,
     required this.level,
     required this.province,
+    required this.backGroundColor,
+    required this.lineColor,
   }) : super(repaint: MapListenable([scale, index, offset]));
 
   /// 缩放
@@ -909,17 +767,23 @@ class MapPaint extends CustomPainter {
   /// 起点省
   final String province;
 
+  /// 线颜色
+  final Color lineColor;
+
+  /// 背景颜色
+  final Color backGroundColor;
+
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate(offset.value.dx, offset.value.dy);
     canvas.scale(scale.value);
     final Paint paint = Paint()
-      ..color = DSColors.primaryColor
+      ..color = lineColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2 * (1 / scale.value);
 
     final Paint paintFill = Paint()
-      ..color = Colors.blue[900]!
+      ..color = backGroundColor
       ..style = PaintingStyle.fill;
 
     final paintHeight = Paint()
@@ -927,7 +791,7 @@ class MapPaint extends CustomPainter {
       ..style = PaintingStyle.fill;
 
     final Paint paintStock = Paint()
-      ..color = Colors.yellow
+      ..color = lineColor
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 

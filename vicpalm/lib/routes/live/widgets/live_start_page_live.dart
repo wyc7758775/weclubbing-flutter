@@ -41,129 +41,199 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
         textStyle: context.t15.color_white(context),
         reloadTextStyle: context.t15.color_white(context),
         builder: (BuildContext context) {
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Row(),
-                const LiveStartHeadWidgets(),
-                Container(
-                  decoration:
-                      BoxDecoration(borderRadius: BorderRadius.circular(12)),
-                  clipBehavior: Clip.hardEdge,
-                  child: DSCellGroupTheme.merge(
-                    data: DSCellGroupTheme.of(context).copyWith(
-                      backgroundColor: Colors.white.withOpacity(0.16),
-                      borderColor: Colors.white.withOpacity(0.04),
-                    ),
-                    child: DSCellTheme.merge(
-                      data: DSCellTheme.of(context).copyWith(
-                        highlightColor: Colors.white.withOpacity(0.1),
-                        backgroundColor: Colors.transparent,
-                        titleTextStyle: _cellThemeData.titleTextStyle!
-                            .copyWith(color: Colors.white),
+          return SingleChildScrollView(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Column(
+                children: [
+                  const SizedBox(height: 100),
+                  const LiveStartHeadWidgets(),
+                  const SizedBox(height: 11),
+                  Container(
+                    decoration:
+                        BoxDecoration(borderRadius: BorderRadius.circular(12)),
+                    clipBehavior: Clip.hardEdge,
+                    child: DSCellGroupTheme.merge(
+                      data: DSCellGroupTheme.of(context).copyWith(
+                        backgroundColor: Colors.white.withOpacity(0.16),
                         borderColor: Colors.white.withOpacity(0.04),
-                        iconSize: 16,
-                        rightIconColor: Colors.white,
                       ),
-                      child: DSCellGroup(
-                        border: false,
-                        children: [
-                          if (_controller.liveRemaiTimeStr.isNotEmpty)
-                            DSCell(
-                              title: '剩余时长',
-                              rightIconWidget: Text(
-                                _controller.liveRemaiTimeStr,
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 14),
-                              ),
-                            ),
-                          Obx(() {
-                            final _isPrivate = _controller.openPrivate;
-                            return DSCell(
-                              title: '直播间私密房间',
-                              rightIconWidget: DSSwitch(
-                                value: _isPrivate,
-                                onChange: ({required bool value}) {
-                                  _controller.openPrivate = value;
-                                },
-                              ),
-                            );
-                          }),
-                          AutoHideKeyboard.single(
-                            child: Obx(() {
-                              final _isPrivate = _controller.openPrivate;
-                              if (!_isPrivate) {
-                                return const SizedBox.shrink();
-                              }
-                              return TextField(
-                                controller: _controller.privatePasswordCtrl,
-                                inputFormatters: [
-                                  _controller.privatePasswordFt
-                                ],
-                                autofocus: false,
-                                autocorrect: false,
-                                enableSuggestions: false,
-                                scrollPadding: EdgeInsets.zero,
-                                textInputAction: TextInputAction.done,
-                                style: CustomTheme.title3
-                                    .copyWith(color: Colors.white),
-                                decoration: InputDecoration(
-                                  contentPadding: const EdgeInsets.symmetric(
-                                      horizontal: 12, vertical: 0),
-                                  hintText: '请输入直播间密码',
-                                  hintStyle: CustomTheme.title3
-                                      .copyWith(color: Colors.white),
-                                  enabledBorder: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
+                      child: DSCellTheme.merge(
+                        data: DSCellTheme.of(context).copyWith(
+                          highlightColor: Colors.white.withOpacity(0.1),
+                          backgroundColor: Colors.transparent,
+                          titleTextStyle: _cellThemeData.titleTextStyle!
+                              .copyWith(color: Colors.white),
+                          borderColor: Colors.white.withOpacity(0.04),
+                          iconSize: 16,
+                          rightIconColor: Colors.white,
+                        ),
+                        child: DSCellGroup(
+                          border: false,
+                          children: [
+                            if (_controller.liveRemaiTimeStr.isNotEmpty)
+                              DSCell(
+                                title: '剩余时长',
+                                rightIconWidget: Text(
+                                  _controller.liveRemaiTimeStr,
+                                  style: const TextStyle(
+                                      color: Colors.white, fontSize: 14),
                                 ),
-                                buildCounter: (
-                                  BuildContext context, {
-                                  required int currentLength,
-                                  required int? maxLength,
-                                  required bool isFocused,
-                                }) =>
-                                    null,
-                                maxLength: 6,
-                                onChanged: (val) {
-                                  _controller.privatePassword = val;
-                                },
-                                onSubmitted: (_) {
-                                  _controller.openPrivate =
-                                      _controller.openPrivate;
-                                },
+                              ),
+                            Obx(() {
+                              final _isPrivate = _controller.openPrivate;
+                              return DSCell(
+                                title: '直播间私密房间',
+                                rightIconWidget: DSSwitch(
+                                  value: _isPrivate,
+                                  onChange: ({required bool value}) {
+                                    _controller.openPrivate = value;
+                                  },
+                                ),
                               );
                             }),
-                          ),
-                          const Padding(
-                            padding: EdgeInsets.only(left: 12),
-                            child: DSDivider(),
-                          ),
-                          DSCell(
-                            title: '编辑直播间分享海报',
-                            rightIcon: Icons.edit,
-                            border: false,
-                            onPress: () {},
-                          ),
-                        ],
+                            AutoHideKeyboard.single(
+                              child: Obx(() {
+                                final _isPrivate = _controller.openPrivate;
+                                if (!_isPrivate) {
+                                  return const SizedBox.shrink();
+                                }
+                                return TextField(
+                                  controller: _controller.privatePasswordCtrl,
+                                  inputFormatters: [
+                                    _controller.privatePasswordFt
+                                  ],
+                                  autofocus: false,
+                                  autocorrect: false,
+                                  enableSuggestions: false,
+                                  scrollPadding: EdgeInsets.zero,
+                                  textInputAction: TextInputAction.done,
+                                  style: CustomTheme.title3
+                                      .copyWith(color: Colors.white),
+                                  decoration: InputDecoration(
+                                    contentPadding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 0),
+                                    hintText: '请输入直播间密码',
+                                    hintStyle: CustomTheme.title3
+                                        .copyWith(color: Colors.white),
+                                    enabledBorder: InputBorder.none,
+                                    focusedBorder: InputBorder.none,
+                                  ),
+                                  buildCounter: (
+                                    BuildContext context, {
+                                    required int currentLength,
+                                    required int? maxLength,
+                                    required bool isFocused,
+                                  }) =>
+                                      null,
+                                  maxLength: 6,
+                                  onChanged: (val) {
+                                    _controller.privatePassword = val;
+                                  },
+                                  onSubmitted: (_) {
+                                    _controller.openPrivate =
+                                        _controller.openPrivate;
+                                  },
+                                );
+                              }),
+                            ),
+                            const Padding(
+                              padding: EdgeInsets.only(left: 12),
+                              child: DSDivider(),
+                            ),
+                            DSCell(
+                              title: '编辑直播间分享海报',
+                              rightIcon: Icons.edit,
+                              border: false,
+                              onPress: () {},
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                DSButton(
-                  text: '开始直播',
-                  type: DSButtonType.primary,
-                  size: DSButtonSize.large,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 13, horizontal: 64),
-                  onPress: _gotoLivePush,
-                ),
-                const Text(
-                  '—— 快邀请好友来看直播吧 ——',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ],
+                  const SizedBox(height: 80),
+                  DSButton(
+                    text: '开始直播',
+                    type: DSButtonType.primary,
+                    size: DSButtonSize.large,
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 13, horizontal: 64),
+                    onPress: _gotoLivePush,
+                  ),
+                  const SizedBox(height: 40),
+                  const Text(
+                    '—— 快邀请好友来看直播吧 ——',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      DSTouchable(
+                        onPress: () {
+                          print('朋友圈');
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 30,
+                              height: 30,
+                              child: DSImage.asset(
+                                'assets/images/live/share_pengyouquan_24.png',
+                                width: 22,
+                                height: 22,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      DSTouchable(
+                        onPress: () {
+                          print('微信');
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 30,
+                              height: 30,
+                              child: DSImage.asset(
+                                'assets/images/live/share_wechat_24.png',
+                                width: 22,
+                                height: 22,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      DSTouchable(
+                        onPress: () {
+                          print('链接');
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 30,
+                              height: 30,
+                              child: DSImage.asset(
+                                'assets/images/live/share_copy_24.png',
+                                width: 22,
+                                height: 22,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           );
         },

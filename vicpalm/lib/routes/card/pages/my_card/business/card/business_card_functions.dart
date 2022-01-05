@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
@@ -8,6 +9,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:path/path.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -31,7 +33,8 @@ class BusinessCardFunctions extends StatelessWidget {
         tempWidgets.add(
           DSGridItem(
             text: iconItem['text'] as String,
-            iconWidget: _buildIcon(iconItem['icon'] as String),
+            iconWidget: _buildIcon(iconItem['icon'] as IconData),
+            textStyle: Get.context!.t13.fw400.color_27292b(Get.context!),
             onPress: () {
               if (iconItem['router'] != null) {
                 _businessCardController.navRoutes<dynamic>(
@@ -63,11 +66,18 @@ class BusinessCardFunctions extends StatelessWidget {
           height: Get.context!.wbSize.s12,
         ),
         BusinessCardBox(
-          child: DSGrid(
-            scrollable: true,
-            columnNum: 3,
-            scrollableLineNum: 6,
-            children: getFunctions(),
+          child: DSGridTheme.merge(
+            data: DSGridThemeData(
+              itemContentSpacer: context.wbSize.s4,
+              scrollBarIndicatorColor:
+                  Color(_businessCardController.iconColors['bgColor']!),
+            ),
+            child: DSGrid(
+              scrollable: true,
+              columnNum: 3,
+              scrollableLineNum: 6,
+              children: getFunctions(),
+            ),
           ),
         ),
         SizedBox(
@@ -77,9 +87,23 @@ class BusinessCardFunctions extends StatelessWidget {
     );
   }
 
-  Widget _buildIcon(String icon) {
-    return DSImage.asset(icon,
-        width: Get.context!.wbSize.iconSize24,
-        height: Get.context!.wbSize.iconSize24);
+  Widget _buildIcon(IconData icon) {
+    return Obx(
+      () => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Color(
+              _businessCardController.iconColors['bgColor'] ?? 0xffffffff),
+        ),
+        width: Get.context!.wbSize.iconSize32,
+        height: Get.context!.wbSize.iconSize32,
+        child: Icon(
+          icon,
+          size: Get.context!.wbSize.iconSize20,
+          color: Color(
+              _businessCardController.iconColors['iconColor'] ?? 0xffffffff),
+        ),
+      ),
+    );
   }
 }

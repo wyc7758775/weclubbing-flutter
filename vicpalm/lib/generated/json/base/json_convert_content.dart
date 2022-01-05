@@ -11,6 +11,8 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/upgrad
 import 'package:com_weclubbing_vicpalm/generated/json/upgrade_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_pay_all_sum_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/message_center/models/message_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/message_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
@@ -57,6 +59,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_pag
 import 'package:com_weclubbing_vicpalm/generated/json/get_income_page_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_share_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/models/setting_get_authentication_wechat_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/setting_get_authentication_wechat_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/project_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/project_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
@@ -225,6 +229,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_books_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_service_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/check_in_service_list_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/message_center/models/message_notice_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/message_notice_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/daily_poster_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
@@ -535,6 +541,10 @@ class JsonConvert<T> {
 				return upgradeRequestFromJson(data as UpgradeRequest, json) as T;
 			case UserPayAllSum:
 				return userPayAllSumFromJson(data as UserPayAllSum, json) as T;
+			case MessageListEntity:
+				return messageListEntityFromJson(data as MessageListEntity, json) as T;
+			case MessageCenterList:
+				return messageCenterListFromJson(data as MessageCenterList, json) as T;
 			case City:
 				return cityFromJson(data as City, json) as T;
 			case BusinessCardSignLatestEntity:
@@ -645,6 +655,8 @@ class JsonConvert<T> {
 				return getIncomePageResponseDataFromJson(data as GetIncomePageResponseData, json) as T;
 			case GetUserShareResponseData:
 				return getUserShareResponseDataFromJson(data as GetUserShareResponseData, json) as T;
+			case SettingGetAuthenticationWechatInfoEntity:
+				return settingGetAuthenticationWechatInfoEntityFromJson(data as SettingGetAuthenticationWechatInfoEntity, json) as T;
 			case ProjectInfo:
 				return projectInfoFromJson(data as ProjectInfo, json) as T;
 			case ProjectInfoOnshelf:
@@ -1111,6 +1123,8 @@ class JsonConvert<T> {
 				return getClerkBooksResponseDataListFromJson(data as GetClerkBooksResponseDataList, json) as T;
 			case CheckInServiceListEntity:
 				return checkInServiceListEntityFromJson(data as CheckInServiceListEntity, json) as T;
+			case MessageNoticeEntity:
+				return messageNoticeEntityFromJson(data as MessageNoticeEntity, json) as T;
 			case DailyPosterListEntity:
 				return dailyPosterListEntityFromJson(data as DailyPosterListEntity, json) as T;
 			case AgentListModelEntity:
@@ -1934,6 +1948,10 @@ class JsonConvert<T> {
 				return upgradeRequestToJson(data as UpgradeRequest);
 			case UserPayAllSum:
 				return userPayAllSumToJson(data as UserPayAllSum);
+			case MessageListEntity:
+				return messageListEntityToJson(data as MessageListEntity);
+			case MessageCenterList:
+				return messageCenterListToJson(data as MessageCenterList);
 			case City:
 				return cityToJson(data as City);
 			case BusinessCardSignLatestEntity:
@@ -2044,6 +2062,8 @@ class JsonConvert<T> {
 				return getIncomePageResponseDataToJson(data as GetIncomePageResponseData);
 			case GetUserShareResponseData:
 				return getUserShareResponseDataToJson(data as GetUserShareResponseData);
+			case SettingGetAuthenticationWechatInfoEntity:
+				return settingGetAuthenticationWechatInfoEntityToJson(data as SettingGetAuthenticationWechatInfoEntity);
 			case ProjectInfo:
 				return projectInfoToJson(data as ProjectInfo);
 			case ProjectInfoOnshelf:
@@ -2510,6 +2530,8 @@ class JsonConvert<T> {
 				return getClerkBooksResponseDataListToJson(data as GetClerkBooksResponseDataList);
 			case CheckInServiceListEntity:
 				return checkInServiceListEntityToJson(data as CheckInServiceListEntity);
+			case MessageNoticeEntity:
+				return messageNoticeEntityToJson(data as MessageNoticeEntity);
 			case DailyPosterListEntity:
 				return dailyPosterListEntityToJson(data as DailyPosterListEntity);
 			case AgentListModelEntity:
@@ -3342,6 +3364,12 @@ class JsonConvert<T> {
 		if(type == (UserPayAllSum).toString()){
 			return UserPayAllSum().fromJson(json);
 		}
+		if(type == (MessageListEntity).toString()){
+			return MessageListEntity().fromJson(json);
+		}
+		if(type == (MessageCenterList).toString()){
+			return MessageCenterList().fromJson(json);
+		}
 		if(type == (City).toString()){
 			return City().fromJson(json);
 		}
@@ -3506,6 +3534,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetUserShareResponseData).toString()){
 			return GetUserShareResponseData().fromJson(json);
+		}
+		if(type == (SettingGetAuthenticationWechatInfoEntity).toString()){
+			return SettingGetAuthenticationWechatInfoEntity().fromJson(json);
 		}
 		if(type == (ProjectInfo).toString()){
 			return ProjectInfo().fromJson(json);
@@ -4205,6 +4236,9 @@ class JsonConvert<T> {
 		}
 		if(type == (CheckInServiceListEntity).toString()){
 			return CheckInServiceListEntity().fromJson(json);
+		}
+		if(type == (MessageNoticeEntity).toString()){
+			return MessageNoticeEntity().fromJson(json);
 		}
 		if(type == (DailyPosterListEntity).toString()){
 			return DailyPosterListEntity().fromJson(json);
@@ -5439,6 +5473,12 @@ class JsonConvert<T> {
 		if(<UserPayAllSum>[] is M){
 			return data.map<UserPayAllSum>((e) => UserPayAllSum().fromJson(e)).toList() as M;
 		}
+		if(<MessageListEntity>[] is M){
+			return data.map<MessageListEntity>((e) => MessageListEntity().fromJson(e)).toList() as M;
+		}
+		if(<MessageCenterList>[] is M){
+			return data.map<MessageCenterList>((e) => MessageCenterList().fromJson(e)).toList() as M;
+		}
 		if(<City>[] is M){
 			return data.map<City>((e) => City().fromJson(e)).toList() as M;
 		}
@@ -5603,6 +5643,9 @@ class JsonConvert<T> {
 		}
 		if(<GetUserShareResponseData>[] is M){
 			return data.map<GetUserShareResponseData>((e) => GetUserShareResponseData().fromJson(e)).toList() as M;
+		}
+		if(<SettingGetAuthenticationWechatInfoEntity>[] is M){
+			return data.map<SettingGetAuthenticationWechatInfoEntity>((e) => SettingGetAuthenticationWechatInfoEntity().fromJson(e)).toList() as M;
 		}
 		if(<ProjectInfo>[] is M){
 			return data.map<ProjectInfo>((e) => ProjectInfo().fromJson(e)).toList() as M;
@@ -6302,6 +6345,9 @@ class JsonConvert<T> {
 		}
 		if(<CheckInServiceListEntity>[] is M){
 			return data.map<CheckInServiceListEntity>((e) => CheckInServiceListEntity().fromJson(e)).toList() as M;
+		}
+		if(<MessageNoticeEntity>[] is M){
+			return data.map<MessageNoticeEntity>((e) => MessageNoticeEntity().fromJson(e)).toList() as M;
 		}
 		if(<DailyPosterListEntity>[] is M){
 			return data.map<DailyPosterListEntity>((e) => DailyPosterListEntity().fromJson(e)).toList() as M;

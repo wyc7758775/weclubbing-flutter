@@ -92,4 +92,13 @@ class CardPageKeys {
 
   /// 我的名片二维码
   static const String cardQrCode = '/cardQrCode';
+
+  /// 我的团队
+  static const String selfTeam = '/selfTeam';
+
+  /// 旗下精英
+  static const String selfElite = '/selfElite';
+
+  /// 销售列表
+  static const String sellListByTeam = '/sellListByTeam';
 }

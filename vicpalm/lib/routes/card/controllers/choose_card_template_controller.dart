@@ -14,13 +14,13 @@ class ChooseCardTemplateController extends GetxController with CardService {
   /// 初始化
   ChooseCardTemplateController();
 
-  /// 获取所有名片模板
+  /// 所有名片模板
   final _styleAllList = <GetStyleAllResponseData>[].obs;
 
-  ///
+  /// 获取所有名片模板
   List<GetStyleAllResponseData> get styleAllList => _styleAllList;
 
-  ///
+  /// 设置所有名片模板
   set styleAllList(List<GetStyleAllResponseData> value) {
     _styleAllList(value);
   }
@@ -43,72 +43,35 @@ class ChooseCardTemplateController extends GetxController with CardService {
   /// 商务名片和贺卡名片选择
   final currentIndex = [0, -1].obs;
 
-  /// 商务名片下标
-  final _businessIndex = 0.obs;
-
-  /// 获取商务名片下标
-  int get businessIndex => _businessIndex.value;
-
-  /// 设置商务名片下标
-  set businessIndex(int value) {
-    _businessIndex(value);
-  }
-
-  /// 贺卡名片下标
-  final _festivalIndex = 0.obs;
-
-  /// 获取贺卡名片下标
-  int get festivalIndex => _festivalIndex.value;
-
-  /// 设置贺卡名片下标
-  set festivalIndex(int value) {
-    _festivalIndex(value);
-  }
-
-  // ///
-  // List<int> get currentIndex => _currentIndex;
-  //
-  // ///
-  // set currentIndex(List<int> value) {
-  //   print('print 15:05: ${value.toString()}');
-  //   print('print 15:05: ${value.toString().contains([0, 1].toString())}');
-  //   _currentIndex(value);
-  //   // _currentIndex.addAll(_currentIndex.toList());
-  // }
-
-  // /// 商务名片和贺卡名片背景图map
-  // final businessAndFestivalBgImg = <String, List<String>>{
-  //   "businessBg": [
-  //     CardCommon.imgUrlOne,
-  //     CardCommon.imgUrlTwo,
-  //     CardCommon.imgUrlOne,
-  //     CardCommon.imgUrlTwo,
-  //     CardCommon.imgUrlOne,
-  //     CardCommon.imgUrlTwo,
-  //     CardCommon.imgUrlOne,
-  //   ],
-  //   "festivalBg": [],
-  // }.obs;
-
-  // /// 商务名片和贺卡名片背景图map
-  // final businessAndFestivalBgImg = <String, List<Map<String, String>>>{
-  //   "businessBg": [
-  //     {"value": CardCommon.imgUrlOne, "params": "0"},
-  //     {"value": CardCommon.imgUrlTwo, "params": "1"},
-  //     {"value": CardCommon.imgUrlOne, "params": "2"},
-  //     {"value": CardCommon.imgUrlTwo, "params": "3"},
-  //     {"value": CardCommon.imgUrlOne, "params": "4"},
-  //     {"value": CardCommon.imgUrlTwo, "params": "5"},
-  //     {"value": CardCommon.imgUrlOne, "params": "6"},
-  //   ],
-  //   "festivalBg": [],
-  // }.obs;
-
   /// 商务名片和贺卡名片背景图map
   final businessAndFestivalBgImg = <String, List<Map<String, String>>>{
     "businessBg": [],
     "festivalBg": [],
   }.obs;
+
+  /// 名片类型
+  final cardTypeLists = <Map<String, Object>>[
+    {
+      "title": "商务名片",
+      "type": "business",
+      "params": "",
+    },
+    {
+      "title": "贺卡名片",
+      "type": "festival",
+      "params": "",
+    },
+    {
+      "title": "海报名片",
+      "type": "placard",
+      "params": "",
+    },
+    {
+      "title": "视频名片",
+      "type": "video",
+      "params": "",
+    },
+  ].obs;
 
   /// 初始化
   @override
@@ -130,37 +93,28 @@ class ChooseCardTemplateController extends GetxController with CardService {
 
     switch (value[0]) {
       case 0:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {
-            "title": "商务",
-            "type": "business",
-            "params": businessAndFestivalBgImg["businessBg"]![value[1]],
-          },
-        );
+        if (value[1] != -1) {
+          cardTypeLists[value[0]]["params"] =
+              businessAndFestivalBgImg["businessBg"]![value[1]];
+        }
+
         break;
       case 1:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {
-            "title": "贺卡",
-            "type": "festival",
-            "params": businessAndFestivalBgImg["festivalBg"]![value[1]],
-          },
-        );
+        if (value[1] != -1) {
+          cardTypeLists[value[0]]["params"] =
+              businessAndFestivalBgImg["festivalBg"]![value[1]];
+        }
         break;
       case 2:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {"title": "海报", "type": "placard", "params": ""},
-        );
         break;
       case 3:
-        Get.toNamed<dynamic>(
-          CardPageKeys.editCard,
-          arguments: {"title": "视频", "type": "video", "params": ""},
-        );
         break;
+    }
+
+    if (versionIndex.value == 0) {
+      Get.toNamed<dynamic>(
+        CardPageKeys.editCard,
+      );
     }
   }
 
@@ -185,7 +139,7 @@ class ChooseCardTemplateController extends GetxController with CardService {
     final businessTemp = <Map<String, String>>[];
 
     try {
-      final result = await getStyleAll(loading: true);
+      final result = await getStyleAll(loading: false);
 
       if (result != null) {
         _styleAllList(result);
