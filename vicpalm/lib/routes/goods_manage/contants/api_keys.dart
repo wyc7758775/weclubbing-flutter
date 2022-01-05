@@ -101,4 +101,7 @@ class GoodsManageApiKeys {
   static const String newSkuEventRebate = '/order/rebateevent/newSkuEventNotCharge';
   /// 货源发商品，名片商城
   static const String newSkuEventInternal = '/order/internalrewardevent/newSkuEventNotCharge';
+
+  /// 修改货源运费模板，商品编辑时调用
+  static const String updateProductLogisticTemp = '/order/product/updateProductLogistictemp';
 }

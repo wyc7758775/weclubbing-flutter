@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 
 goodsSourceEntityFromJson(GoodsSourceEntity data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
@@ -146,7 +145,7 @@ goodsSourceEntityFromJson(GoodsSourceEntity data, Map<String, dynamic> json) {
 				: json['agentUnreaded'].toInt();
 	}
 	if (json['categoryCodes'] != null) {
-		data.categoryCodes = (json['categoryCodes'] as List).map((v) => CategoryListItemEntity().fromJson(v)).toList();
+		data.categoryCodes = (json['categoryCodes'] as List).map((v) => GoodsSourceCategoryList().fromJson(v)).toList();
 	}
 	if (json['introduce'] != null) {
 		data.introduce = json['introduce'].toString();
@@ -963,5 +962,22 @@ Map<String, dynamic> goodsSourceFileJsonObjToJson(GoodsSourceFileJsonObj entity)
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['illustration'] = entity.illustration;
 	data['longPicture'] = entity.longPicture;
+	return data;
+}
+
+goodsSourceCategoryListFromJson(GoodsSourceCategoryList data, Map<String, dynamic> json) {
+	if (json['name'] != null) {
+		data.name = json['name'].toString();
+	}
+	if (json['typeCode'] != null) {
+		data.typeCode = json['typeCode'].toString();
+	}
+	return data;
+}
+
+Map<String, dynamic> goodsSourceCategoryListToJson(GoodsSourceCategoryList entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['name'] = entity.name;
+	data['typeCode'] = entity.typeCode;
 	return data;
 }

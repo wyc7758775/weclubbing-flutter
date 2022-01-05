@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 
 ///
 class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
@@ -199,7 +198,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   String? tagName;
 
   ///
-  List<CategoryListItemEntity>? categoryCodes;
+  List<GoodsInfoCategoryList>? categoryCodes;
 
   ///
   String? url;
@@ -1392,4 +1391,11 @@ class GetGoodsInfoResponseDataProductStoreMerchantProvince
 
   ///
   int? lat;
+}
+
+class GoodsInfoCategoryList with JsonConvert<GoodsInfoCategoryList> {
+  ///
+  String? name;
+  ///
+  String? typeCode;
 }

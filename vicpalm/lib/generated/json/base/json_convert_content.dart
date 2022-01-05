@@ -1203,6 +1203,8 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantCityFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantCity, json) as T;
 			case GetGoodsInfoResponseDataProductStoreMerchantProvince:
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceFromJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince, json) as T;
+			case GoodsInfoCategoryList:
+				return goodsInfoCategoryListFromJson(data as GoodsInfoCategoryList, json) as T;
 			case CareerPartnerDetailsModelEntity:
 				return careerPartnerDetailsModelEntityFromJson(data as CareerPartnerDetailsModelEntity, json) as T;
 			case CareerPartnerDetailsModelIncomeList:
@@ -1429,6 +1431,8 @@ class JsonConvert<T> {
 				return goodsSourceOrderLogisticsTempleFromJson(data as GoodsSourceOrderLogisticsTemple, json) as T;
 			case GoodsSourceFileJsonObj:
 				return goodsSourceFileJsonObjFromJson(data as GoodsSourceFileJsonObj, json) as T;
+			case GoodsSourceCategoryList:
+				return goodsSourceCategoryListFromJson(data as GoodsSourceCategoryList, json) as T;
 			case BankEntity:
 				return bankEntityFromJson(data as BankEntity, json) as T;
 			case UnArrivalInfo:
@@ -2610,6 +2614,8 @@ class JsonConvert<T> {
 				return getGoodsInfoResponseDataProductStoreMerchantCityToJson(data as GetGoodsInfoResponseDataProductStoreMerchantCity);
 			case GetGoodsInfoResponseDataProductStoreMerchantProvince:
 				return getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(data as GetGoodsInfoResponseDataProductStoreMerchantProvince);
+			case GoodsInfoCategoryList:
+				return goodsInfoCategoryListToJson(data as GoodsInfoCategoryList);
 			case CareerPartnerDetailsModelEntity:
 				return careerPartnerDetailsModelEntityToJson(data as CareerPartnerDetailsModelEntity);
 			case CareerPartnerDetailsModelIncomeList:
@@ -2836,6 +2842,8 @@ class JsonConvert<T> {
 				return goodsSourceOrderLogisticsTempleToJson(data as GoodsSourceOrderLogisticsTemple);
 			case GoodsSourceFileJsonObj:
 				return goodsSourceFileJsonObjToJson(data as GoodsSourceFileJsonObj);
+			case GoodsSourceCategoryList:
+				return goodsSourceCategoryListToJson(data as GoodsSourceCategoryList);
 			case BankEntity:
 				return bankEntityToJson(data as BankEntity);
 			case UnArrivalInfo:
@@ -4357,6 +4365,9 @@ class JsonConvert<T> {
 		if(type == (GetGoodsInfoResponseDataProductStoreMerchantProvince).toString()){
 			return GetGoodsInfoResponseDataProductStoreMerchantProvince().fromJson(json);
 		}
+		if(type == (GoodsInfoCategoryList).toString()){
+			return GoodsInfoCategoryList().fromJson(json);
+		}
 		if(type == (CareerPartnerDetailsModelEntity).toString()){
 			return CareerPartnerDetailsModelEntity().fromJson(json);
 		}
@@ -4695,6 +4706,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GoodsSourceFileJsonObj).toString()){
 			return GoodsSourceFileJsonObj().fromJson(json);
+		}
+		if(type == (GoodsSourceCategoryList).toString()){
+			return GoodsSourceCategoryList().fromJson(json);
 		}
 		if(type == (BankEntity).toString()){
 			return BankEntity().fromJson(json);
@@ -6466,6 +6480,9 @@ class JsonConvert<T> {
 		if(<GetGoodsInfoResponseDataProductStoreMerchantProvince>[] is M){
 			return data.map<GetGoodsInfoResponseDataProductStoreMerchantProvince>((e) => GetGoodsInfoResponseDataProductStoreMerchantProvince().fromJson(e)).toList() as M;
 		}
+		if(<GoodsInfoCategoryList>[] is M){
+			return data.map<GoodsInfoCategoryList>((e) => GoodsInfoCategoryList().fromJson(e)).toList() as M;
+		}
 		if(<CareerPartnerDetailsModelEntity>[] is M){
 			return data.map<CareerPartnerDetailsModelEntity>((e) => CareerPartnerDetailsModelEntity().fromJson(e)).toList() as M;
 		}
@@ -6804,6 +6821,9 @@ class JsonConvert<T> {
 		}
 		if(<GoodsSourceFileJsonObj>[] is M){
 			return data.map<GoodsSourceFileJsonObj>((e) => GoodsSourceFileJsonObj().fromJson(e)).toList() as M;
+		}
+		if(<GoodsSourceCategoryList>[] is M){
+			return data.map<GoodsSourceCategoryList>((e) => GoodsSourceCategoryList().fromJson(e)).toList() as M;
 		}
 		if(<BankEntity>[] is M){
 			return data.map<BankEntity>((e) => BankEntity().fromJson(e)).toList() as M;
