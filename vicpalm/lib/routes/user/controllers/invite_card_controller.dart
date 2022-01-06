@@ -22,7 +22,7 @@ class InviteCardController extends GetxController with PromoteService {
 
   /// 初始化控制器
   Future<void> init() async {
-    getParamsSaves();
+    // getParamsSaves();
   }
 
   /// 菊花码
