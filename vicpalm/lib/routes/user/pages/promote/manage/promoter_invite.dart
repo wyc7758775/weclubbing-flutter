@@ -3,8 +3,10 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -36,6 +38,9 @@ class PromoterInvite extends StatefulWidget {
 }
 
 class _PromoterInviteState extends State<PromoterInvite> {
+  /// 分享控制器
+  final _shareController = Get.find<ShareController>();
+
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
@@ -64,7 +69,9 @@ class _PromoterInviteState extends State<PromoterInvite> {
         children: [
           Expanded(
             child: DSTouchable(
-              onPress: click,
+              onPress: () {
+                click(-1);
+              },
               child: Container(
                 height: 40,
                 // width: width,
@@ -92,7 +99,9 @@ class _PromoterInviteState extends State<PromoterInvite> {
                     ShareItemTypes.wechat,
                     ShareItemTypes.moments,
                   ],
-                  onTapCallBack: (index, type) {},
+                  onTapCallBack: (index, type) {
+                    click(index);
+                  },
                 );
               },
               child: Container(
@@ -116,7 +125,7 @@ class _PromoterInviteState extends State<PromoterInvite> {
   }
 
   /// 点击事件
-  Future<void> click() async {
+  Future<void> click(int index) async {
     try {
       RenderRepaintBoundary boundary =
           repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
@@ -124,10 +133,18 @@ class _PromoterInviteState extends State<PromoterInvite> {
       final byteData = await image.toByteData(format: ImageByteFormat.png);
       if (byteData != null) {
         Uint8List pngBytes = byteData.buffer.asUint8List();
-        await ImageGallerySaver.saveImage(pngBytes);
-        DSToast.show(
-          text: '海报已保存到相册',
-        );
+        if (index == -1) {
+          await ImageGallerySaver.saveImage(pngBytes);
+          DSToast.show(
+            text: '海报已保存到相册',
+          );
+        } else if (index == 0) {
+          /// 微信
+          ShareUtil().shareImage(source: pngBytes, scene: WXScene.SESSION);
+        } else if (index == 1) {
+          /// 朋友圈
+          ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
+        }
       }
     } catch (e) {
       Logger().i(e.toString());

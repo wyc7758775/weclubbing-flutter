@@ -811,9 +811,8 @@ class _ManagePageState extends State<ManagePage>
   Widget handleInviteView() {
     const imgWidth = 44.0;
 
-    // bool isTeam = (_promoteController.agentPartnerStatus.relationAble != null &&
-    //     _promoteController.agentPartnerStatus.relationAble!);
-    bool isTeam = true;
+    bool isTeam = (_promoteController.agentPartnerStatus.relationAble != null &&
+        _promoteController.agentPartnerStatus.relationAble!);
 
     return isTeam
         ? DSTouchable(
