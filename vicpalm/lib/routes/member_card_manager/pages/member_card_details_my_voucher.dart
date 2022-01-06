@@ -10,9 +10,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/list.dart';
-import 'package:weclubbing_design/widgets/tabs/tabs.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/my_ticket_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
