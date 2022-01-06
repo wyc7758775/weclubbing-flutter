@@ -1,17 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_partner_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_partner_list_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_mamager_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_manager_search_more_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/bindings/subbranch_bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/controller/subbranch_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
 import 'package:flutter/material.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -20,8 +13,8 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 // import 'package:intl/intl.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_partner_list_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -33,6 +26,7 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
       Get.find<BusinessTeamPartnerListController>();
   int pageIndex = 1;
   final orderValue = "amount".obs;
+
   // final startTime = (DateFormat("yyyy-MM-dd").format(DateTime(2017, 1, 1)).toString()+" 00:00:00" as String).obs;
   // final endtTime = (DateFormat("yyyy-MM-dd").format(DateTime.now()).toString()+" 23:59:59" as String).obs;
   final startTime =
@@ -42,6 +36,7 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
   final endtTime = (DateTime.now().format(format: "yyyy-MM-dd").toString() +
           " 23:59:59" as String)
       .obs;
+
 // ///
 //   List<String> list = [
 //     '基本信息',
@@ -174,25 +169,25 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
         children: [
           GestureDetector(
             onTap: () {
-              String merchantCode = "664726589724102245";
-              if (dic.isNotEmpty && dic["merchantCode"] != null) {
-                merchantCode = dic["merchantCode"] as String;
-              }
-
-              String userId = "20060";
-              if (dic.isNotEmpty && dic["userId"] != null) {
-                userId = dic["userId"] as String;
-              }
-              String role = "20060";
-              if (dic.isNotEmpty && dic["userId"] != null) {
-                userId = dic["role"] as String;
-              }
-              Get.toNamed<dynamic>(SubbranchPageKeys.subbranchSearchPage,
-                  parameters: {
-                    "merchantCode": merchantCode,
-                    "userId": userId,
-                    "role": role
-                  });
+              // String merchantCode = "664726589724102245";
+              // if (dic.isNotEmpty && dic["merchantCode"] != null) {
+              //   merchantCode = dic["merchantCode"] as String;
+              // }
+              //
+              // String userId = "20060";
+              // if (dic.isNotEmpty && dic["userId"] != null) {
+              //   userId = dic["userId"] as String;
+              // }
+              // String role = "20060";
+              // if (dic.isNotEmpty && dic["userId"] != null) {
+              //   userId = dic["role"] as String;
+              // }
+              // Get.toNamed<dynamic>(SubbranchPageKeys.subbranchSearchPage,
+              //     parameters: {
+              //       "merchantCode": merchantCode,
+              //       "userId": userId,
+              //       "role": role
+              //     });
             },
             child: DSSearch(
               placeholder: "请输入关键字",

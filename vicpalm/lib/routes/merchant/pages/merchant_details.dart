@@ -64,7 +64,7 @@ class _MerchantDetailsState extends State<MerchantDetails>
     if (merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
-      getData();
+      // getData();
     }
 
     helper.scrollController.addListener(() {
@@ -88,10 +88,13 @@ class _MerchantDetailsState extends State<MerchantDetails>
   }
 
   Future<void> getData() async {
+    print(merchantCode);
+
     /// 获取企业详情
-    final merchant = await controller.getCompanyInfo(merchantCode);
-    merchantInfo(merchant);
-    setState(() {});
+    final merchant =
+        await controller.getCompanyInfo(merchantCode, info: merchantInfo);
+    // merchantInfo(merchant);
+    // setState(() {});
   }
 
   @override

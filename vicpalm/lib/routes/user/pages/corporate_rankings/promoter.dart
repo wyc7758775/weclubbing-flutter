@@ -95,7 +95,7 @@ class BecomePromoter extends StatelessWidget {
                         dataId: code,
                         complaintContent: passController.text,
                         complaintAttachment: controller.albumUrlUploadList);
-                    Future.delayed(Duration(seconds: 1), () {
+                    Future.delayed(const Duration(seconds: 1), () {
                       Navigator.of(context).pop();
 
                       Get.back<dynamic>();

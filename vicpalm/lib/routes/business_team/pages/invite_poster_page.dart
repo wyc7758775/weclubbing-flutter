@@ -1,14 +1,8 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_partner_details_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_goods_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_header.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 

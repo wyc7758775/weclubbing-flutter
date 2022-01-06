@@ -50,6 +50,7 @@ class RechargePage extends StatelessWidget {
         moneyIndex = -1;
       }
     });
+
     return PageWidget(
       showAppBar: false,
       // bottomNavigationBar: submit(),
@@ -131,7 +132,9 @@ class RechargePage extends StatelessWidget {
   Widget balance() {
     return Container(
         margin: const EdgeInsets.only(top: 35),
-        child: const ShowMoney(countMoney: "0", balance: "0"));
+        child: Obx(() => ShowMoney(
+            countMoney: "${(controller.countMoney) / 100}",
+            balance: "${(controller.balance) / 100}")));
   }
 
   ///  选择、输入金额区域
@@ -230,31 +233,34 @@ class RechargePage extends StatelessWidget {
 
   ///  选券/我的券
   Widget getTicket() {
-    return Container(
-      height: 56,
-      margin: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12), color: DSColors.white),
-      child: Row(
-        children: [
-          const SizedBox(width: 16),
-          Text("我的券", style: Get.context!.t14.color_27292b(Get.context!)),
-          const SizedBox(width: 4),
-          Expanded(
-            child: Text("充值满5000元送1000元",
-                overflow: TextOverflow.ellipsis,
-                style: Get.context!.t12.color_858c96(Get.context!)),
-          ),
-          Text("+￥1000", style: Get.context!.t12.color_2e6dff(Get.context!)),
-          Container(
-            margin: const EdgeInsets.only(left: 10, right: 16),
-            child: Icon(
-              WBIcons.icon_forward_fill,
-              color: DSColors.color_858C96,
-              size: 14,
+    return DSTouchable(
+      onPress: _chooseCoupon,
+      child: Container(
+        height: 56,
+        margin: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12), color: DSColors.white),
+        child: Row(
+          children: [
+            const SizedBox(width: 16),
+            Text("我的券", style: Get.context!.t14.color_27292b(Get.context!)),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text("充值满5000元送1000元",
+                  overflow: TextOverflow.ellipsis,
+                  style: Get.context!.t12.color_858c96(Get.context!)),
             ),
-          )
-        ],
+            Text("+￥1000", style: Get.context!.t12.color_2e6dff(Get.context!)),
+            Container(
+              margin: const EdgeInsets.only(left: 10, right: 16),
+              child: Icon(
+                WBIcons.icon_forward_fill,
+                color: DSColors.color_858C96,
+                size: 14,
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
@@ -288,6 +294,25 @@ class RechargePage extends StatelessWidget {
             style: Get.context!.t15.color_white(Get.context!),
           )),
     );
+  }
+
+  ///  选预充值券
+  void _chooseCoupon() {
+    var price = "0";
+    if (moneyIndex != -1) {
+      price = moneyList[moneyIndex].toString();
+    } else {
+      if (inputController.text.isNotEmpty) {
+        price = inputController.text;
+      } else {
+        price = "0";
+      }
+    }
+    Get.toNamed<dynamic>(MemberCardManagerKeys.chooseCouponPage, parameters: {
+      "type": "1",
+      "storeCode": controller.vipController.memberCardDetails.storeCode ?? "",
+      "price": price
+    });
   }
 
   ///  问号弹出框提示

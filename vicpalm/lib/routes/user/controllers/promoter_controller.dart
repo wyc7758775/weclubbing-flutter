@@ -46,14 +46,13 @@ class PormoterController extends GetxController
   }
 
   ///投诉
-  Future<ResultInfo?> comPlaint(
+  Future<bool> comPlaint(
       {required String dataId,
       required String complaintContent,
       List<FileInfo>? complaintAttachment}) async {
-    ;
     var a = <String>[];
     for (var temp in complaintAttachment!) {
-      if (temp.url != 0) {
+      if ((temp.url ?? "").isNotEmpty) {
         a.add(temp.url ?? "");
       }
     }
@@ -66,9 +65,6 @@ class PormoterController extends GetxController
       complaintAttachment: b.toString(),
     );
 
-    if (_result != null && _result.result!) {
-      DSToast.show(text: _result.message);
-    }
     return _result;
   }
 }

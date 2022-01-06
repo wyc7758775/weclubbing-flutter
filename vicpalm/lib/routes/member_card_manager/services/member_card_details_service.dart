@@ -38,4 +38,28 @@ mixin MemberCardDetailsService {
       );
     }
   }
+
+  /// 获取会员余额
+  /// wzj 2022/1/4 16:32
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<Map<String, dynamic>> getByMerchantCode(
+      {required String merchantCode}) async {
+    try {
+      final result = await ApiClient().getResult<Map<String, dynamic>>(
+          path: MemberCardManagerApiKeys.getByMerchantCode,
+          query: <String, String>{"merchantCode": merchantCode});
+      return result.data ?? <String, dynamic>{};
+    } on Exception catch (e) {
+      Logger().debug("getByMerchantCode", error: e);
+    }
+    return <String, dynamic>{};
+  }
 }

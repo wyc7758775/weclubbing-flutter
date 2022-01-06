@@ -23,6 +23,7 @@ class ShowMoney extends StatelessWidget {
           children: [
             Text(
               "¥$countMoney",
+              overflow: TextOverflow.clip,
               style: context.t16.fw600.color_white(context),
             ),
             Text(
@@ -47,6 +48,7 @@ class ShowMoney extends StatelessWidget {
           children: [
             Text(
               "¥$balance",
+              overflow: TextOverflow.clip,
               style: context.t16.fw600.color_white(context),
             ),
             Text(

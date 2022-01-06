@@ -470,18 +470,27 @@ mixin CompanyService {
   ///
   /// * [CompanyGoods] - 如果为null则返回空的实体
   ///
-  Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
+  Future<CompanyGoods> getCompanyGoods(
+      String merchantCode, String? role, int page,
       {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
-    var parame = <String, dynamic>{
+
+    var params = <String, dynamic>{
       'storeCode': merchantCode,
+      'merchantCode': merchantCode,
       'page': page,
       'categoryCode': typeCode
     };
-    parame.removeWhere((key, dynamic value) => value == null);
+    if (role == "0" || role == "1" || role == "2") {
+      params["typeCodes"] =
+          json.encode(['original', 'inreward', 'universalRebate']);
+    } else {
+      params["typeCodes"] = json.encode(['original', 'universalRebate']);
+    }
+
     try {
       final _result = await ApiClient().getResult<CompanyGoods>(
-          path: MerchantApi.storeHomePage, query: parame);
+          path: MerchantApi.storeHomePage, query: params);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -514,7 +523,7 @@ mixin CompanyService {
     CompanyNews _news = CompanyNews();
     final queryParameters = <String, dynamic>{
       'merchantCode': merchantCode,
-      'page': page,
+      'index': page,
       'limit': 10,
       'setMerchant': true,
       'includePlatform': true,
@@ -523,7 +532,6 @@ mixin CompanyService {
     if ((type ?? "").isNotEmpty) {
       queryParameters["type"] = type;
     }
-    queryParameters.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyNews>(
         path: MerchantApi.newsList,
@@ -1036,10 +1044,10 @@ mixin CompanyService {
   }
 
   /// 获取企业货源分类列表
-  Future<ProductTypeEntity> getMerchantSourceTypeListService(
+  Future<CompanyGoodsType> getMerchantSourceTypeListService(
       {required String merchantCode}) async {
     try {
-      final result = await ApiClient().getResult<ProductTypeEntity>(
+      final result = await ApiClient().getResult<CompanyGoodsType>(
           path: MerchantApi.merchantSourceTypeList,
           query: <String, dynamic>{
             "storeCode": merchantCode,
@@ -1055,7 +1063,7 @@ mixin CompanyService {
       Logger().debug("getMerchantSourceTypeListService", error: e);
     }
 
-    return ProductTypeEntity();
+    return CompanyGoodsType();
   }
 
   /// 获取企业货源列表

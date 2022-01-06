@@ -71,7 +71,7 @@ class Util {
       return "";
     }
     final double filterFen = tempPrice * coefficient;
-    final String finalPrice = filterFen.toString();
+    final String finalPrice = filterRadixPoint(filterFen).toString();
 
     return finalPrice;
   }

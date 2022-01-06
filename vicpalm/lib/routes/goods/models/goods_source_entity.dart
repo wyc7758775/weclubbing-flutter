@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 
 ///货源详情
 class GoodsSourceEntity with JsonConvert<GoodsSourceEntity> {
@@ -43,7 +42,7 @@ class GoodsSourceEntity with JsonConvert<GoodsSourceEntity> {
   String? logistictempCode;
   GoodsSourceOrderLogisticsTemple? orderLogisticsTemple;
   int? agentUnreaded;
-  List<CategoryListItemEntity>? categoryCodes;
+  List<GoodsSourceCategoryList>? categoryCodes;
   String? introduce;
   int? isLockSku;
   int? isLockInrewardBonus;
@@ -249,4 +248,11 @@ class GoodsSourceOrderLogisticsTemple
 class GoodsSourceFileJsonObj with JsonConvert<GoodsSourceFileJsonObj> {
   List<String>? illustration;
   List<String>? longPicture;
+}
+
+class GoodsSourceCategoryList with JsonConvert<GoodsSourceCategoryList> {
+  ///
+  String? name;
+  ///
+  String? typeCode;
 }
