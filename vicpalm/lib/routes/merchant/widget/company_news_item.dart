@@ -1,18 +1,18 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
@@ -21,7 +21,6 @@ import 'package:get/get.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'merchant_type_image.dart';
 
@@ -101,11 +100,29 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             ),
             child: Column(
               children: [
-                getHeader(),
-                RepaintBoundary(
-                  child: getContent(),
-                ),
-                getGoodsItem(),
+                DSTouchable(
+                    onPress: () {
+                      final params = json.decode(news.params ?? "") as Map;
+                      if (params["eventCode"] != null) {
+                        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                            parameters: {
+                              "code": params["eventCode"].toString()
+                            });
+                      } else {
+                        Get.toNamed<dynamic>(
+                            CompanyPageKeys.merchantNewsDetails,
+                            arguments: news.id);
+                      }
+                    },
+                    child: Column(
+                      children: [
+                        getHeader(),
+                        RepaintBoundary(
+                          child: getContent(),
+                        ),
+                        getGoodsItem(),
+                      ],
+                    )),
                 SizedBox(
                   height: widget.footerType == FooterType.merchant ? 41 : 49,
                   child: widget.footerType == FooterType.merchant
@@ -184,14 +201,10 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
           children: [
             DSTouchable(
               onPress: () {
-                Get.to<dynamic>(
-                  const MerchantDetails(),
+                Get.toNamed<dynamic>(
+                  CompanyPageKeys.companyDetailsPage,
                   arguments: news.merchant?.code ?? "",
                 );
-                // Navigator.push<dynamic>(
-                //     Get.context!,
-                //     MaterialPageRoute<dynamic>(
-                //         builder: (context) => MerchantDetails()));
               },
               child: ClipRRect(
                 borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -344,6 +357,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             fileUrls.add((map["value"] as Map)["image"].toString());
           } else if (map["type"] == "text") {
             introduce = (map["value"] ?? "").toString();
+            news.introduce = introduce;
           }
         }
       }
@@ -377,56 +391,110 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
       news.poster = fileList[0]["image"].toString();
     }
 
-    return DSTouchable(
-      onPress: () {
-        Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails,
-            arguments: news.id);
-      },
-      child: Column(
-        children: [
-          if (introduce.isNotEmpty)
-            Row(
+    return Column(
+      children: [
+        if (introduce.isNotEmpty)
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  introduce,
+                  style: TextStyle(fontSize: 15, color: DSColors.black3),
+                ),
+              ),
+            ],
+          ),
+        if (fileUrls.isNotEmpty && introduce.isNotEmpty)
+          const SizedBox(height: 8),
+        if (fileUrls.length == 1)
+          Obx(() {
+            String image;
+            if (fileList[0]["isVideo"] != null) {
+              if (fileList[0]["image"] != null) {
+                image = fileList[0]["image"].toString();
+              } else {
+                /// 取第一帧的图片作为封面
+                image = fileList[0]["value"].toString() +
+                    '?x-oss-process=video/snapshot,t_' +
+                    "1000" +
+                    ',f_jpg,ar_auto';
+              }
+            } else {
+              image = fileList[0]["value"].toString();
+            }
+            return Row(
               children: [
                 Expanded(
-                  child: Text(
-                    introduce,
-                    style: TextStyle(fontSize: 15, color: DSColors.black3),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.network(
+                          image,
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                      if (fileList[0]["isVideo"] != null)
+                        Center(
+                          child: Icon(
+                            Icons.play_circle_outline,
+                            size: 30,
+                            color: DSColors.white,
+                          ),
+                        )
+                    ],
                   ),
                 ),
+                isVertical.value
+                    ? Expanded(
+                        child: Container(),
+                      )
+                    : Container()
               ],
-            ),
-          if (fileUrls.isNotEmpty && introduce.isNotEmpty)
-            const SizedBox(height: 8),
-          if (fileUrls.length == 1)
-            Obx(() {
-              String image;
-              if (fileList[0]["isVideo"] != null) {
-                if (fileList[0]["image"] != null) {
-                  image = fileList[0]["image"].toString();
-                } else {
-                  /// 取第一帧的图片作为封面
-                  image = fileList[0]["value"].toString() +
-                      '?x-oss-process=video/snapshot,t_' +
-                      "1000" +
-                      ',f_jpg,ar_auto';
-                }
-              } else {
-                image = fileList[0]["value"].toString();
-              }
-              return Row(
-                children: [
-                  Expanded(
+            );
+          })
+        else if (fileList.length > 1)
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              double cell = (constraints.maxWidth -
+                      ((fileList.length == 2 ? 2 : 3) - 1) * 4) /
+                  (fileList.length == 2 ? 2 : 3);
+              return Wrap(
+                spacing: 4,
+                runSpacing: 4,
+                children: fileList.map((item) {
+                  String image;
+                  if (item["isVideo"] != null) {
+                    if (item["image"] != null) {
+                      image = item["image"].toString();
+                    } else {
+                      /// 取第一帧的图片作为封面
+                      image = item["value"].toString() +
+                          '?x-oss-process=video/snapshot,t_' +
+                          "1000" +
+                          ',f_jpg,ar_auto';
+                    }
+                  } else {
+                    image = item["value"].toString();
+                  }
+
+                  return SizedBox(
+                    width: cell,
+                    height: cell,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(4),
                           child: Image.network(
                             image,
-                            fit: BoxFit.fitWidth,
+                            width: cell,
+                            height: cell,
+                            fit: BoxFit.cover,
                           ),
                         ),
-                        if (fileList[0]["isVideo"] != null)
+                        if (item["isVideo"] != null)
                           Center(
                             child: Icon(
                               Icons.play_circle_outline,
@@ -436,77 +504,19 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
                           )
                       ],
                     ),
-                  ),
-                  isVertical.value
-                      ? Expanded(
-                          child: Container(),
-                        )
-                      : Container()
-                ],
+                  );
+                }).toList(),
               );
-            })
-          else if (fileList.length > 1)
-            LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-                double cell = (constraints.maxWidth -
-                        ((fileList.length == 2 ? 2 : 3) - 1) * 4) /
-                    (fileList.length == 2 ? 2 : 3);
-                return Wrap(
-                  spacing: 4,
-                  runSpacing: 4,
-                  children: fileList.map((item) {
-                    String image;
-                    if (item["isVideo"] != null) {
-                      if (item["image"] != null) {
-                        image = item["image"].toString();
-                      } else {
-                        /// 取第一帧的图片作为封面
-                        image = item["value"].toString() +
-                            '?x-oss-process=video/snapshot,t_' +
-                            "1000" +
-                            ',f_jpg,ar_auto';
-                      }
-                    } else {
-                      image = item["value"].toString();
-                    }
-
-                    return SizedBox(
-                      width: cell,
-                      height: cell,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(4),
-                            child: Image.network(
-                              image,
-                              width: cell,
-                              height: cell,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          if (item["isVideo"] != null)
-                            Center(
-                              child: Icon(
-                                Icons.play_circle_outline,
-                                size: 30,
-                                color: DSColors.white,
-                              ),
-                            )
-                        ],
-                      ),
-                    );
-                  }).toList(),
-                );
-              },
-            )
-        ],
-      ),
+            },
+          )
+      ],
     );
   }
 
   /// 商品
   Widget getGoodsItem() {
+    final params = json.decode(news.params ?? "") as Map;
+
     if ((news.eventList ?? []).isNotEmpty) {
       final item = news.eventList![0];
       String images = "";
@@ -584,6 +594,70 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
         ),
       );
     } else {
+      if (params["eventCode"] != null) {
+        return Container(
+          padding: const EdgeInsets.only(top: 24, bottom: 12),
+          decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: context.color_grey5))),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "￥",
+                          style: context.t12
+                              .color_red(context)
+                              .copyWith(fontSize: 10),
+                        ),
+                        Text(
+                          Util.getPriceInFen2yuan(
+                              (params["price"] ?? "0").toString()),
+                          style: context.t14.color_red(context),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.check_circle_outline,
+                          size: 10,
+                          color: context.color_grey2,
+                        ),
+                        const SizedBox(width: 2),
+                        Text(
+                          (params["activityTypeName"] ?? "").toString(),
+                          style: context.t12
+                              .color_grey3(context)
+                              .copyWith(fontSize: 10),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
+              Container(
+                width: 70,
+                height: 25,
+                decoration: BoxDecoration(
+                    color: context.color_primary,
+                    borderRadius: BorderRadius.circular(20)),
+                child: Center(
+                  child: Text(
+                    "立即购买",
+                    style: context.t12.color_white(context),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+
       return Container();
     }
   }
@@ -815,32 +889,37 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
 
   /// 收藏商家
   void collectionMerchant() {
-    Get.find<CompanyController>()
-        .collectionNews(
-            newId: news.merchant?.id ?? "",
-            collection: !(news.merchant?.isFavorites == 1))
-        .then((value) {
-      if (value) {
-        if (widget.helper != null) {
-          widget.helper!.isFavorites(!(news.merchant?.isFavorites == 1));
-        }
-
-        int isFavorites = news.merchant?.isFavorites == 1 ? 0 : 1;
-
-        for (final temp in widget.dataList) {
-          if (temp.merchantCode == news.merchantCode) {
-            temp.merchant?.isFavorites = isFavorites;
+    if (Get.find<SignController>().isSignIn) {
+      Get.find<CompanyController>()
+          .collectionNews(
+              newId: news.merchant?.id ?? "",
+              collection: !(news.merchant?.isFavorites == 1))
+          .then((value) {
+        if (value) {
+          if (widget.helper != null) {
+            widget.helper!.isFavorites(!(news.merchant?.isFavorites == 1));
           }
-        }
-        if ((news.merchant?.isFavorites == 1)) {
-          DSToast.show(text: "已收藏");
-        } else {
-          DSToast.show(text: "已取消收藏");
-        }
 
-        setState(() {});
-      }
-    });
+          int isFavorites = news.merchant?.isFavorites == 1 ? 0 : 1;
+
+          for (final temp in widget.dataList) {
+            if (temp.merchantCode == news.merchantCode) {
+              temp.merchant?.isFavorites = isFavorites;
+            }
+          }
+          if ((news.merchant?.isFavorites == 1)) {
+            DSToast.show(text: "已收藏");
+          } else {
+            DSToast.show(text: "已取消收藏");
+          }
+
+          setState(() {});
+        }
+      });
+    } else {
+      DSToast.show(text: "请先登录");
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+    }
   }
 
   /// 举报商家
@@ -849,7 +928,8 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
       Get.toNamed<dynamic>(SignPageKeys.signIn);
       return;
     }
-    Get.toNamed<dynamic>(UserPageKeys.promoter);
+    Get.toNamed<dynamic>(UserPageKeys.promoter,
+        parameters: {"code": news.merchantCode ?? ""});
   }
 
   /// 喜欢
@@ -2132,7 +2212,14 @@ class CompanyNewsTool extends StatelessWidget {
   }
 
   /// 举报商家
-  void reportMerchant() {}
+  void reportMerchant() {
+    if (Get.find<UserController>().userInfo.id == null) {
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+      return;
+    }
+    Get.toNamed<dynamic>(UserPageKeys.promoter,
+        parameters: {"code": news.value.merchantCode ?? ""});
+  }
 
   /// 喜欢
   void likeAction() async {

@@ -20,6 +20,7 @@ import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/src/e
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 房地产
@@ -58,11 +59,19 @@ class _EstateDetailsState extends State<EstateDetails> {
 
   final estateController = Get.find<RealEstateController>();
 
+  String contactPhone = "";
+
   @override
   void initState() {
     super.initState();
     merchantCode = widget.merchantInfo.merchant!.code!;
     merchantInfo = widget.merchantInfo;
+
+    contactPhone = merchantInfo.merchant?.phone ?? "";
+    if ((merchantInfo.merchant?.phone ?? "").contains(",")) {
+      final temp = merchantInfo.merchant?.phone.toString().split(",");
+      contactPhone = (temp ?? []).isNotEmpty ? temp![0].toString() : "";
+    }
 
     estateController.getEstates(storeCode: merchantCode).then((projectList) {
       if ((projectList.xList ?? []).isNotEmpty) {
@@ -74,7 +83,12 @@ class _EstateDetailsState extends State<EstateDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return getEState();
+    return Stack(
+      children: [
+        getEState(),
+        getContacts(),
+      ],
+    );
   }
 
   /// 控制器
@@ -101,6 +115,142 @@ class _EstateDetailsState extends State<EstateDetails> {
     } else {
       easyController.finishLoad(noMore: true);
     }
+  }
+
+  Widget getContacts() {
+    return Obx(() {
+      return Positioned(
+        left: offsetA.value.dx,
+        top: offsetA.value.dy,
+        child: DSTouchable(
+          onPress: () {
+            launch("tel:$contactPhone");
+          },
+          child: Draggable(
+              childWhenDragging: Container(),
+              feedback: Material(
+                color: Colors.transparent,
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border:
+                            Border.all(color: context.color_white, width: 2),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(22),
+                        child: DSImage.network(
+                          merchantInfo.merchant?.headimg ?? "",
+                          width: 44,
+                          height: 44,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: context.color_primary,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.call,
+                            size: 10,
+                            color: context.color_white,
+                          ),
+                          Text(
+                            "项目联系人",
+                            style: context.t12
+                                .color_white(context)
+                                .copyWith(fontSize: 10),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              child: DSTouchable(
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border:
+                            Border.all(color: context.color_white, width: 2),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(22),
+                        child: DSImage.network(
+                          merchantInfo.merchant?.headimg ?? "",
+                          width: 44,
+                          height: 44,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        color: context.color_primary,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.call,
+                            size: 10,
+                            color: context.color_white,
+                          ),
+                          Text(
+                            "项目联系人",
+                            style: context.t12
+                                .color_white(context)
+                                .copyWith(fontSize: 10),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              onDraggableCanceled: (Velocity velocity, Offset offset) {
+                double x;
+                double y;
+                if (offset.dx > MediaQuery.of(context).size.width / 2) {
+                  x = MediaQuery.of(context).size.width - 44 - 30;
+                } else {
+                  x = 15;
+                }
+
+                double bottomRes = MediaQuery.of(context).size.height -
+                    MediaQuery.of(context).padding.bottom -
+                    44;
+
+                if (offset.dy < MediaQuery.of(context).size.height / 2) {
+                  if (offset.dy < MediaQuery.of(context).padding.top) {
+                    y = MediaQuery.of(context).padding.top + 44;
+                  } else {
+                    y = offset.dy;
+                  }
+                } else {
+                  if (offset.dy > bottomRes) {
+                    y = bottomRes - 100;
+                  } else {
+                    y = offset.dy - 100;
+                  }
+                }
+
+                offsetA(Offset(x, y));
+
+                // setState(() {});
+              }),
+        ),
+      );
+    });
   }
 
   Widget getEState() {
@@ -189,6 +339,10 @@ class _EstateDetailsState extends State<EstateDetails> {
   /// 商品列表
   Widget getGoodsList() {
     return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsList,
+            arguments: merchantCode);
+      },
       child: Container(
         margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
         padding: const EdgeInsets.all(12),

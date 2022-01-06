@@ -38,4 +38,7 @@ class GoodsManageCopywriting {
 
   /// 视频图片说明
   static const String goodsMediaText = '视频时长需要大于5秒小于1分钟，图片最多6张';
+
+  /// 详情长图说明
+  static const String goodsDetailPictureText = '详情长图最多上传18张';
 }

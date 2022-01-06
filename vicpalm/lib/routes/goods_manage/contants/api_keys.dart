@@ -74,4 +74,34 @@ class GoodsManageApiKeys {
 
   /// 名片商城，编辑商品sku
   static const String internalUpdatePrice = '/order/internalrewardevent/updatePrice';
+
+  /// 新增代理货源
+  static const String newAgentProduct = '/order/product/newAgentProduct';
+
+  /// 编辑货源信息
+  static const String updateProductInfo = '/order/product/updateProductInfo';
+
+  /// 编辑货源库存
+  static const String updateProductStock = '/order/product/updateStock';
+
+  /// 编辑货源价格
+  static const String updateProductPrice = '/order/product/updatePrice';
+
+  ///（接口多得不想写备注了）
+  /// 货源发商品，代理，原价
+  static const String newAgentSkuEventOriginal = '/order/originalevent/newAgentSkuEventNotCharge';
+  /// 货源发商品，代理，全民赚佣
+  static const String newAgentSkuEventRebate = '/order/rebateevent/newAgentSkuEventNotCharge';
+  /// 货源发商品，代理，名片商城
+  static const String newAgentSkuEventInternal = '/order/internalrewardevent/newAgentSkuEventNotCharge';
+
+  /// 货源发商品，原价
+  static const String newSkuEventOriginal = '/order/originalevent/newSkuEventNotCharge';
+  /// 货源发商品，全民赚佣
+  static const String newSkuEventRebate = '/order/rebateevent/newSkuEventNotCharge';
+  /// 货源发商品，名片商城
+  static const String newSkuEventInternal = '/order/internalrewardevent/newSkuEventNotCharge';
+
+  /// 修改货源运费模板，商品编辑时调用
+  static const String updateProductLogisticTemp = '/order/product/updateProductLogistictemp';
 }

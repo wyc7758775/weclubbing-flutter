@@ -166,6 +166,9 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 	if (json['poster'] != null) {
 		data.poster = json['poster'].toString();
 	}
+	if (json['introduce'] != null) {
+		data.introduce = json['introduce'].toString();
+	}
 	return data;
 }
 
@@ -198,6 +201,7 @@ Map<String, dynamic> companyNewsListToJson(CompanyNewsList entity) {
 	data['isToll'] = entity.isToll;
 	data['syncId'] = entity.syncId;
 	data['poster'] = entity.poster;
+	data['introduce'] = entity.introduce;
 	return data;
 }
 

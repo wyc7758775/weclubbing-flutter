@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/controllers/controller.dart';
 
 /// 绑定
 class HomeBinding implements Bindings {
@@ -22,7 +21,6 @@ class HomeBinding implements Bindings {
     Get.put(IMController(), permanent: true);
     Get.put(ShoppingCartController(), permanent: true);
     Get.put(VideoPlazaController(), permanent: true);
-    Get.put(WBStorageController(), permanent: true);
     Get.put(WBSocketController(), permanent: true);
     Get.put(PayController(), permanent: true);
     Get.put(RedPointController(), permanent: true);

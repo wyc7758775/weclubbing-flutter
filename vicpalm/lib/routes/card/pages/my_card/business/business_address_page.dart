@@ -65,15 +65,20 @@ class _BusinessColleagueAddressPageState
                   child: AzListView(
                     data: _businessController.dataList,
                     physics: const AlwaysScrollableScrollPhysics(),
+                    indexBarData: SuspensionUtil.getTagIndexList(
+                        _businessController.dataList),
                     itemCount: _businessController.dataList.length,
                     itemBuilder: (BuildContext context, int index) {
-                      Languages model = _businessController.dataList[index];
+                      LanguagesItsElite model =
+                          _businessController.dataList[index];
                       if (index == 0) {
                         return Container(
                           child: Column(
                             children: [
-                              getHeader(context),
-                              getSusItem(context, model.getSuspensionTag())
+                              if (_businessController.showListHead)
+                                getHeader(context),
+                              getSusItem(context, model.getSuspensionTag()),
+                              _itemBuilder(model, index)
                             ],
                           ),
                         );
@@ -82,7 +87,8 @@ class _BusinessColleagueAddressPageState
                     },
                     itemScrollController: itemScrollController,
                     susItemBuilder: (BuildContext context, int index) {
-                      Languages model = _businessController.dataList[index];
+                      LanguagesItsElite model =
+                          _businessController.dataList[index];
                       if (index == 0) {
                         return Container();
                       }
@@ -181,7 +187,7 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  Widget getListItem(BuildContext context, Languages model,
+  Widget getListItem(BuildContext context, LanguagesItsElite model,
       {double susHeight = 40}) {
     return ListTile(
       title: Text(model.name),
@@ -192,12 +198,13 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  Widget _itemBuilder(Languages item, int index) {
+  Widget _itemBuilder(LanguagesItsElite item, int index) {
     return Column(
       children: <Widget>[
         DSCell(
           leftIconWidget: _imageLeft(item),
           titleWidget: _titleContent(item),
+          rightIconWidget: _rightIconQrcode(item),
           onPress: () => _handlePress(item, index),
         ),
         Row(children: const <Widget>[
@@ -207,7 +214,7 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  Widget _selectBox(Languages item) {
+  Widget _selectBox(LanguagesItsElite item) {
     var imageAsset = 'assets/images/im/im_selector_default.png';
     if (item.selected) {
       imageAsset = 'assets/images/im/im_selector.png';
@@ -230,7 +237,7 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  Widget _imageLeft(Languages item) {
+  Widget _imageLeft(LanguagesItsElite item) {
     return Container(
       width: 30,
       height: 30,
@@ -251,7 +258,7 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  Widget _titleContent(Languages item) {
+  Widget _titleContent(LanguagesItsElite item) {
     return Padding(
       padding: const EdgeInsets.only(left: CustomTheme.space8),
       child: Column(
@@ -267,7 +274,7 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  Widget _getTitle(Languages item) {
+  Widget _getTitle(LanguagesItsElite item) {
     return Expanded(
       child: Text(
         item.name,
@@ -278,7 +285,29 @@ class _BusinessColleagueAddressPageState
     );
   }
 
-  void _handlePress(Languages item, int index) {
+  Widget _rightIconQrcode(LanguagesItsElite item) {
+    return DSTouchable(
+      onPress: () {
+        print('二维码');
+      },
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            child: DSImage.asset(
+              'assets/images/live/qr_code.png',
+              width: 24,
+              height: 24,
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  void _handlePress(LanguagesItsElite item, int index) {
     if (item.id != null) {
       // item.selected = !item.selected;
       // _memberController.dataList[index] = item;

@@ -5,8 +5,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_share_item_common.dart';
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -52,26 +55,62 @@ class _PromoterInviteState extends State<PromoterInvite> {
   }
 
   /// 按钮
-  Widget btnView() {
-    final width = MediaQuery.of(context).size.width * 0.8;
-    return DSTouchable(
-      onPress: click,
-      child: Container(
-        height: 40,
-        width: width,
-        alignment: Alignment.center,
-        margin: const EdgeInsets.only(
-          left: 30,
-          right: 30,
-        ),
-        decoration: BoxDecoration(
-          color: context.color_ffffff,
-          borderRadius: BorderRadius.circular(context.wbSize.radius8),
-        ),
-        child: Text(
-          "保存至相册",
-          style: context.t16,
-        ),
+  Widget btnView({
+    double width = 0,
+  }) {
+    return Container(
+      width: width,
+      child: Row(
+        children: [
+          Expanded(
+            child: DSTouchable(
+              onPress: click,
+              child: Container(
+                height: 40,
+                // width: width,
+                alignment: Alignment.center,
+
+                decoration: BoxDecoration(
+                  color: context.color_ffffff,
+                  borderRadius: BorderRadius.circular(context.wbSize.radius8),
+                ),
+                child: Text(
+                  "保存至相册",
+                  style: context.t16,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: context.wbSize.s12,
+          ),
+          Expanded(
+            child: DSTouchable(
+              onPress: () {
+                ShareItem.show(
+                  types: [
+                    ShareItemTypes.wechat,
+                    ShareItemTypes.moments,
+                  ],
+                  onTapCallBack: (index, type) {},
+                );
+              },
+              child: Container(
+                height: 40,
+                // width: width,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: context.color_primary,
+                  borderRadius: BorderRadius.circular(context.wbSize.radius8),
+                ),
+                child: Text(
+                  "分享",
+                  style: context.t16.color_ffffff(context),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -188,7 +227,7 @@ class _PromoterInviteState extends State<PromoterInvite> {
             SizedBox(
               height: context.wbSize.s20,
             ),
-            btnView(),
+            btnView(width: width),
           ],
         ),
       ),

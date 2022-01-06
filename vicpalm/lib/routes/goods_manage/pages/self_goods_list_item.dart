@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/self_goods_item.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
@@ -71,15 +73,21 @@ class SelfGoodsListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildGoodsType(context),
-        _buildEventInfo(context),
-        _buildOffShelfContext(context),
-        _buildLine(context),
-        _buildOptions(context),
-      ],
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+            parameters: {"code": item.code ?? ""});
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildGoodsType(context),
+          _buildEventInfo(context),
+          _buildOffShelfContext(context),
+          _buildLine(context),
+          _buildOptions(context),
+        ],
+      ),
     );
   }
 
@@ -119,8 +127,8 @@ class SelfGoodsListItem extends StatelessWidget {
         if (imgString.isNotEmpty)
           DSImage.asset(
             imgString,
-            width: context.wbSize.s15,
-            height: context.wbSize.s15,
+            width: context.wbSize.s16,
+            height: context.wbSize.s16,
           ),
         SizedBox(width: context.wbSize.s4),
         Text(

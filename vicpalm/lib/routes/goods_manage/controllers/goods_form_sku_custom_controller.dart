@@ -433,7 +433,7 @@ class GoodsFormSkuCustomController extends GetxController
   /// 保存退出
   bool saveSkuInput() {
     List<Map<String, String>> skuList = getSkuInputParams();
-    if (!_goodsFormController.checkEventPublishSkuInput(skuList)) {
+    if (!_goodsFormController.checkPublishSkuInput(skuList)) {
       return false;
     }
 
