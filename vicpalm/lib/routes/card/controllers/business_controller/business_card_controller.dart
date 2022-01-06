@@ -637,6 +637,7 @@ class BusinessCardController extends GetxController
               model.headimg = v.headimg;
               model.merchantCode = v.merchantCode;
               model.userId = v.userId;
+              model.role = v.role;
               if (RegExp("[A-Z]").hasMatch(tag)) {
                 model.tagIndex = tag;
               } else {
