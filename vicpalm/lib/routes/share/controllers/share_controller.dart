@@ -958,10 +958,10 @@ class ShareController extends GetxController with ShareService {
         key = path == SharePath.mini ? "preShow" : "h5PreShow";
         break;
       case ShareType.settle365:
-        key = path == SharePath.mini ? "settle365" : "";
+        key = path == SharePath.mini ? "settleIn365" : "";
         break;
       case ShareType.settleExclusive:
-        key = path == SharePath.mini ? "settleExclusive" : "";
+        key = path == SharePath.mini ? "settleInExclusive" : "";
         break;
       default:
         break;

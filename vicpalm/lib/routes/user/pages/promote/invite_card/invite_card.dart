@@ -167,9 +167,9 @@ class _InviteCardPageState extends State<InviteCardPage> {
             bottom: MediaQuery.of(context).padding.bottom,
           ),
           alignment: Alignment.center,
-          child: RepaintBoundary(
-            key: repaint,
-            child: SingleChildScrollView(
+          child: SingleChildScrollView(
+            child: RepaintBoundary(
+              key: repaint,
               child: SizedBox(
                 width: width,
                 height: height,
