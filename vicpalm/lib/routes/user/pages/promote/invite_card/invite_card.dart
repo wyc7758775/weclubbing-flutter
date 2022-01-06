@@ -2,14 +2,13 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/share/model/share_invite_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_settle_365_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_card_controller.dart';
@@ -18,7 +17,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_share_item
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:logger/logger.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -58,23 +56,23 @@ class _InviteCardPageState extends State<InviteCardPage> {
   @override
   void initState() {
     super.initState();
-    // _shareController.getShareParams(
-    //   model: ShareInviteEntity(
-    //     role: role,
-    //     userId: _userController.userId,
-    //     merchantCode: widget.data.merchantCode,
-    //     clerkCode: _userController.userInfo.code,
-    //   ),
-    //   path: SharePath.mini,
-    //   type: ShareType.invite,
-    //   callBack: (ShareCallbackEntity result) {
-    //     _shareCallback(result);
-    //   },
-    // );
+    _shareController.getShareParams(
+      model: ShareSettle365Entity(
+        userId: _userController.userId,
+        promoterCode: _userController.userInfo.promoterCode,
+      ),
+      path: SharePath.mini,
+      type: ShareType.settle365,
+      callBack: (ShareCallbackEntity result) {
+        _shareCallback(result);
+      },
+    );
   }
 
   /// 点击事件
   Future<void> click(int index) async {
+    final title = "${_userController.userInfo.nickname}邀请您开通智能名片";
+    const bg = IndustryConstant.link_365Invite;
     try {
       RenderRepaintBoundary boundary =
           repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
@@ -84,8 +82,19 @@ class _InviteCardPageState extends State<InviteCardPage> {
         Uint8List pngBytes = byteData.buffer.asUint8List();
 
         if (index == 0) {
+          if ((_shareCallback.value.webPageUrl ?? "").isEmpty ||
+              (_shareCallback.value.userName ?? "").isEmpty) {
+            DSToast.show(text: "分享参数未生成,请稍后");
+            return;
+          }
+
           /// 会话
-          // ShareUtil().shareImage(source: pngBytes);
+          ShareUtil().shareMiniProgram(
+            userName: _shareCallback.value.userName!,
+            webPageUrl: _shareCallback.value.webPageUrl!,
+            title: title,
+            image: bg,
+          );
         } else if (index == 1) {
           /// 海报
           ShareUtil().shareImage(source: pngBytes, scene: WXScene.SESSION);
@@ -180,7 +189,9 @@ class _InviteCardPageState extends State<InviteCardPage> {
                       child: Row(
                         children: [
                           Obx(() {
-                            return _inviteCardController.qrUrl.isEmpty
+                            // return _inviteCardController.qrUrl.isEmpty
+                            return (_shareCallback.value.miniQrcode ?? "")
+                                    .isEmpty
                                 ? DSTouchable(
                                     onPress: () {
                                       _inviteCardController.getParamsSaves();
@@ -190,7 +201,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                       height: qrWidth,
                                       alignment: Alignment.center,
                                       // color: DSColors.white,
-                                      color: context.color_858c96,
+                                      color: context.color_f1f2f5,
                                       child: Text(
                                         "二维码为空",
                                         style: TextStyle(
@@ -201,7 +212,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                     ),
                                   )
                                 : DSImage.network(
-                                    CardCommon.imgUrlOne,
+                                    _shareCallback.value.miniQrcode!,
                                     width: qrWidth,
                                     height: qrWidth,
                                     fit: BoxFit.cover,
@@ -224,11 +235,8 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                     child: Text(
                                       "${_userController.userInfo.nickname} 邀请您开通智能名片",
                                       overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 14,
-                                        color: DSColors.black,
-                                      ),
+                                      style: context.t14.bold
+                                          .color_27292b(context),
                                     ),
                                   ),
                                   Text(
