@@ -3,14 +3,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_li
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'business_card_product_item.dart';
 
@@ -30,13 +25,13 @@ class _BusinessCardProductState extends State<BusinessCardProduct>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return _buildBody(context);
   }
 
   @override
   void dispose() {
     super.dispose();
-    // _cardDetailController.productSListController.dispose();
   }
 
   ///

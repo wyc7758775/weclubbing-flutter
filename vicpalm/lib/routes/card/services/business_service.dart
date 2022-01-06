@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
@@ -669,6 +671,69 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'getPartnerInfo',
+        error: error,
+      );
+    }
+  }
+
+  /// 我的团队 获取合伙人关联的商品
+  Future<List<BusinessTeamProductListList>?> getProductListBySelfTeam({
+    required String storeCode,
+    required String userCode,
+    int pageIndex = 1,
+    int pageLimit = 20,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<BusinessTeamProductListEntity>(
+        path: MyCardApi.getProductListBySelfTeam,
+        query: <String, dynamic>{
+          'userCode': userCode,
+          'storeCode': storeCode,
+          'pageIndex': pageIndex,
+          'pageLimit': pageLimit,
+        },
+      );
+      if (_result.data != null &&
+          _result.data!.xList != null &&
+          _result.data!.xList!.isNotEmpty) {
+        return _result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getProductListBySelfTeam',
+        error: error,
+      );
+    }
+  }
+
+  /// 我的团队 获取合伙人关联的销售订单
+  Future<List<BusinessTeamOrderListList>?> getSellListBySelfTeam({
+    required String storeCode,
+    required String userCode,
+    required int pageIndex,
+    required int pageLimit,
+    String isFinish = '1',
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<BusinessTeamOrderListEntity>(
+        path: MyCardApi.getSellListBySelfTeam,
+        query: <String, dynamic>{
+          'userCode': userCode,
+          'storeCode': storeCode,
+          'pageIndex': pageIndex,
+          'pageLimit': pageLimit,
+          'isFinish': isFinish,
+        },
+      );
+      if (_result.data != null &&
+          _result.data!.xList != null &&
+          _result.data!.xList!.isNotEmpty) {
+        return _result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getSellListBySelfTeam',
         error: error,
       );
     }

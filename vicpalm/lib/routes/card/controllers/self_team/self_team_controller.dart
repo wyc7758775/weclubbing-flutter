@@ -2,10 +2,12 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/elite_by_self_team.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/list/list.dart';
 
 /// 我的团队控制器
 class SelfTeamController extends GetxController with BusinessCardService {
@@ -98,7 +100,7 @@ class SelfTeamController extends GetxController with BusinessCardService {
     initData();
   }
 
-  ///
+  /// 获取用户数据
   Future<void> initData() async {
     final props = Get.arguments as SelfTeamPageProps;
     try {
@@ -123,8 +125,13 @@ class SelfTeamController extends GetxController with BusinessCardService {
 
   /// 跳转更多
   void navMoreList() {
+    final props = Get.arguments as SelfTeamPageProps;
     Get.toNamed<dynamic>(
       CardPageKeys.sellListByTeam,
+      arguments: SellBySelfTeamProps(
+        storeCode: props.storeCode,
+        userCode: props.userCode,
+      ),
     );
   }
 }

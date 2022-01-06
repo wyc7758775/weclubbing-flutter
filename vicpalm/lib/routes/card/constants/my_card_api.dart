@@ -126,6 +126,13 @@ class MyCardApi {
   /// 获取合伙人的数据
   static String getPartnerInfo = '/order/teamManage/team/partnerInfo';
 
+  /// 获取合伙人的商品列表
+  static String getProductListBySelfTeam =
+      '/order/teamManage/team/listProducts';
+
+  /// 获取合伙人的销售订单列表
+  static String getSellListBySelfTeam = '/order/teamManage/team/listOrders';
+
   /// 允许合伙人互看名片
   static String postMerchantEditItem = '/remote/biz/user/merchant/edit/item';
 

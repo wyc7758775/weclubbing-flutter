@@ -1,15 +1,32 @@
+import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:weclubbing_design/widgets/image/image.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 我的团队 销售item
 class SelfTeamSellItem extends StatelessWidget {
   ///
-  const SelfTeamSellItem({Key? key}) : super(key: key);
+  const SelfTeamSellItem({
+    Key? key,
+    required this.item,
+  }) : super(key: key);
+
+  ///
+  final BusinessTeamOrderListList item;
 
   @override
   Widget build(BuildContext context) {
+    String url = '';
+    if (item.url != null) {
+      final Map<String, dynamic> result =
+          json.decode(item.url!) as Map<String, dynamic>;
+      url = result["illustration"][0].toString();
+    }
+
     return Container(
       height: 84,
       padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
@@ -18,12 +35,13 @@ class SelfTeamSellItem extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(context.wbSize.radius12),
-                  color: Colors.red,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(context.wbSize.radius12),
+                child: DSImage.network(
+                  url,
+                  width: 60,
+                  height: 60,
+                  fit: BoxFit.fill,
                 ),
               ),
               SizedBox(
@@ -33,10 +51,10 @@ class SelfTeamSellItem extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
+                  SizedBox(
                     width: 100,
                     child: Text(
-                      '可视电话封口机啊收到了房间里都是解放路口的斯洛伐克觉得撒娇分开了',
+                      item.productName ?? '',
                       softWrap: false,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -44,28 +62,30 @@ class SelfTeamSellItem extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '2020年02月12日',
+                    DateTime.fromMillisecondsSinceEpoch(item.beginTime!)
+                        .format(format: "yyyy-MM-dd")
+                        .toString(),
                     style: context.t13.fw400.color_27292b(context),
                   ),
                 ],
               )
             ],
           ),
-          Container(
+          SizedBox(
             width: 120,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '¥25.00',
+                  '¥${Util.getPriceInFen2yuan(item.totalPrice.toString())}',
                   style: context.t11.fw400.color_27292b(context),
                 ),
                 Text(
-                  '0',
+                  item.num.toString(),
                   style: context.t11.fw400.color_27292b(context),
                 ),
                 Text(
-                  '¥5.00',
+                  '¥${Util.getPriceInFen2yuan(item.brokerage.toString())}',
                   style: context.t11.fw400.color_27292b(context),
                 ),
               ],

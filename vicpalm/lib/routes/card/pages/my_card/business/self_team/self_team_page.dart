@@ -556,10 +556,10 @@ class _SelfTeamPageState extends State<SelfTeamPage>
                   runSpacing: context.wbSize.s12,
                   alignment: WrapAlignment.spaceEvenly,
                   children: const [
-                    SelfTeamProduct(),
-                    SelfTeamProduct(),
-                    SelfTeamProduct(),
-                    SelfTeamProduct(),
+                    // SelfTeamProduct(),
+                    // SelfTeamProduct(),
+                    // SelfTeamProduct(),
+                    // SelfTeamProduct(),
                     SizedBox(
                       width: 100,
                     ),
@@ -583,10 +583,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
                 child: Column(
                   children: [
                     _buildSellTitle(),
-                    SelfTeamSellItem(),
-                    SelfTeamSellItem(),
-                    SelfTeamSellItem(),
-                    SelfTeamSellItem(),
+                    // SelfTeamSellItem(),
                   ],
                 ),
               ),

@@ -15,20 +15,13 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/repositories/c
 mixin BusinessTeamService {
   final _businseeTeamRepository = BusinseeTeamRepository();
 
-
-
   /// 企业团队管理-累计销量，累计销售额
-  Future<ApiClientResult<BusinessTeamSaleEntity>>businseeTeamSaleService({
-
-    String storeCode="",
-
-
+  Future<ApiClientResult<BusinessTeamSaleEntity>> businseeTeamSaleService({
+    String storeCode = "",
   }) async {
     try {
       final _result = await _businseeTeamRepository.businseeTeamSaleRepository(
-
-        storeCode:storeCode,
-
+        storeCode: storeCode,
       );
       if (_result.isDataValid) {
         return _result;
@@ -43,31 +36,27 @@ mixin BusinessTeamService {
     return ApiClientResult<BusinessTeamSaleEntity>();
   }
 
-
-
   /// 销售排行版旗下精英
-  Future<ApiClientResult<BusinessTeamPartnerListEntity>>businseeTeamListPartnerService({
-
-    String storeCode="",
-    String userCode="",
-    String beginDate="",
-    String endDate="",
-    String orderBy="",
-    String rank="",
-    String searchKey="",
-
+  Future<ApiClientResult<BusinessTeamPartnerListEntity>>
+      businseeTeamListPartnerService({
+    String storeCode = "",
+    String userCode = "",
+    String beginDate = "",
+    String endDate = "",
+    String orderBy = "",
+    String rank = "",
+    String searchKey = "",
   }) async {
     try {
-      final _result = await _businseeTeamRepository.businseeTeamListPartnerRepository(
-
-        storeCode:storeCode,
+      final _result =
+          await _businseeTeamRepository.businseeTeamListPartnerRepository(
+        storeCode: storeCode,
         // userCode: userCode,
         // beginDate: beginDate,
         // endDate: endDate,
         // orderBy: orderBy,
         // rank: rank,
         // searchKey: searchKey
-
       );
       if (_result.isDataValid) {
         return _result;
@@ -82,23 +71,17 @@ mixin BusinessTeamService {
     return ApiClientResult<BusinessTeamPartnerListEntity>();
   }
 
-
-
   /// 企业团队管理制定合伙人的详情
-  Future<ApiClientResult<BusinessTeamPartnerInfoEntity>>businseeTeamPartnerInfoService({
-
-    String storeCode="",
-    String userCode="",
-
-
+  Future<ApiClientResult<BusinessTeamPartnerInfoEntity>>
+      businseeTeamPartnerInfoService({
+    String storeCode = "",
+    String userCode = "",
   }) async {
     try {
-      final _result = await _businseeTeamRepository.businseeTeamPartnerInfoRepository(
-
-          storeCode:storeCode,
-          userCode: userCode,
-
-
+      final _result =
+          await _businseeTeamRepository.businseeTeamPartnerInfoRepository(
+        storeCode: storeCode,
+        userCode: userCode,
       );
       if (_result.isDataValid) {
         return _result;
@@ -113,22 +96,17 @@ mixin BusinessTeamService {
     return ApiClientResult<BusinessTeamPartnerInfoEntity>();
   }
 
-
   /// 企业团队，合伙人关联商品
-  Future<ApiClientResult<BusinessTeamProductListEntity>>businseeTeamListProductsService({
-
-    String storeCode="",
-    String userCode="",
-
-
+  Future<ApiClientResult<BusinessTeamProductListEntity>>
+      businseeTeamListProductsService({
+    String storeCode = "",
+    String userCode = "",
   }) async {
     try {
-      final _result = await _businseeTeamRepository.businseeTeamListProductsRepository(
-
-        storeCode:storeCode,
+      final _result =
+          await _businseeTeamRepository.businseeTeamListProductsRepository(
+        storeCode: storeCode,
         userCode: userCode,
-
-
       );
       if (_result.isDataValid) {
         return _result;
@@ -143,28 +121,23 @@ mixin BusinessTeamService {
     return ApiClientResult<BusinessTeamProductListEntity>();
   }
 
-
   /// 企业团队，合伙人销售订单
-  Future<ApiClientResult<BusinessTeamOrderListEntity>>businseeTeamListOrdersService({
-
-    String storeCode="",
-    String userCode="",
-    String beginDate="",
-    String endDate="",
-    String isFinish="",
-
-
+  Future<ApiClientResult<BusinessTeamOrderListEntity>>
+      businseeTeamListOrdersService({
+    String storeCode = "",
+    String userCode = "",
+    String beginDate = "",
+    String endDate = "",
+    String isFinish = "",
   }) async {
     try {
-      final _result = await _businseeTeamRepository.businseeTeamListOrdersRepository(
-
-          storeCode:storeCode,
-          userCode: userCode,
-          beginDate: beginDate,
-          endDate: endDate,
-          isFinish: isFinish
-
-      );
+      final _result =
+          await _businseeTeamRepository.businseeTeamListOrdersRepository(
+              storeCode: storeCode,
+              userCode: userCode,
+              beginDate: beginDate,
+              endDate: endDate,
+              isFinish: isFinish);
       if (_result.isDataValid) {
         return _result;
       }
@@ -177,7 +150,4 @@ mixin BusinessTeamService {
     }
     return ApiClientResult<BusinessTeamOrderListEntity>();
   }
-
-
-
 }
