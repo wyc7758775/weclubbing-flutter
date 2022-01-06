@@ -3,15 +3,8 @@ import 'dart:async';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/agent_details/services/agent_details_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/group_name_change.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/member_card_list_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/recharge_page_service.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
 import 'package:random_string/random_string.dart';
@@ -71,15 +64,14 @@ class RechargePageController extends GetxController with RechargePageService {
   }
 
   ///  充值
-  Future<ApiClientResult<dynamic>> rechargeOptAction({
-    required String merchantCode,
-    String couponCode="",
-    required String amount,
-    required String frpCode,
-    String channel="channel_joinpay",
-    String bankCard="",
-    required PublicCallback block
-  }) async {
+  Future<ApiClientResult<dynamic>> rechargeOptAction(
+      {required String merchantCode,
+      String couponCode = "",
+      required String amount,
+      required String frpCode,
+      String channel = "channel_joinpay",
+      String bankCard = "",
+      required PublicCallback block}) async {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     Timer(Duration(seconds: 2), () {
       print("2秒后执行");
@@ -95,13 +87,12 @@ class RechargePageController extends GetxController with RechargePageService {
           amount: amount,
           channel: channel,
           frpCode: frpCode,
-        bankCard: bankCard
-      );
+          bankCard: bankCard);
       _toastCancel();
       print("充值" + result.toJson().toString());
 
-      if (result != null){
-        DSToast.show(text:  result.message as String);
+      if (result != null) {
+        DSToast.show(text: result.message as String);
       }
 
       return result;

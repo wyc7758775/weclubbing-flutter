@@ -410,5 +410,26 @@ mixin GoodsPublishService {
     }
     return false;
   }
+
+  /// 编辑货源物流模板
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> updateProductLogisticTempReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.updateProductLogisticTemp,
+        query: params,
+        showErrorToast: true,
+      );
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'updateProductLogisticTempReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
 }
 

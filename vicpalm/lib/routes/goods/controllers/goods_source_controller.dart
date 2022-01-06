@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_suorce_square_service.dart';
@@ -43,7 +45,8 @@ class GoodsSourceDetailsController extends GetxController
   }
 
   /// 代理整店 storeCode目标商铺code
-  Future<bool> sourceDelegateAll(String storeCode) async {
+  Future<ApiClientResult<List<dynamic>>?> sourceDelegateAll(
+      String storeCode) async {
     return agentTheShop(storeCode);
   }
 

@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_e
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -40,7 +41,7 @@ class _MerchantSourceListState extends State<MerchantSourceList>
   ScrollController? scrollController;
 
   /// 企业动态分类
-  final typeList = <ProductTypeTypeList>[].obs;
+  final typeList = <CompanyGoodsTypeList>[].obs;
 
   /// 索引
   final tabIndex = 0.obs;
@@ -62,18 +63,26 @@ class _MerchantSourceListState extends State<MerchantSourceList>
     final temp = await CompanyController()
         .getMerchantSourceTypeList(merchantCode: merchantCode);
 
-    if ((temp.typeList ?? []).isNotEmpty) {
-      temp.typeList!.add(ProductTypeTypeList()
-        ..name = "全部"
-        ..code = "");
-      tabController =
-          TabController(length: (temp.typeList ?? []).length, vsync: this);
+    if (temp.typeList.isNotEmpty) {
+      int count = 0;
+      for (final info in temp.typeList) {
+        count += info.count ?? 0;
+      }
+
+      temp.typeList.insert(
+        0,
+        CompanyGoodsTypeList()
+          ..name = "全部"
+          ..code = ""
+          ..count = count,
+      );
+      tabController = TabController(length: temp.typeList.length, vsync: this);
       tabController!.addListener(() {
         tabIndex(tabController!.index);
       });
 
       typeList.clear();
-      typeList.addAll(temp.typeList ?? []);
+      typeList.addAll(temp.typeList);
     } else {
       showGoods(true);
     }
@@ -166,9 +175,9 @@ class _MerchantSourceListState extends State<MerchantSourceList>
                             tabController!.index = index;
 
                             if (scrollController!.position.maxScrollExtent -
-                                    index * 90 >
+                                    index * 115 >
                                 MediaQuery.of(context).size.width) {
-                              scrollController!.animateTo(index * 90,
+                              scrollController!.animateTo(index * 115,
                                   duration: const Duration(milliseconds: 300),
                                   curve: Curves.ease);
                             } else {
@@ -179,7 +188,7 @@ class _MerchantSourceListState extends State<MerchantSourceList>
                             }
                           },
                           child: Container(
-                            width: 90,
+                            width: 100,
                             height: 30,
                             decoration: BoxDecoration(
                               color: tabIndex.value == index
@@ -212,7 +221,7 @@ class _MerchantSourceListState extends State<MerchantSourceList>
                   if (value != null) {
                     tabIndex.value = value as int;
                     tabController!.index = tabIndex.value;
-                    scrollController!.animateTo(tabIndex.value * 90,
+                    scrollController!.animateTo(tabIndex.value * 115,
                         duration: const Duration(milliseconds: 300),
                         curve: Curves.ease);
                   }

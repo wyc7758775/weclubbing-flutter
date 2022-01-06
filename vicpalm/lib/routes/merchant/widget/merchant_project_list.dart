@@ -139,7 +139,8 @@ class MerchantProjectList extends StatelessWidget {
                 const EdgeInsets.only(left: 12, right: 12, top: 14, bottom: 16),
             decoration: BoxDecoration(
               color: DSColors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(8)),
             ),
             child: Column(
               children: [
@@ -303,28 +304,7 @@ class MerchantProjectList extends StatelessWidget {
                       style: TextStyle(color: DSColors.black, fontSize: 14),
                     )),
                   ],
-                ),
-                const SizedBox(
-                  height: 16,
-                ),
-                DSTouchable(
-                    onPress: () {
-                      Get.toNamed<dynamic>(
-                          RealEstatePageKeys.realEstateHouseDetails);
-                    },
-                    child: Container(
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: DSColors.primaryColor,
-                        borderRadius: BorderRadius.circular(21),
-                      ),
-                      child: Center(
-                        child: Text(
-                          "查看项目",
-                          style: TextStyle(color: DSColors.white, fontSize: 15),
-                        ),
-                      ),
-                    ))
+                )
               ],
             ),
           ),

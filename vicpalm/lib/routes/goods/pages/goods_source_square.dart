@@ -336,7 +336,7 @@ class GoodsSourceItem extends StatelessWidget {
     final title = goods.name ?? "";
 
     /// 企业图片
-    final companyImage = goods.store?.userHeadimg ?? "";
+    final companyImage = goods.store?.headimg ?? "";
 
     /// 企业名称
     final companyName = goods.store?.name ?? "";
@@ -358,7 +358,7 @@ class GoodsSourceItem extends StatelessWidget {
         price = skus.price;
       }
       final double earnings = ((skus.suggestedPrice ?? 0) - (skus.price ?? 0)) /
-          (skus.price ?? 0) *
+          ((skus.price ?? 0) == 0 ? 1 : (skus.price ?? 0)) *
           100 *
           100;
       maxProfit = max(maxProfit, earnings);
