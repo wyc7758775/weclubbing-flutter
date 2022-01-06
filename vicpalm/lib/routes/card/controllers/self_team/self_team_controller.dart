@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/elite_by_self_team.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:flutter/material.dart';
 
@@ -119,5 +119,12 @@ class SelfTeamController extends GetxController with BusinessCardService {
         error: error,
       );
     }
+  }
+
+  /// 跳转更多
+  void navMoreList() {
+    Get.toNamed<dynamic>(
+      CardPageKeys.sellListByTeam,
+    );
   }
 }

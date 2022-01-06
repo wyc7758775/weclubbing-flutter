@@ -5,6 +5,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/self_team/self_team_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_product_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_sell_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
@@ -95,6 +97,9 @@ class _SelfTeamPageState extends State<SelfTeamPage>
           _buildPerformance(),
           _buildTabBar(),
           _buildBody(context),
+          SizedBox(
+            height: MediaQuery.of(context).padding.bottom,
+          ),
         ],
       ),
     );
@@ -191,10 +196,13 @@ class _SelfTeamPageState extends State<SelfTeamPage>
         children: [
           Row(
             children: [
-              DSIcon(
-                icon: WBIcons.icon_add_people_fill,
-                size: context.wbSize.iconSize12,
-                color: context.color_primary,
+              Icon(
+                WBIcons.icon_member_outline,
+                color: context.color_2e6dff,
+                size: context.wbSize.iconSize16,
+              ),
+              SizedBox(
+                width: context.wbSize.s4,
               ),
               Text(
                 'business_index'.tr,
@@ -203,19 +211,27 @@ class _SelfTeamPageState extends State<SelfTeamPage>
             ],
           ),
           Row(
+            verticalDirection: VerticalDirection.up,
             children: [
-              Text(
-                'go'.tr,
-                style: fontStyles,
+              Row(
+                children: [
+                  Text(
+                    'go'.tr,
+                    style: fontStyles,
+                  ),
+                  Text(
+                    'business_index'.tr,
+                    style: fontStyles,
+                  ),
+                ],
               ),
-              Text(
-                'business_index'.tr,
-                style: fontStyles,
+              SizedBox(
+                width: context.wbSize.s4,
               ),
-              DSIcon(
-                icon: WBIcons.icon_add_people_fill,
-                size: context.wbSize.iconSize12,
+              Icon(
+                WBIcons.icon_forward_fill,
                 color: context.color_27292b,
+                size: context.wbSize.iconSize12,
               ),
             ],
           ),
@@ -511,9 +527,10 @@ class _SelfTeamPageState extends State<SelfTeamPage>
     );
   }
 
+  /// todo： 这里的高度偷懒， 没有研究如何让它自适应，以后有机会再改吧，累了
   Widget _buildBody(BuildContext context) {
     return Container(
-      height: 388,
+      height: 120 * 3 + 44 + context.wbSize.s12,
       margin: EdgeInsets.symmetric(
         horizontal: context.wbSize.s12,
       ),
@@ -529,20 +546,115 @@ class _SelfTeamPageState extends State<SelfTeamPage>
         children: [
           Column(
             children: [
-              Container(
-                height: 300,
+              SizedBox(
+                height: context.wbSize.s12,
               ),
-              Container(
-                height: 88,
+              SizedBox(
+                width: double.infinity,
+                height: 360,
+                child: Wrap(
+                  runSpacing: context.wbSize.s12,
+                  alignment: WrapAlignment.spaceEvenly,
+                  children: const [
+                    SelfTeamProduct(),
+                    SelfTeamProduct(),
+                    SelfTeamProduct(),
+                    SelfTeamProduct(),
+                    SizedBox(
+                      width: 100,
+                    ),
+                    SizedBox(
+                      width: 100,
+                    ),
+                  ],
+                ),
               ),
+              _buildGetMore(),
             ],
           ),
-          Container(
-            width: 300,
-            height: 300,
-            color: Colors.white,
+          Column(
+            children: [
+              SizedBox(
+                height: context.wbSize.s12,
+              ),
+              SizedBox(
+                width: double.infinity,
+                height: 360,
+                child: Column(
+                  children: [
+                    _buildSellTitle(),
+                    SelfTeamSellItem(),
+                    SelfTeamSellItem(),
+                    SelfTeamSellItem(),
+                    SelfTeamSellItem(),
+                  ],
+                ),
+              ),
+              _buildGetMore(),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSellTitle() {
+    final fontStyle = context.t13.fw400.color_27292b(context);
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
+      height: 24,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SizedBox(
+            width: 160 + context.wbSize.s4,
+            child: Text(
+              '商品名称',
+              style: fontStyle,
+            ),
+          ),
+          SizedBox(
+            width: 120,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '价格',
+                  style: fontStyle,
+                ),
+                Text(
+                  '数量',
+                  style: fontStyle,
+                ),
+                Text(
+                  '提成',
+                  style: fontStyle,
+                ),
+              ],
+            ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildGetMore() {
+    return DSTouchable(
+      onPress: _selfTeamController.navMoreList,
+      child: Container(
+        height: 44,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(context.wbSize.radius12),
+          ),
+          color: context.color_white,
+        ),
+        child: Center(
+          child: Text(
+            '查看更多',
+            style: context.t13.fw400.color_27292b(context),
+          ),
+        ),
       ),
     );
   }
