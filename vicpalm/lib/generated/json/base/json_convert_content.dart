@@ -371,8 +371,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_e
 import 'package:com_weclubbing_vicpalm/generated/json/my_card_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_video_manage_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_noti_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/sys_msg_noti_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
@@ -453,8 +451,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_merchant_li
 import 'package:com_weclubbing_vicpalm/generated/json/get_merchant_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_classification_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/sys_msg_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_my_card_elite_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_my_card_elite_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity.dart';
@@ -1565,8 +1561,6 @@ class JsonConvert<T> {
 				return livePushVideoManageEntityFromJson(data as LivePushVideoManageEntity, json) as T;
 			case LivePushVideoManageList:
 				return livePushVideoManageListFromJson(data as LivePushVideoManageList, json) as T;
-			case SysMsgNotiEntity:
-				return sysMsgNotiEntityFromJson(data as SysMsgNotiEntity, json) as T;
 			case OrderInfoEntity:
 				return orderInfoEntityFromJson(data as OrderInfoEntity, json) as T;
 			case OrderInfoStore:
@@ -1787,10 +1781,6 @@ class JsonConvert<T> {
 				return cityClassifyDataFromJson(data as CityClassifyData, json) as T;
 			case CountyOrAreaClassifyData:
 				return countyOrAreaClassifyDataFromJson(data as CountyOrAreaClassifyData, json) as T;
-			case SysMsgEntity:
-				return sysMsgEntityFromJson(data as SysMsgEntity, json) as T;
-			case SysMsgList:
-				return sysMsgListFromJson(data as SysMsgList, json) as T;
 			case GetMyCardEliteResponseEntity:
 				return getMyCardEliteResponseEntityFromJson(data as GetMyCardEliteResponseEntity, json) as T;
 			case GetRsaResponseData:
@@ -2906,8 +2896,6 @@ class JsonConvert<T> {
 				return livePushVideoManageEntityToJson(data as LivePushVideoManageEntity);
 			case LivePushVideoManageList:
 				return livePushVideoManageListToJson(data as LivePushVideoManageList);
-			case SysMsgNotiEntity:
-				return sysMsgNotiEntityToJson(data as SysMsgNotiEntity);
 			case OrderInfoEntity:
 				return orderInfoEntityToJson(data as OrderInfoEntity);
 			case OrderInfoStore:
@@ -3128,10 +3116,6 @@ class JsonConvert<T> {
 				return cityClassifyDataToJson(data as CityClassifyData);
 			case CountyOrAreaClassifyData:
 				return countyOrAreaClassifyDataToJson(data as CountyOrAreaClassifyData);
-			case SysMsgEntity:
-				return sysMsgEntityToJson(data as SysMsgEntity);
-			case SysMsgList:
-				return sysMsgListToJson(data as SysMsgList);
 			case GetMyCardEliteResponseEntity:
 				return getMyCardEliteResponseEntityToJson(data as GetMyCardEliteResponseEntity);
 			case GetRsaResponseData:
@@ -4784,9 +4768,6 @@ class JsonConvert<T> {
 		if(type == (LivePushVideoManageList).toString()){
 			return LivePushVideoManageList().fromJson(json);
 		}
-		if(type == (SysMsgNotiEntity).toString()){
-			return SysMsgNotiEntity().fromJson(json);
-		}
 		if(type == (OrderInfoEntity).toString()){
 			return OrderInfoEntity().fromJson(json);
 		}
@@ -5116,12 +5097,6 @@ class JsonConvert<T> {
 		}
 		if(type == (CountyOrAreaClassifyData).toString()){
 			return CountyOrAreaClassifyData().fromJson(json);
-		}
-		if(type == (SysMsgEntity).toString()){
-			return SysMsgEntity().fromJson(json);
-		}
-		if(type == (SysMsgList).toString()){
-			return SysMsgList().fromJson(json);
 		}
 		if(type == (GetMyCardEliteResponseEntity).toString()){
 			return GetMyCardEliteResponseEntity().fromJson(json);
@@ -6794,9 +6769,6 @@ class JsonConvert<T> {
 		if(<LivePushVideoManageList>[] is M){
 			return data.map<LivePushVideoManageList>((e) => LivePushVideoManageList().fromJson(e)).toList() as M;
 		}
-		if(<SysMsgNotiEntity>[] is M){
-			return data.map<SysMsgNotiEntity>((e) => SysMsgNotiEntity().fromJson(e)).toList() as M;
-		}
 		if(<OrderInfoEntity>[] is M){
 			return data.map<OrderInfoEntity>((e) => OrderInfoEntity().fromJson(e)).toList() as M;
 		}
@@ -7126,12 +7098,6 @@ class JsonConvert<T> {
 		}
 		if(<CountyOrAreaClassifyData>[] is M){
 			return data.map<CountyOrAreaClassifyData>((e) => CountyOrAreaClassifyData().fromJson(e)).toList() as M;
-		}
-		if(<SysMsgEntity>[] is M){
-			return data.map<SysMsgEntity>((e) => SysMsgEntity().fromJson(e)).toList() as M;
-		}
-		if(<SysMsgList>[] is M){
-			return data.map<SysMsgList>((e) => SysMsgList().fromJson(e)).toList() as M;
 		}
 		if(<GetMyCardEliteResponseEntity>[] is M){
 			return data.map<GetMyCardEliteResponseEntity>((e) => GetMyCardEliteResponseEntity().fromJson(e)).toList() as M;
