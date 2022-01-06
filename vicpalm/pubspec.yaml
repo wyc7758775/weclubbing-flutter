@@ -154,6 +154,7 @@ flutter:
     - assets/images/setting/
     - assets/images/membercard/
     - assets/images/live/
+    - assets/images/live/redpaper/
     - assets/images/share/
     - assets/images/order/
   fonts:
