@@ -19,7 +19,10 @@ FlutterMethodChannel *channel = nil;
 		FlutterEsignViewController *ctrl = [[FlutterEsignViewController alloc] init];
 		ctrl.modalPresentationStyle = UIModalPresentationFullScreen;
 		ctrl.realnameUrl = url;
-		[viewController presentViewController:ctrl animated:YES completion:nil];
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:ctrl];
+        nav.navigationBar.barTintColor = [UIColor whiteColor];
+        nav.modalPresentationStyle = UIModalPresentationFullScreen;
+		[viewController presentViewController:nav animated:YES completion:nil];
 		result(nil);
 	} else {
 		result(FlutterMethodNotImplemented);

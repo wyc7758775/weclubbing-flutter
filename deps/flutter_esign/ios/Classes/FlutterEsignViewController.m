@@ -24,14 +24,55 @@
 
 - (void)viewDidLoad {
 	[super viewDidLoad];
+    
+    UIColor *color = [UIColor blackColor];
+    NSDictionary * dict = [NSDictionary dictionaryWithObject:color forKey:NSForegroundColorAttributeName];
+    self.navigationController.navigationBar.titleTextAttributes = dict;
+    self.title = @"签署";
+    
 	self.view.backgroundColor = [UIColor whiteColor];
 	self.wkWebView = [[WKWebView alloc]initWithFrame:[UIScreen mainScreen].bounds];
 	self.wkWebView.navigationDelegate = self;
 	[self.view addSubview:_wkWebView];
+    
+    //创建一个UIButton
+    UIButton *leftButton = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, 40, 40)];
+    //设置UIButton的图像
+    [leftButton setImage:[UIImage imageNamed:@"leftItemBack.png"] forState:UIControlStateNormal];
+//    [leftButton setTitle:@"返回" forState:UIControlStateNormal];
+//    [leftButton setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+    //给UIButton绑定一个方法，在这个方法中进行popViewControllerAnimated
+    [leftButton addTarget:self action:@selector(lefBbackItemClick) forControlEvents:UIControlEventTouchUpInside];
+    //然后通过系统给的自定义BarButtonItem的方法创建BarButtonItem
+ UIBarButtonItem *leftItem = [[UIBarButtonItem alloc]initWithCustomView:leftButton];
+//    UIBarButtonItem *leftItem = [[UIBarButtonItem alloc]initWithTitle:@"返回" style:UIBarButtonItemStylePlain target:nil action:nil];
+//    [leftItem setTintColor:[UIColor blackColor]];
+//    [self.navigationItem setBackBarButtonItem:leftItem];
+    //覆盖返回按键
+    self.navigationItem.leftBarButtonItem = leftItem;
+    
+    //创建一个UIButton
+    UIButton *rightButton = [[UIButton alloc]initWithFrame:CGRectMake(0, 0, 40, 40)];
+    //设置UIButton的图像
+  //  [backButton setImage:[UIImage imageNamed:@"left_select_img.png"] forState:UIControlStateNormal];
+    [rightButton setTitle:@"关闭" forState:UIControlStateNormal];
+    [rightButton setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+    //给UIButton绑定一个方法，在这个方法中进行popViewControllerAnimated
+    [rightButton addTarget:self action:@selector(rightBackItemClick) forControlEvents:UIControlEventTouchUpInside];
+    //然后通过系统给的自定义BarButtonItem的方法创建BarButtonItem
+    UIBarButtonItem *rightItem = [[UIBarButtonItem alloc]initWithCustomView:rightButton];
+    //覆盖返回按键
+    self.navigationItem.rightBarButtonItem = rightItem;
+    
 
 	[self reloadUrl:self.realnameUrl];
 }
-
+-(void)lefBbackItemClick {
+    [self.wkWebView goBack];
+}
+-(void)rightBackItemClick {
+  [self dismissViewControllerAnimated:YES completion:nil];
+}
 // 在页面即将展示的时候添加监听
 - (void)viewWillAppear:(BOOL)animated {
 	[super viewWillAppear:animated];
@@ -185,6 +226,7 @@
 		_progressView = [[UIProgressView alloc]initWithFrame:CGRectMake(0, getRectNavAndStatusHight, [[UIScreen mainScreen] bounds].size.width, 2)];
 		_progressView.backgroundColor = [UIColor blueColor];
 		_progressView.transform = CGAffineTransformMakeScale(1.0f, 1.5f);
+        _progressView.tintColor = [UIColor colorWithRed:52 green:150 blue:231 alpha:1];
 		[self.view addSubview:_progressView];
 	}
 	return _progressView;
