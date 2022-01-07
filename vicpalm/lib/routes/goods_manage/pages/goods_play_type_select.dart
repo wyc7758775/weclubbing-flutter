@@ -61,12 +61,23 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
                 )),
         actions: [_buildActions()],
       ),
-      body: Column(children: [
-        _buildNotionBar(),
-        _buildPlayContainer(EventType.orginal),
-        _buildPlayContainer(EventType.universalRebate),
-        _buildPlayContainer(EventType.inreward),
-      ]),
+      body: DSLoader(
+        request: () async {
+          if (_goodsManageTypeSelectController.sceneType ==
+              GoodsPublishSceneType.productEventNew) {
+            //此处有玩法选择限制，先不搞
+          }
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return Column(children: [
+            _buildNotionBar(),
+            _buildPlayContainer(EventType.orginal),
+            _buildPlayContainer(EventType.universalRebate),
+            _buildPlayContainer(EventType.inreward),
+          ]);
+        },
+      ),
     );
   }
 

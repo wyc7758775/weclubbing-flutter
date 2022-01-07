@@ -23,6 +23,7 @@ mixin MessageCenterService {
   }) async {
     try {
       final _result = await ApiClient().getResult<MessageListEntity>(
+          showLoading: true,
           path: MessageCenterApiKeys.messageList,
           query: <String, dynamic>{
             "index": index,

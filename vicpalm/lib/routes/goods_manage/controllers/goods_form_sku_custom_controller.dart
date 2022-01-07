@@ -271,7 +271,6 @@ class GoodsFormSkuCustomController extends GetxController
     if (specsCodeMap.containsKey(key)) {
       skuInputItem.price.text = specsCodeMap[key]["price"] as String;
       skuInputItem.stock.text = specsCodeMap[key]["stock"] as String;
-      skuInputItem.priceDis.text = specsCodeMap[key]["priceDis"] as String;
       skuInputItem.bonus.text = specsCodeMap[key]["bonus"] as String;
       skuInputItem.managerBonus.text =
           specsCodeMap[key]["managerBonus"] as String;
@@ -301,7 +300,6 @@ class GoodsFormSkuCustomController extends GetxController
         specsCodeMap[key] = <String, String>{
           "price": item.price.text,
           "stock": item.stock.text,
-          "priceDis": item.priceDis.text,
           "bonus": item.bonus.text,
           "managerBonus": item.managerBonus.text,
           "suggestedPrice": item.suggestedPrice.text,
