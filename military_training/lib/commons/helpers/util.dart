@@ -2,6 +2,8 @@ import 'package:military_training/commons/get_x/get_x.dart';
 import 'package:military_training/commons/logger/logger.dart';
 import 'package:military_training/routes/app/controllers/app_controller.dart';
 import 'package:crypton/crypton.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:video_thumbnail/video_thumbnail.dart' as thumbnail;
 
 /// 时间单位类型
 enum DateUnitType {
@@ -232,5 +234,27 @@ class Util {
         f.endsWith(".m4v") ||
         f.endsWith(".flv") ||
         f.endsWith(".mp3");
+  }
+
+  /// 获取视频的封面
+  static String getVideoShotImg(String uri, int? frame) {
+    if (uri == '') {
+      return '';
+    }
+    frame ??= 1;
+    final int videoImageFrame = frame * 1000;
+    return '$uri?x-oss-process=video/snapshot,t_$videoImageFrame,f_jpg,ar_auto';
+  }
+
+  /// 获取视频首帧缩略图
+  static Future<String?> getThumbnail(String path) async {
+    final thumbnailImage = await thumbnail.VideoThumbnail.thumbnailFile(
+      video: path,
+      thumbnailPath: (await getTemporaryDirectory()).path,
+      imageFormat: thumbnail.ImageFormat.PNG,
+      quality: 100,
+    );
+
+    return thumbnailImage;
   }
 }

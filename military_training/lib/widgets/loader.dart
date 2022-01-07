@@ -23,8 +23,8 @@ class Loader extends StatefulWidget {
   ///
   const Loader({
     Key? key,
-    required this.child,
     required this.controller,
+    required this.child,
     this.header,
     this.footer,
     this.onRefresh,
@@ -118,6 +118,7 @@ class _LoaderState extends State<Loader> {
           case LoaderState.finish:
           case LoaderState.completed:
             slivers = _buildSliversByChild();
+            // content = _buildListBodyByChild(slivers, null, null);
             content = widget.child is ScrollView
                 ? _buildListBodyByChild(slivers, null, null)
                 : widget.child;

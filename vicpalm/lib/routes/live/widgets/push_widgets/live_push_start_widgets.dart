@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+import '../live_red_envelope_animation.dart';
+
 /// 直播遮罩
 class LivePushStartWidgets extends GetView<LivePushController> {
   ///

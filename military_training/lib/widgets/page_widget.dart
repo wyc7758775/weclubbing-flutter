@@ -109,9 +109,16 @@ class PageWidget extends StatefulWidget {
   /// 按钮动画
   final FloatingActionButtonAnimator? floatingActionButtonAnimator;
 
+  ///
   final Function()? onStart;
+
+  ///
   final Function()? onResume;
+
+  ///
   final Function()? onDestroy;
+
+  ///
   final Function()? onPause;
 
   @override
@@ -143,12 +150,13 @@ class _PageWidgetState extends State<PageWidget> with RouteAware {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
-          onVerticalDragUpdate: (widget.isTouchHideInput ?? true)
-              ? (details) {
-                  FocusScope.of(context).requestFocus(FocusNode());
-                }
-              : null,
-          child: widget.body,
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (ScrollNotification notification) {
+              FocusScope.of(context).requestFocus(FocusNode());
+              return false;
+            },
+            child: widget.body,
+          ),
         ),
         bottomNavigationBar: widget.bottomNavigationBar,
         floatingActionButton: widget.floatingActionButton,

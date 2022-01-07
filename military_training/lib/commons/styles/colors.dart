@@ -94,5 +94,25 @@ class DSColors {
   static Color get color_fff4ee => const Color(0xfffff4ee);
 
   ///
+  // ignore: non_constant_identifier_names
+  static Color get color_f7d9c6 => const Color(0xfff7d9c6);
+
+  ///
   static Color get color_906750 => const Color(0xff906750);
+
+  ///
+  // ignore: non_constant_identifier_names
+  static Color get color_fff0e3 => const Color(0xfffff0e3);
+
+  ///
+  // ignore: non_constant_identifier_names
+  static Color get color_dadee2 => const Color(0xffdadee2);
+
+  ///
+  // ignore: non_constant_identifier_names
+  static Color get color_ebedf9 => const Color(0xffEBEDF9);
+
+  ///
+  // ignore: non_constant_identifier_names
+  static Color get color_faf7f2 => const Color(0xffFAF7F2);
 }

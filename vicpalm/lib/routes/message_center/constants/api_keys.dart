@@ -4,6 +4,12 @@ class MessageCenterApiKeys {
   ///消息列表
   static const messageList = "/remote/personal/msg/page/filter";
 
+  ///类型
+  static const condition = "/personal/msg/list/condition";
+
+  ///雷达类型
+  static const collectCondition = "/personal/msg/list/collectCondition";
+
   ///消息设置配置列表
   static const messageSetting = "/remote/biz/user/msg/setting/list";
 

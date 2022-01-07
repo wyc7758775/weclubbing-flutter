@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:military_training/commons/styles/colors.dart';
 import 'package:military_training/commons/styles/my_icon.dart';
 import 'package:military_training/constants/app_config.dart';
+import 'package:military_training/routes/message/pages/system_notify.dart';
 import 'package:military_training/widgets/page_widget.dart';
 
 /// 消息
@@ -33,15 +34,15 @@ class _TabMsgState extends State<TabMsg> with KeepAliveParentDataMixin {
     return PageWidget(
         showLeading: false,
         titleLabel: "消息",
-        action: [
-          InkWell(
-            child: Icon(
-              MyIcon.icon_contacts_outline,
-              size: 26,
-              color: DSColors.describe,
-            ),
-          )
-        ],
+        // action: [
+        //   InkWell(
+        //     child: Icon(
+        //       MyIcon.icon_contacts_outline,
+        //       size: 26,
+        //       color: DSColors.describe,
+        //     ),
+        //   )
+        // ],
         body: getContent());
   }
 
@@ -89,12 +90,18 @@ class _TabMsgState extends State<TabMsg> with KeepAliveParentDataMixin {
   Widget getNotifyView() {
     return Column(
       children: [
-        getMessageView("assets/images/icon_notify.png", "您有新的任务了", "您有200条未读消息",
-            "12月10日", true),
-        getMessageView("assets/images/icon_msg.png", "其他信息通知", "您有0条未读消息",
-            "12月18日", false),
+        InkWell(
+          onTap: toSystemNotify,
+          child: getMessageView("assets/images/icon_notify.png", "系统通知",
+              "您有200条未读消息", "12月10日", true),
+        ),
       ],
     );
+  }
+
+  void toSystemNotify() {
+    Navigator.push<dynamic>(context,
+        MaterialPageRoute<dynamic>(builder: (_) => const SystemNotify()));
   }
 
   Widget getMessageView(

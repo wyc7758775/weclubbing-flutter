@@ -1,8 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recharge_page_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/choose_coupon_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/recharge_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/widgets/show_money.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
@@ -23,6 +25,9 @@ class RechargePage extends StatelessWidget {
 
   ///  控制器
   final controller = Get.find<RechargeController>();
+
+  ///  选券控制器
+  final chooseController = Get.find<ChooseCouponController>();
 
   ///  金额选择
   final moneyList = [50, 100, 200, 500, 1000, 2000];
@@ -48,6 +53,7 @@ class RechargePage extends StatelessWidget {
     commentFocus.addListener(() {
       if (commentFocus.hasFocus) {
         moneyIndex = -1;
+        _res;
       }
     });
 
@@ -161,6 +167,8 @@ class RechargePage extends StatelessWidget {
             onPress: () {
               moneyIndex = e;
               commentFocus.unfocus();
+              //刷新优惠券
+              _res;
             },
             child: Obx(() => Container(
                   width: 98,
@@ -217,6 +225,9 @@ class RechargePage extends StatelessWidget {
                       border: InputBorder.none,
                       counterText: "",
                     ),
+                    onSubmitted: (String val) {
+                      print(val);
+                    },
                   ),
                 ),
                 Container(
@@ -246,11 +257,41 @@ class RechargePage extends StatelessWidget {
             Text("我的券", style: Get.context!.t14.color_27292b(Get.context!)),
             const SizedBox(width: 4),
             Expanded(
-              child: Text("充值满5000元送1000元",
-                  overflow: TextOverflow.ellipsis,
-                  style: Get.context!.t12.color_858c96(Get.context!)),
+              child: Obx(() {
+                return chooseController.couponList.isNotEmpty
+                    ? Text(
+                        chooseController.couponList[chooseController.userChoose]
+                                .couponName ??
+                            "",
+                        overflow: TextOverflow.ellipsis,
+                        style: Get.context!.t12.color_858c96(Get.context!))
+                    : Container();
+              }),
             ),
-            Text("+￥1000", style: Get.context!.t12.color_2e6dff(Get.context!)),
+            Obx(() {
+              if ((chooseController.userChoose >= 0) &&
+                  chooseController.couponList.isNotEmpty) {
+                ///  优惠金额
+                var count = '';
+                var item =
+                    chooseController.couponList[chooseController.userChoose];
+                switch (item.typeCode) {
+                  case "full_reduction_coupon":
+                    count = item.rebatePriceYuan.toString();
+                    break;
+                  case "pre_charge_coupon":
+                    count = item.rebatePriceYuan.toString();
+                    break;
+                  case "cash_coupon":
+                    count = item.cashAmountYuan.toString();
+                    break;
+                }
+                return Text("+￥$count",
+                    style: Get.context!.t12.color_2e6dff(Get.context!));
+              }
+              return Container();
+            }),
+            // Text("+￥1000", style: Get.context!.t12.color_2e6dff(Get.context!)),
             Container(
               margin: const EdgeInsets.only(left: 10, right: 16),
               child: Icon(
@@ -297,7 +338,7 @@ class RechargePage extends StatelessWidget {
   }
 
   ///  选预充值券
-  void _chooseCoupon() {
+  void _chooseCoupon() async {
     var price = "0";
     if (moneyIndex != -1) {
       price = moneyList[moneyIndex].toString();
@@ -308,11 +349,13 @@ class RechargePage extends StatelessWidget {
         price = "0";
       }
     }
-    Get.toNamed<dynamic>(MemberCardManagerKeys.chooseCouponPage, parameters: {
-      "type": "1",
-      "storeCode": controller.vipController.memberCardDetails.storeCode ?? "",
-      "price": price
-    });
+    await Get.toNamed<dynamic>(MemberCardManagerKeys.chooseCouponPage,
+        parameters: {
+          "type": "1",
+          "storeCode":
+              controller.vipController.memberCardDetails.storeCode ?? "",
+          "price": price
+        });
   }
 
   ///  问号弹出框提示
@@ -344,5 +387,26 @@ class RechargePage extends StatelessWidget {
             ],
           );
         });
+  }
+
+  ///  刷新优惠券
+  void _res() {
+    var price = "0";
+    if (moneyIndex != -1) {
+      price = moneyList[moneyIndex].toString();
+    } else {
+      if (inputController.text.isNotEmpty) {
+        price = inputController.text;
+      } else {
+        price = "0";
+      }
+    }
+    try {
+      chooseController.price = int.parse(price);
+    } catch (e) {
+      Logger().debug("price", error: e);
+    }
+    chooseController.getPreCharge(
+        storeCode: controller.vipController.memberCardDetails.storeCode ?? "");
   }
 }

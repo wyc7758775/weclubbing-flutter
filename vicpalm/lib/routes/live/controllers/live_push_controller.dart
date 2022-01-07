@@ -140,19 +140,26 @@ class LivePushController extends GetxController
       }
     });
     //监听红包推送  sid唯一 与上一次不一样才处理 置空商品
-    // var sid = 0;
-    // _socketController.onFileFromGroup((old, next, json) {
-    //   if (next.textData != null && next.sid != sid) {
-    //     sid = next.sid ?? 0;
-    //     try {
-    //
-    //     } on Exception catch (e) {
-    //       Logger().debug(
-    //           "LivePushGetFileListItem().fromJson(next.textData!) error",
-    //           error: e);
-    //     }
-    //   }
-    // });
+    var sid = 0;
+    _socketController.onGiftFromGroup((old, next, json) {
+      if (next.textData != null && next.sid != sid) {
+        sid = next.sid ?? 0;
+        try {
+          if (next.textData!['giftPrice'] != null) {
+            if (next.textData!['giftPrice'] == 188) {
+              _liveRedEnvelopeAnimationStr(
+                  'assets/images/live/redpaper/red_paper1-%s.png');
+            }
+            if (next.textData!['giftPrice'] == 888) {
+              _liveRedEnvelopeAnimationStr(
+                  'assets/images/live/redpaper/red_paper5-%s.png');
+            }
+          }
+        } on Exception catch (e) {
+          Logger().debug("onGiftFromGroup error", error: e);
+        }
+      }
+    });
     // 开启socket
     _socketController.start();
 
@@ -324,6 +331,15 @@ class LivePushController extends GetxController
 
   set liveMessageText(String value) {
     _liveMessageText(value);
+  }
+
+  /// 直播间红包动画
+  final _liveRedEnvelopeAnimationStr = ''.obs;
+
+  String get liveRedEnvelopeAnimationStr => _liveRedEnvelopeAnimationStr.value;
+
+  set liveRedEnvelopeAnimationStr(String value) {
+    _liveRedEnvelopeAnimationStr(value);
   }
 
   /// 推送文件点击事件
