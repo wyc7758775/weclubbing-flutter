@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/gift_info.dart';
@@ -400,5 +401,33 @@ class LivePlayController extends GetxController with CService, LivePushService {
         callBack: (_) {
           DSToast.show(text: "$_");
         });
+
+    // 支付成功后Socket推送
+    // _pushGiftToGroup(gift[redBagIndex]);
+  }
+
+  /// [WBSocketController] 红包推送
+  Future<void> _pushGiftToGroup(GiftInfo item) async {
+    DSOverlayFutureFunc? _cancelToast;
+    bool _success = false;
+    try {
+      _cancelToast = DSToast.show(type: DSToastType.loading);
+      _success = await Get.find<WBSocketController>().pushGiftToGroup(
+        chatroomInfo.id.toString(),
+        data: item.toJson(),
+      );
+    } catch (error, stackTrace) {
+      Logger().error(
+        'livePlayPushGiftToGroup',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    if (_success) {
+      // controller.pushFile = item;
+      // controller.onPressPushFile(item);
+    }
+    await _cancelToast?.call();
+    DSToast.show(text: '推送${_success ? '成功' : '失败'}');
   }
 }

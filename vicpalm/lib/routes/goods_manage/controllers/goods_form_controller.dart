@@ -252,7 +252,7 @@ class GoodsFormController extends GetxController
   }
 
   /// 设置截止时间
-  final _deadline = DateTime.utc(DateTime.now().year + 1).obs;
+  final _deadline = DateTime.utc(DateTime.now().year + 2).obs;
 
   ///
   DateTime get deadline => _deadline.value;
@@ -603,10 +603,19 @@ class GoodsFormController extends GetxController
       if (goodsInfo.product != null && goodsInfo.product!.typeCode != null) {
         virtualProductTypeCode = goodsInfo.product!.typeCode!;
       }
+      if (goodsInfo.product?.sourceType != null) {
+        sourceType = goodsInfo.product!.sourceType!;
+      }
       if (goodsInfo.product != null &&
           goodsInfo.product!.autoFinishTime != null) {
         autoFinishTimeController.text =
             goodsInfo.product!.autoFinishTime.toString();
+      }
+      if (goodsInfo.product != null && goodsInfo.product!.isLockSku != null) {
+        switchLockPriceSku = goodsInfo.product!.isLockSku == 1;
+      }
+      if (goodsInfo.product != null && goodsInfo.product!.isLockInrewardBonus != null) {
+        switchLockInrewardSku = goodsInfo.product!.isLockInrewardBonus == 1;
       }
 
       //sku数组
@@ -780,6 +789,9 @@ class GoodsFormController extends GetxController
       if (productInfo.autoAgent != null) {
         switchAutoAgent = productInfo.autoAgent == 1;
       }
+      if (productInfo.returnAble != null) {
+        switchReturnValue = productInfo.returnAble == 1;
+      }
       if (productInfo.autoFinishTime != null) {
         autoFinishTimeController.text =
             productInfo.autoFinishTime.toString();
@@ -826,7 +838,7 @@ class GoodsFormController extends GetxController
           }
           if (item.weight != null) {
             skuInputListItem.weight.text =
-                Util.getPriceInFen2yuan(item.weight!.toString(), sample: true);
+                Util.getPriceInFen2yuan(item.weight!.toString(), coefficient: 1000, sample: true);
           }
           if (item.price != null) {
             skuInputListItem.channelPrice =
@@ -1010,7 +1022,7 @@ class GoodsFormController extends GetxController
         "symbol": "¥",
         "skuInputListType": SKUFieldType.topBottom,
         "textEditingController": bonusSkuController,
-        "isLock": isShowLockInreward(),
+        "isLock": isLockInreward(),
       };
       if (skuInputData != null) {
         bonusMap["skuInputController"] = skuInputData.bonus;
@@ -1026,7 +1038,7 @@ class GoodsFormController extends GetxController
         "symbol": "¥",
         "skuInputListType": SKUFieldType.topBottom,
         "textEditingController": managerBonusSkuController,
-        "isLock": isShowLockInreward(),
+        "isLock": isLockInreward(),
       };
       if (skuInputData != null) {
         managerBonusMap["skuInputController"] = skuInputData.managerBonus;
@@ -1256,8 +1268,8 @@ class GoodsFormController extends GetxController
       return false;
     }
 
-    if (isVirtual || switchCommodityRoute == 'service') {
-      String timeDescription = isVirtual ? "截止时间" : "自动核销时间";
+    if (!isVirtual && switchCommodityRoute == 'service') {
+      String timeDescription = "自动核销时间";
       if (autoFinishTimeController.text.isEmpty) {
         DSToast.show(text: '请填写$timeDescription');
         return false;
@@ -1415,14 +1427,14 @@ class GoodsFormController extends GetxController
         DateTime.now().format(format: "yyyy-MM-dd HH:mm").toString() + ":00";
     params["endTime"] =
         deadline.format(format: "yyyy-MM-dd HH:mm").toString() + ":00";
-    params["returnAble"] = switchReturnValue;
+    params["returnAble"] = switchReturnValue ? 1 : 0;
     if (sceneType != GoodsPublishSceneType.eventEdit) {
       if (switchCommodityRoute == "logistics" &&
           logisticsTempleData.code != null) {
         params["logistictempCode"] = logisticsTempleData.code;
       }
     }
-    if (switchCommodityRoute == "service") {
+    if (!isVirtual && switchCommodityRoute == "service") {
       params["autoFinishTime"] = autoFinishTimeController.text;
     }
 
@@ -1649,7 +1661,7 @@ class GoodsFormController extends GetxController
       if (channelPrice > channelPriceMax) {
         channelPrice = channelPriceMax;
       }
-      itemProduct["price"] = channelPrice.toString();
+      itemProduct["price"] = Util.filterRadixPoint(channelPrice);
 
       priceSku.add(itemPrice);
       productSku.add(itemProduct);
@@ -1726,12 +1738,13 @@ class GoodsFormController extends GetxController
         "eventSkus": json.encode(eventSku),
       };
 
+
+      //修改运费模板
       Map<String, dynamic> paramsLogistic = <String, dynamic>{
         "productCode": editGoodsInfo!.productCode,
         "logistictempCode": logisticsTempleData.code,
         "skus": json.encode(logisticsTempleSku),
       };
-      //修改运费模板
       updateProductLogisticTempReq(paramsLogistic);
 
       bool resultSku = false;
@@ -1784,6 +1797,10 @@ class GoodsFormController extends GetxController
         // 锁定分佣
         itemParams["sharePartnerBonus"] = Util.getPriceInYuan2Fen(item["bonus"] as String);
         itemParams["causePartnerBonus"] = Util.getPriceInYuan2Fen(item["managerBonus"] as String);
+      }
+
+      if (needToInputDamagePriceSku()) {
+        itemParams["damagePrice"] = Util.getPriceInYuan2Fen(item["damagePrice"] as String);
       }
 
       // 物流模板相关参数
@@ -1846,6 +1863,11 @@ class GoodsFormController extends GetxController
     if (editProductInfo != null) {
       params["productCode"] = editProductInfo!.code;
       params["typeCode"] = editProductInfo!.typeCode;
+      params["delayHours"] = editProductInfo!.delayHours;
+      params["hidden"] = switchSecretlySource ? 1 : 0;
+      params["autoAgent"] = switchAutoAgent ? 1 : 0;
+      params["isLockSku"] = switchLockPriceSku ? 1 : 0;
+      params["isLockInrewardBonus"] = switchLockInrewardSku ? 1 : 0;
     }
     return params;
   }
@@ -1876,6 +1898,11 @@ class GoodsFormController extends GetxController
       if (needToInputSuggestedPriceSku()) {
         itemPrice["suggestedPrice"] =
             Util.getPriceInYuan2Fen(item["suggestedPrice"] as String);
+      }
+
+      if (needToInputDamagePriceSku()) {
+        itemPrice["damagePrice"] =
+            Util.getPriceInYuan2Fen(item["damagePrice"] as String);
       }
 
       if (needToInputInrewardSku()) {
