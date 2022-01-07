@@ -68,7 +68,11 @@
 	[self reloadUrl:self.realnameUrl];
 }
 -(void)lefBbackItemClick {
-    [self.wkWebView goBack];
+    if([self.wkWebView canGoBack] ){
+        [self.wkWebView goBack];
+    }else{
+        [self dismissViewControllerAnimated:YES completion:nil];
+    }
 }
 -(void)rightBackItemClick {
   [self dismissViewControllerAnimated:YES completion:nil];
