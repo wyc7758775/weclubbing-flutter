@@ -247,39 +247,43 @@ class _SelfTeamPageState extends State<SelfTeamPage>
       children: [
         Row(
           children: [
-            DSIcon(
-              icon: WBIcons.icon_add_people_fill,
-              size: context.wbSize.iconSize12,
-              color: context.color_27292b,
+            Icon(
+              WBIcons.icon_collectors_fill,
+              color: context.color_2e6dff,
+              size: context.wbSize.iconSize16,
             ),
             SizedBox(
               width: context.wbSize.s8,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '旗下精英',
-                  style: context.t13.fw500.color_27292b(context),
-                ),
-                SizedBox(
-                  height: context.wbSize.s4,
-                ),
-                Text(
-                  '0 人',
-                  style: fontStyles,
-                ),
-              ],
+            DSTouchable(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '旗下精英',
+                    style: context.t13.fw500.color_27292b(context),
+                  ),
+                  SizedBox(
+                    height: context.wbSize.s4,
+                  ),
+                  Obx(
+                    () => Text(
+                      '${_selfTeamController.partnersCount} 人',
+                      style: fontStyles,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
         DSTouchable(
           child: Row(
             children: [
-              DSIcon(
-                icon: WBIcons.icon_add_people_fill,
-                size: context.wbSize.iconSize12,
-                color: context.color_27292b,
+              Icon(
+                WBIcons.icon_enterprise_fill,
+                color: context.color_2e6dff,
+                size: context.wbSize.iconSize16,
               ),
               SizedBox(
                 width: context.wbSize.s8,
@@ -322,34 +326,27 @@ class _SelfTeamPageState extends State<SelfTeamPage>
 
   Widget _buildSumSellCount() {
     return Obx(() {
-      String orderAmount = Util.getPriceInFen2yuan(
-          (_selfTeamController.selfData.orderAmount ??
-                  0 + (_selfTeamController.subData.orderAmount ?? 0))
-              .toString());
-      String brokerage = Util.getPriceInFen2yuan(
-          (_selfTeamController.selfData.brokerage ??
-                  0 + (_selfTeamController.subData.brokerage ?? 0))
-              .toString());
-      String orderCount = ((_selfTeamController.selfData.orderCount ?? 0) +
-              (_selfTeamController.subData.orderCount ?? 0))
-          .toString();
       List<Map<String, String>> sellCounts = [
         {
           'name': '累计销售额(元)',
-          'value': orderAmount,
+          'value': _selfTeamController.totalNumber['orderAmount'] ?? '0',
         },
         {
           'name': '累计销售(单)',
-          'value': orderCount,
+          'value': _selfTeamController.totalNumber['brokerage'] ?? '0',
         },
         {
           'name': '提成(元)',
-          'value': brokerage,
+          'value': _selfTeamController.totalNumber['orderCount'] ?? '0',
         }
       ];
+
       List<Widget> rows = <Widget>[];
       for (var i in sellCounts) {
-        rows.add(_buildColumn(i['name'] as String, i['value'] as String));
+        rows.add(_buildColumn(
+          i['name'].toString(),
+          i['value'].toString(),
+        ));
       }
 
       return BusinessCardBox(
@@ -381,23 +378,25 @@ class _SelfTeamPageState extends State<SelfTeamPage>
   }
 
   Widget _buildPerformance() {
-    return Obx(() => BusinessCardBox(
-          child: Column(
-            children: [
-              _buildPerformanceColumn(
-                '我的业绩',
-                _selfTeamController.selfData,
-              ),
-              SizedBox(
-                height: context.wbSize.s12,
-              ),
-              _buildPerformanceColumn(
-                '我的合伙人',
-                _selfTeamController.subData,
-              ),
-            ],
-          ),
-        ));
+    return Obx(
+      () => BusinessCardBox(
+        child: Column(
+          children: [
+            _buildPerformanceColumn(
+              '我的业绩',
+              _selfTeamController.selfData,
+            ),
+            SizedBox(
+              height: context.wbSize.s12,
+            ),
+            _buildPerformanceColumn(
+              '我的合伙人',
+              _selfTeamController.subData,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildPerformanceColumn(String name, dynamic valueObj) {
@@ -585,9 +584,17 @@ class _SelfTeamPageState extends State<SelfTeamPage>
           () {
             final tempArray = <Widget>[];
             for (var element in _selfTeamController.products) {
-              tempArray.add(SelfTeamProduct(
-                item: element,
-              ));
+              tempArray.add(
+                SelfTeamProduct(
+                  item: element,
+                ),
+              );
+            }
+            if (tempArray.isEmpty) {
+              return const SizedBox(
+                height: 360,
+                child: DSLoaderWidget.empty(),
+              );
             }
             if (tempArray.isNotEmpty && 6 - tempArray.length > 0) {
               for (var i = 0; i < (6 - tempArray.length + 1); i++) {
@@ -626,6 +633,13 @@ class _SelfTeamPageState extends State<SelfTeamPage>
         },
         builder: (BuildContext context) => Obx(
           () {
+            if (_selfTeamController.sells.isEmpty) {
+              return const SizedBox(
+                height: 360,
+                child: DSLoaderWidget.empty(),
+              );
+            }
+
             final tempArray = <Widget>[_buildSellTitle()];
 
             for (var element in _selfTeamController.sells) {
@@ -633,6 +647,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
                 item: element,
               ));
             }
+
             return Column(
               children: tempArray,
             );

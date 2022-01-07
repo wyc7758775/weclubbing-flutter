@@ -94,6 +94,26 @@ class SelfTeamController extends GetxController with BusinessCardService {
     _subData(value);
   }
 
+  final _partnersCount = '0'.obs;
+
+  ///
+  String get partnersCount => _partnersCount.value;
+
+  ///
+  set partnersCount(String value) {
+    _partnersCount(value);
+  }
+
+  final _totalNumber = <String, String>{}.obs;
+
+  ///
+  Map<String, String> get totalNumber => _totalNumber;
+
+  ///
+  set totalNumber(Map<String, String> value) {
+    _totalNumber(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -112,16 +132,38 @@ class SelfTeamController extends GetxController with BusinessCardService {
       _headImage(_result?.headImg);
       _userName(_result?.name);
       _merchantName(props.merchantName);
+      _partnersCount(_result?.subNum.toString());
       _role(_result?.role);
       _roleText(Util.getRoleText(_result?.role ?? -1));
       _selfData(_result?.selfData);
       _subData(_result?.subData);
+      initTotalNumber(_result);
     } catch (error) {
       Logger().debug(
         'getPartnerInfo',
         error: error,
       );
     }
+  }
+
+  /// 计算累加的数据
+  void initTotalNumber(BusinessTeamPartnerInfoEntity? result) {
+    String orderAmount = Util.getPriceInFen2yuan(
+        (result?.selfData?.orderAmount ??
+                0 + (result?.subData?.orderAmount ?? 0))
+            .toString());
+    String brokerage = Util.getPriceInFen2yuan(
+        (result?.selfData?.brokerage ?? 0 + (result?.subData?.brokerage ?? 0))
+            .toString());
+    String orderCount = ((result?.selfData?.orderCount ?? 0) +
+            (result?.subData?.orderCount ?? 0))
+        .toString();
+
+    _totalNumber(<String, String>{
+      'orderAmount': orderAmount,
+      'brokerage ': brokerage,
+      'orderCount ': orderCount,
+    });
   }
 
   final _products = <BusinessTeamProductListList>[].obs;
