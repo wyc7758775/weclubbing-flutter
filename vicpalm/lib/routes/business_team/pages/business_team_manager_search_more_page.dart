@@ -111,14 +111,15 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                         minWidth: 70),
                     child: Stack(
                       alignment: AlignmentDirectional.centerStart,
-                      children: [
-                        const Text("订单量"),
-                        const Positioned(
-                            right: 10,
-                            child: Icon(
-                              Icons.arrow_drop_down,
-                              color: Colors.white,
-                            )),
+                      children: const [
+                        Text("订单量"),
+                        Positioned(
+                          right: 10,
+                          child: Icon(
+                            Icons.arrow_drop_down,
+                            color: Colors.white,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -131,7 +132,7 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                         minWidth: 70),
                     child: Stack(
                       alignment: AlignmentDirectional.centerStart,
-                      children: [
+                      children: const [
                         Text("销售额"),
                         Positioned(
                             right: 10,
@@ -144,7 +145,7 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.only(left: 10, right: 10),
+                  padding: const EdgeInsets.only(left: 10, right: 10),
                   height: 24,
                   child: Row(children: [
                     Image.asset('assets/images/icon_search.png',
@@ -153,31 +154,34 @@ class BusinessTeamManagerSearchMorePage extends GetView<dynamic> {
                       width: 10,
                     ),
                     GestureDetector(
-                      child: Obx(() {
-                        return Container(
-                          constraints: const BoxConstraints(
-                            maxWidth: 80,
-                          ),
-                          child: Text(
-                            startTime.substring(0, 10),
-                            style: TextStyle(
-                                color: Color(0xff858C96), fontSize: 12),
-                          ),
-                        );
-                      }),
+                      child: Obx(
+                        () {
+                          return Container(
+                            constraints: const BoxConstraints(
+                              maxWidth: 80,
+                            ),
+                            child: Text(
+                              startTime.substring(0, 10),
+                              style: TextStyle(
+                                  color: Color(0xff858C96), fontSize: 12),
+                            ),
+                          );
+                        },
+                      ),
                       onTap: () {
                         DSDatetimePicker.show(
-                            visibleItemCount: 6,
-                            type: DSDatetimePickerType.date,
-                            onConfirm: (str) {
-                              String dateString =
-                                  str.format(format: "yyyy-MM-dd").toString() +
-                                      " 00:00:00";
+                          visibleItemCount: 6,
+                          type: DSDatetimePickerType.date,
+                          onConfirm: (str) {
+                            String dateString =
+                                str.format(format: "yyyy-MM-dd").toString() +
+                                    " 00:00:00";
 
-                              startTime(dateString);
-                              pageIndex = 1;
-                              getDataFromService();
-                            });
+                            startTime(dateString);
+                            pageIndex = 1;
+                            getDataFromService();
+                          },
+                        );
                       },
                     ),
                     const SizedBox(
