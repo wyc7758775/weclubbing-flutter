@@ -78,7 +78,9 @@ class GoodsAddress extends GetView<AddressController> {
                         DSTouchable(
                           onPress: () {
                             Get.toNamed<dynamic>(
-                                AddressPageKeys.receivingAddressPage);
+                              AddressPageKeys.receivingAddressPage,
+                              parameters: {"needBack": "false"},
+                            );
                           },
                           child: Row(
                             children: [

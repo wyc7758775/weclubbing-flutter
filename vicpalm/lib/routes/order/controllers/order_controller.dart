@@ -18,7 +18,6 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dar
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -794,6 +793,7 @@ class OrderController extends GetxController with OrderMakeService {
   ///  同意买家 退货退款
   void agreeAfterInReturnOrder() {
     Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,
+        parameters: {"needBack": "false"},
         arguments: ReceivingAddressPageProps(callback: _navAddressCallback));
   }
 

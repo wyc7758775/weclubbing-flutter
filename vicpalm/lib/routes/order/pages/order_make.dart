@@ -102,7 +102,8 @@ class _OrderTakeState extends State<OrderTake> {
   Widget getAddress() {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
+        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,
+            parameters: {"needBack": "false"});
       },
       child: Obx(() {
         final _address = _addressController.customerChooseAddress;

@@ -152,8 +152,11 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.provinceName != null) {
       if (customerAddress.phone != null &&
           Regular.isChinaPhoneLegal(customerAddress.phone ?? "")) {
-        if (customerAddress.address != null) {
-          var temp = "";
+        var temp = "";
+        temp = customerAddress.address?.trim() ?? "";
+        customerAddress.address = temp;
+        if (customerAddress.address != null && customerAddress.address != "") {
+          temp = "";
           temp = customerAddress.linkman?.trim() ?? "";
           customerAddress.linkman = temp;
           if (customerAddress.linkman != null &&
@@ -163,6 +166,8 @@ class EditAddressController extends GetxController with AddressService {
             DSToast.show(text: _result.message);
 
             if (_result.result) {
+              // 成功后清空数据
+              customerAddress = CustomerAddress();
               //刷新地址列表并返回
               Get.back<dynamic>(result: 'refresh');
             }
