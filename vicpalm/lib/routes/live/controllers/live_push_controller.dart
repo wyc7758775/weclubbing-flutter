@@ -145,9 +145,16 @@ class LivePushController extends GetxController
       if (next.textData != null && next.sid != sid) {
         sid = next.sid ?? 0;
         try {
-          print('红包推送');
-          _liveRedEnvelopeAnimationStr(
-              'assets/images/live/redpaper/red_paper1-%s.png');
+          if (next.textData!['giftPrice'] != null) {
+            if (next.textData!['giftPrice'] == 188) {
+              _liveRedEnvelopeAnimationStr(
+                  'assets/images/live/redpaper/red_paper1-%s.png');
+            }
+            if (next.textData!['giftPrice'] == 888) {
+              _liveRedEnvelopeAnimationStr(
+                  'assets/images/live/redpaper/red_paper5-%s.png');
+            }
+          }
         } on Exception catch (e) {
           Logger().debug("onGiftFromGroup error", error: e);
         }

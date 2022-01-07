@@ -696,12 +696,12 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     bool _listener(
       WBSocketPushBaseModel old,
       WBSocketPushBaseModel next,
-      Map<String, dynamic>? json,
+      Map<String, dynamic>? jsonMap,
     ) {
       if (next.textData != null &&
           (next.textData!['type'] ?? next.textData!['typeCode']).toString() ==
               WBSocketMsgPushType.liveGift) {
-        listener(old, next, json);
+        listener(old, next, jsonMap);
         return true;
       }
       return false;
