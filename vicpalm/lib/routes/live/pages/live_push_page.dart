@@ -40,12 +40,12 @@ class LivePushPage extends GetView<LivePushController> {
           children: [
             _buildPusher(),
             const LivePushStartWidgets(),
-            const LiveRedEnvelopeWidgets(),
             const LivePushHeadWidgets(),
             _buildClose(),
             const LivePushBottomWidgets(),
             LivePushRightWidget(),
             LivePushLeftWidget(),
+            const LiveRedEnvelopeWidgets(),
           ],
         ),
       ),
