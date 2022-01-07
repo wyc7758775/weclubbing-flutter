@@ -20,20 +20,30 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
-///协议详情
+/// 协议详情
 @GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
-class EsignProtocolDetails extends StatelessWidget {
-  /// 协议数据
-  late AgreementListItem protocolData;
+class EsignProtocolDetails extends StatefulWidget {
+  ///
+  const EsignProtocolDetails({Key? key}) : super(key: key);
 
+  @override
+  State<EsignProtocolDetails> createState() => _EsignProtocolDetailsState();
+}
+
+class _EsignProtocolDetailsState extends State<EsignProtocolDetails> {
   /// 控制器
   final controller = Get.find<EsignController>();
+
+  /// 协议数据
+  late AgreementListItem protocolData;
 
   /// 签约链接
   String? signUrl;
 
   ///
-  EsignProtocolDetails({Key? key}) : super(key: key) {
+  @override
+  void initState() {
+    super.initState();
     final dynamic protocolDataParams = Get.arguments['protocolData'];
     protocolData = protocolDataParams as AgreementListItem;
     controller.getSignUrl(protocolData).then((value) {
@@ -44,11 +54,9 @@ class EsignProtocolDetails extends StatelessWidget {
   }
 
   ///
-  void initState() {}
-
-  ///
+  @override
   void dispose() {
-    dispose();
+    super.dispose();
   }
 
   ///跳转填写签约信息
@@ -99,11 +107,11 @@ class EsignProtocolDetails extends StatelessWidget {
       if (signUrl != null && signUrl!.isNotEmpty) {
         final Map<String, String> params = <String, String>{};
         params['signUrl'] = signUrl!;
-        await FlutterEsign.init(
-          '0e6e77f52bb90be2f39b09c6e2db8f48',
-          'SZycFqWG5Db7BuqB6llRnYHhatc4HBVdPoeeUodYZCD12JbpHSInIASVoQmsF72Ya3AV8SIx3utld/mn0Jw+npsKT+o6ee1IvRKJlCAbzL8auJs8oQozxSFGE+9EslddXRl2B7s+6XddD18jlAME8BGU1H1viPQHLH6c/Rjc7KAH07NkkczzufbZdmhqLN/TaJeby3b84SyDJXnqZt89x/f7/FTwhFoCfwx0ed0yvP4hQRDWmibWDfgu7aaGSFj99aAe7BXAIkPnoU15ymKm3BLU49m5cOI1y0y/U3ivR7paCjs7Izu4+eUzvTu5AUleCt/MbAZB4TXssyb8Sau77knESjWmwMSYTej6SRKg42qlwU4iV1iEom4T4sVp57hydX3Ww3b958dnHIgkxTluol201rnoXJZIAcOAFQKkPEEMwkRka8KOR2mMC7+GcpgqFP7eplgFghrtU8ibTlI8KsL5BW48BTfjEt0gfsVrWdr26N7u5ESTsgvkDS/5Wjnrutk1CgOHUYNrXW6zFJORkVTxvFpihtxQLnGCB6YRYkfcvHiABZFCHcxRzkhCm/bFHejUCbkWDeqNyUX0LWQkry8g2yhSuXt3j/DdVd41FFRaDTZXiITItppv8iXmZD2XBbGWhYFOLLPev3zhyrtcBvtgGOBb59Ma1VquK2HscfUQjqlqe/HOrJx0XO2Sel+wiHH3iNMHOj/F528Xhkoi9+3o7zvttDa+fYv/QIv8a5kdg+EMq74etstgOwO1YUut',
-        );
-        await FlutterEsign.startH5(signUrl!);
+        // await FlutterEsign.init(
+        //   '0e6e77f52bb90be2f39b09c6e2db8f48',
+        //   'SZycFqWG5Db7BuqB6llRnYHhatc4HBVdPoeeUodYZCD12JbpHSInIASVoQmsF72Ya3AV8SIx3utld/mn0Jw+npsKT+o6ee1IvRKJlCAbzL8auJs8oQozxSFGE+9EslddXRl2B7s+6XddD18jlAME8BGU1H1viPQHLH6c/Rjc7KAH07NkkczzufbZdmhqLN/TaJeby3b84SyDJXnqZt89x/f7/FTwhFoCfwx0ed0yvP4hQRDWmibWDfgu7aaGSFj99aAe7BXAIkPnoU15ymKm3BLU49m5cOI1y0y/U3ivR7paCjs7Izu4+eUzvTu5AUleCt/MbAZB4TXssyb8Sau77knESjWmwMSYTej6SRKg42qlwU4iV1iEom4T4sVp57hydX3Ww3b958dnHIgkxTluol201rnoXJZIAcOAFQKkPEEMwkRka8KOR2mMC7+GcpgqFP7eplgFghrtU8ibTlI8KsL5BW48BTfjEt0gfsVrWdr26N7u5ESTsgvkDS/5Wjnrutk1CgOHUYNrXW6zFJORkVTxvFpihtxQLnGCB6YRYkfcvHiABZFCHcxRzkhCm/bFHejUCbkWDeqNyUX0LWQkry8g2yhSuXt3j/DdVd41FFRaDTZXiITItppv8iXmZD2XBbGWhYFOLLPev3zhyrtcBvtgGOBb59Ma1VquK2HscfUQjqlqe/HOrJx0XO2Sel+wiHH3iNMHOj/F528Xhkoi9+3o7zvttDa+fYv/QIv8a5kdg+EMq74etstgOwO1YUut',
+        // );
+        await FlutterEsign.sign(signUrl!);
         // Get.toNamed<dynamic>(EsignPageKeys.htmlContent, arguments: params);
       } else {
         DSToast.show(text: '签署链接获取中');

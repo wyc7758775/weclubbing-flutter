@@ -101,19 +101,6 @@
         <!-- 高德地图Key -->
         <meta-data android:name="com.amap.api.v2.apikey" android:value="37c10bfd148ce1b85557f3fa838c74e8" />
 
-        <!-- e签宝 -->
-        <!-- 添加H5Activity的声明 -->
-        <activity android:name="com.esign.esignsdk.h5.H5Activity" android:exported="false" android:launchMode="singleTask" android:theme="@style/Theme.AppCompat.Light.NoActionBar" tools:ignore="AppLinkUrlError">
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:host="facesdk" android:scheme="esign" />
-            </intent-filter>
-        </activity>
-
         <!-- 阿里云推送 -->
         <meta-data android:name="com.alibaba.app.appkey" android:value="24953114" />
         <meta-data android:name="com.alibaba.app.appsecret" android:value="19691a448faf24db97d75201b9da439d" />

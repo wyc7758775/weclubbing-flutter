@@ -1,32 +1,36 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.example.flutter_esign">
-    <!-- 获取GSM网络信息状态，如当前的网络连接是否有效 -->
+
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- 允许访问Wi-Fi网络状态信息 -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <!-- 允许获取Wi-Fi网络状态改变信息 -->
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <!-- 访问网络 -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- 读取手机状态 -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <!-- SD 卡读写权限 -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <!-- 相机权限 -->
-    <uses-permission android:name="android.permission.CAMERA" />
 
-    <!--    <activity android:name="com.esign.esignsdk.h5.H5Activity"-->
-    <!--        android:theme="@style/Theme.AppCompat.Light.NoActionBar"-->
-    <!--        android:launchMode="singleTask">-->
-    <!--        <intent-filter>-->
-    <!--            <action android:name="android.intent.action.VIEW" />-->
-    <!--            <category android:name="android.intent.category.DEFAULT" />-->
-    <!--            <category android:name="android.intent.category.BROWSABLE" />-->
-    <!--            <data-->
-    <!--                android:host="facesdk"-->
-    <!--                android:scheme="esign"-->
-    <!--                />-->
-    <!--        </intent-filter>-->
-    <!--    </activity>-->
+    <application>
+        <activity
+            android:name=".H5Activity"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:exported="false"
+            android:theme="@style/activity_h5_theme"
+            tools:ignore="AppLinkUrlError">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="demo"
+                    android:path="/signBack"
+                    android:scheme="esign" />
+                <data
+                    android:host="demo"
+                    android:path="/realBack"
+                    android:scheme="esign" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>
