@@ -266,8 +266,7 @@ class _EditAddressPageState extends State<EditAddressPage> {
                     onChange: ({required bool value}) {
                       _editAddressController.changeDefault(value);
                     },
-                    value:
-                        _editAddressController.customerAddress.isDefault == 1,
+                    value: _editAddressController.switchValues,
                   ),
                 ),
               ],

@@ -5,12 +5,14 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 /// 路由参数
 class ReceivingAddressPageProps<T> {
@@ -23,7 +25,9 @@ class ReceivingAddressPageProps<T> {
 
 /// 收货地址页
 @GetXRouteGetPage(
-    name: AddressPageKeys.receivingAddressPage, binding: AddressBinding)
+    name: AddressPageKeys.receivingAddressPage,
+    binding: AddressBinding,
+    middlewares: [MustSignIn])
 class ReceivingAddressPage extends StatelessWidget {
   ///  控制器
   final _addressController = Get.find<AddressController>();
@@ -85,9 +89,10 @@ class ReceivingAddressPage extends StatelessWidget {
                           _props.callback(item);
                         } else {
                           _addressController.chooseAdder(index);
+                          //  有参数说明需要点击后返回
                           Get.parameters.isNotEmpty
-                              ? null
-                              : Get.back<dynamic>();
+                              ? Get.back<dynamic>()
+                              : null;
                         }
                       },
                       child: Column(
