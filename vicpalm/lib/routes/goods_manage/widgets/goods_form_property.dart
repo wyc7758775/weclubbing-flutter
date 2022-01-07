@@ -33,6 +33,7 @@ class GoodsFormProperty extends StatelessWidget {
     /// 货源发布/编辑场景列表
     List<Widget> productSceneList = [
       _buildAutoAgentContext(context),
+      _buildEndTimeContext(context),
       _buildTypeCodeContext(context),
       _buildReturnContext(context),
     ];
@@ -118,10 +119,21 @@ class GoodsFormProperty extends StatelessWidget {
 
   /// 结束时间
   Widget _buildEndTimeContext(BuildContext context) {
-    bool showDepositTips = _goodsFormController.isVirtual &&
-        _goodsFormController.virtualProductTypeCode == "deposit";
+    //货源场景，只有定金商品能显示
+    if (_goodsFormController.isProductScene() && !_goodsFormController.isVirtual) {
+      return Container();
+    }
 
     return Obx(() {
+      bool showDepositTips = _goodsFormController.isVirtual &&
+          _goodsFormController.virtualProductTypeCode == "deposit";
+      if (_goodsFormController.isProductScene() && !showDepositTips) {
+        return Container();
+      }
+      bool canEditTime = !(_goodsFormController.isEventOrProductEditScene() &&
+          _goodsFormController.isVirtual &&
+          _goodsFormController.virtualProductTypeCode == "deposit");
+
       return Column(
         children: [
           DSCell(
@@ -130,12 +142,14 @@ class GoodsFormProperty extends StatelessWidget {
             value: _goodsFormController.deadline
                 .format(format: "yyyy-MM-dd – HH:mm")
                 .toString(),
-            showArrow: true,
-            onPress: () {
-              DSDatetimePicker.show(onConfirm: (value) {
-                _goodsFormController.deadline = value;
-              });
-            },
+            showArrow: canEditTime,
+            onPress: canEditTime
+                ? () {
+                    DSDatetimePicker.show(onConfirm: (value) {
+                      _goodsFormController.deadline = value;
+                    });
+                  }
+                : null,
           ),
           if (showDepositTips)
             SizedBox(
@@ -145,7 +159,9 @@ class GoodsFormProperty extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("截止时间到后将自动完成订单",
+                    Text(_goodsFormController.isEventOrProductEditScene()
+                        ? "定金商品不可修改截止时间"
+                        : "截止时间到后将自动完成订单",
                         style: context.t12.color_red(context)),
                     const DSDivider()
                   ],
@@ -177,7 +193,8 @@ class GoodsFormProperty extends StatelessWidget {
           if (_goodsFormController.switchCommodityRoute == 'service' &&
               !_goodsFormController.isVirtual)
             DSCell(title: '提货地址', label: _goodsFormController.address)
-          else if (_goodsFormController.switchCommodityRoute == 'logistics')
+          else if (_goodsFormController.switchCommodityRoute == 'logistics' &&
+              _goodsFormController.canEditProductTypeCode())
             Column(
               children: [
                 Padding(

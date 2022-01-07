@@ -4,6 +4,16 @@ class ShareSettle365Entity {
   ShareSettle365Entity({
     this.promoterCode,
     this.userId,
+    this.name,
+    this.lat,
+    this.lng,
+    this.addr,
+    this.clerkName,
+    this.clerkHeadimg,
+    this.clerkWx,
+    this.clerkPosition,
+    this.tagCode,
+    this.tagName,
   })  : assert(promoterCode != null && promoterCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
 

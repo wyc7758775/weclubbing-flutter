@@ -2,6 +2,9 @@ import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:amap_flutter_base/amap_flutter_base.dart' as base;
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
@@ -10,6 +13,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/addr_popup
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_settle_365_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_intelligent_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_intelligent_card_controller.dart';
@@ -47,6 +53,9 @@ class InviteIntelligentCard extends StatefulWidget {
 }
 
 class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
+  /// 分享控制器
+  final _shareController = Get.find<ShareController>();
+
   /// 控制器
   final _controller = Get.find<InviteIntelligentCardController>();
 
@@ -55,15 +64,6 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
 
   /// 经纬度
   final lat = 0.0.obs, lng = 0.0.obs;
-
-  /// 边框
-  final _outlineInputBorder = const OutlineInputBorder(
-    gapPadding: 0,
-    // borderSide: BorderSide(
-    //   color: Colors.grey,
-    // ),
-    borderSide: BorderSide.none,
-  );
 
   /// 配置的分享视图
   List<Map<String, Object>> itemList = [];
@@ -84,7 +84,9 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "hintText": "客户姓名",
         "isRequired": true,
         "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
+        "inputFormatters": <TextInputFormatter>[
+          LengthLimitingTextInputFormatter(20),
+        ],
         "controller": _controller.basisInfo[0],
       },
       {
@@ -93,7 +95,14 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "hintText": "客户微信号",
         "isRequired": false,
         "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
+        "inputFormatters": <TextInputFormatter>[
+          LengthLimitingTextInputFormatter(20),
+          // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+          FilteringTextInputFormatter(
+            RegExp("^[a-z0-9A-Z]+"),
+            allow: true,
+          ), //只允许输入数字，字母
+        ],
         "controller": _controller.basisInfo[1],
       },
       {
@@ -102,7 +111,9 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "hintText": "客户的公司名称",
         "isRequired": true,
         "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
+        "inputFormatters": <TextInputFormatter>[
+          LengthLimitingTextInputFormatter(20),
+        ],
         "controller": _controller.basisInfo[2],
       },
       {
@@ -111,7 +122,9 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "hintText": "客户的职位",
         "isRequired": true,
         "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
+        "inputFormatters": <TextInputFormatter>[
+          LengthLimitingTextInputFormatter(20),
+        ],
         "controller": _controller.basisInfo[3],
       },
       {
@@ -120,155 +133,13 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "hintText": "您的邀请码",
         "isRequired": true,
         "keyboardType": TextInputType.number,
-        "inputFormatters": TextInputType.none,
+        "inputFormatters": <TextInputFormatter>[
+          FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+          LengthLimitingTextInputFormatter(20),
+        ],
         "controller": _controller.basisInfo[4],
       },
     ];
-  }
-
-  /// 其他item
-  Widget otherItemView({
-    String img = "assets/images/card/tempCard/icon_manager-head.png",
-    String hint = "标签",
-    String hintText = "请输入",
-    bool isRequired = true,
-    bool isBorder = true,
-    Widget? right,
-    Function()? onTap,
-  }) {
-    return DSTouchable(
-      onPress: onTap,
-      child: Container(
-        height: 48,
-        padding: EdgeInsets.only(
-          left: context.wbSize.s12,
-          right: context.wbSize.s12,
-        ),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: isBorder
-                ? BorderSide(color: context.color_f1f2f5)
-                : BorderSide.none,
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Image.asset(
-                    img,
-                    width: 20,
-                    height: 20,
-                  ),
-                  SizedBox(
-                    width: context.wbSize.s12,
-                  ),
-                  Text(
-                    hint,
-                    style: context.t14,
-                  ),
-                  if (isRequired)
-                    Text(
-                      "*",
-                      style: context.t14.color_red(context),
-                    ),
-                ],
-              ),
-            ),
-            right ?? Container(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// 输入框item
-  Widget inputItemView({
-    String img = "assets/images/card/tempCard/icon_manager-head.png",
-    String hint = "标签",
-    String hintText = "请输入",
-    bool isRequired = true,
-    bool isBorder = true,
-    TextInputType? keyboardType,
-    List<TextInputFormatter>? inputFormatters,
-    int maxLines = 1,
-    TextEditingController? controller,
-  }) {
-    return Container(
-      height: 48,
-      padding: EdgeInsets.only(
-        left: context.wbSize.s12,
-        right: context.wbSize.s12,
-      ),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: isBorder
-              ? BorderSide(color: context.color_f1f2f5)
-              : BorderSide.none,
-        ),
-      ),
-      child: Row(
-        children: [
-          Image.asset(
-            img,
-            width: 20,
-            height: 20,
-          ),
-          SizedBox(
-            width: context.wbSize.s12,
-          ),
-          Text(
-            hint,
-            style: const TextStyle(),
-          ),
-          if (isRequired)
-            Text(
-              "*",
-              style: context.t14.color_red(context),
-            ),
-          const SizedBox(
-            width: 12,
-          ),
-          Expanded(
-            child: TextField(
-              controller: controller, //控制器
-              // style: TextStyle(
-              //   fontSize: 14,
-              //   color: Colors.black87,
-              // ), //文字大小、颜色
-              maxLines: maxLines, //最多多少行
-              minLines: 1, //最少多少行
-              textAlign: TextAlign.start,
-              textDirection: TextDirection.rtl,
-              keyboardType: keyboardType,
-              inputFormatters: inputFormatters,
-              decoration: InputDecoration(
-                hintTextDirection: TextDirection.rtl,
-                hintText: hintText,
-                hintStyle: context.t14.color_858c96(context),
-                fillColor: Colors.transparent, //背景颜色，必须结合filled: true,才有效
-                filled: true, //重点，必须设置为true，fillColor才有效
-                isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
-                contentPadding: const EdgeInsets.symmetric(
-                    // horizontal: 8,
-                    // vertical: 10,
-                    ), //内容内边距，影响高度
-                border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
-                focusedBorder: _outlineInputBorder,
-                enabledBorder: _outlineInputBorder,
-                disabledBorder: _outlineInputBorder,
-                focusedErrorBorder: _outlineInputBorder,
-                errorBorder: _outlineInputBorder,
-              ),
-              onChanged: (value) {
-                // _editController.addAddr = value;
-              },
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   /// 处理头像右边文字显示问题
@@ -317,42 +188,20 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
   Widget addAddr() {
     return Column(
       children: [
-        Container(
-          height: 36,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: DSColors.red,
-              ),
+        InputItemFirst(
+          padding: EdgeInsets.zero,
+          isRequired: true,
+          left: Padding(
+            padding: EdgeInsets.only(right: context.wbSize.s12),
+            child: Image.asset(
+              "assets/images/card/tempCard/icon_manager-head.png",
+              width: 20,
+              height: 20,
             ),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Image.asset(
-                      "assets/images/card/tempCard/icon_manager-head.png",
-                      width: 20,
-                      height: 20,
-                    ),
-                    SizedBox(
-                      width: context.wbSize.s12,
-                    ),
-                    const Text(
-                      "地址定位",
-                      style: TextStyle(),
-                    ),
-                    Text(
-                      "*",
-                      style: context.t14.color_red(context),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          hint: "地址定位",
         ),
+
         SizedBox(
           height: context.wbSize.s12,
         ),
@@ -496,8 +345,17 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
 
   /// 处理头像
   Widget handleHeadImgView() {
-    return otherItemView(
+    return InputItemFirst(
+      left: Padding(
+        padding: EdgeInsets.only(right: context.wbSize.s12),
+        child: Image.asset(
+          "assets/images/card/tempCard/icon_manager-head.png",
+          width: 20,
+          height: 20,
+        ),
+      ),
       hint: "头像",
+      isRequired: true,
       right: Row(
         children: [
           Padding(
@@ -563,10 +421,8 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
 
   /// 处理行业分类
   Widget handleCategoryView() {
-    return otherItemView(
-      hint: "行业分类",
-      isBorder: false,
-      onTap: () {
+    return DSTouchable(
+      onPress: () {
         Get.toNamed<dynamic>(GoodsManagePageKeys.businessIndustry)!
             .then((dynamic value) {
           if (value != null) {
@@ -574,35 +430,62 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
           }
         });
       },
-      right: Row(
-        children: [
-          Obx(() {
-            return Text(
-              _controller.category.name ?? "",
-              style: context.t14,
-            );
-          }),
-          Icon(
-            Icons.arrow_forward_ios,
-            size: 15,
-            color: context.color_858c96,
+      child: InputItemFirst(
+        left: Padding(
+          padding: EdgeInsets.only(right: context.wbSize.s12),
+          child: Image.asset(
+            "assets/images/card/tempCard/icon_manager-head.png",
+            width: 20,
+            height: 20,
           ),
-        ],
+        ),
+        hint: "行业分类",
+        isRequired: true,
+        right: Row(
+          children: [
+            Obx(() {
+              return Text(
+                _controller.category.name ?? "",
+                style: context.t14,
+              );
+            }),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 15,
+              color: context.color_858c96,
+            ),
+          ],
+        ),
       ),
     );
   }
 
   /// 处理基础item
   Widget handleBaseItemView() {
+    TextStyle style = context.t15.color_27292b(context);
+    TextStyle hintStyle = context.t15.color_dadee2(context);
+
     List<Widget> viewList = List.generate(
       itemList.length,
       (index) {
         return InputItemFirst.input(
+          left: Padding(
+            padding: EdgeInsets.only(right: context.wbSize.s12),
+            child: Image.asset(
+              "assets/images/card/tempCard/icon_manager-head.png",
+              width: 20,
+              height: 20,
+            ),
+          ),
           hint: itemList[index]["hint"] as String,
           hintText: itemList[index]["hintText"] as String,
           isRequired: itemList[index]["isRequired"] as bool,
           controller: itemList[index]["controller"] as TextEditingController,
           keyboardType: itemList[index]["keyboardType"] as TextInputType,
+          inputFormatters:
+              itemList[index]["inputFormatters"] as List<TextInputFormatter>,
+          style: style,
+          hintStyle: hintStyle,
         );
       },
     );
@@ -640,21 +523,89 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
     // );
   }
 
-  /// 按钮
-  Widget btnView() {
-    return DSTouchable(
-      child: Container(
-        height: 48,
-        decoration: BoxDecoration(
-          color: context.color_primary,
-          borderRadius: BorderRadius.circular(100),
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          "邀请智能名片",
-          style: context.t14.color_ffffff(context),
-        ),
+  /// 处理点击事件
+  void handleSubmit() {
+    if (_controller.headImgOssInfo.state == 1) {
+      DSToast.show(text: "头像上传中,请稍后");
+      return;
+    }
+
+    if (_controller.headImg.isEmpty) {
+      DSToast.show(text: "请上传头像");
+      return;
+    }
+
+    if (_controller.basisInfo[0].text.isEmpty) {
+      DSToast.show(text: "请填写姓名");
+      return;
+    }
+
+    if (_controller.basisInfo[1].text.isEmpty) {
+      DSToast.show(text: "请填写微信");
+      return;
+    }
+
+    if (_controller.basisInfo[2].text.isEmpty) {
+      DSToast.show(text: "请填写公司名称");
+      return;
+    }
+    if (_controller.basisInfo[3].text.isEmpty) {
+      DSToast.show(text: "请填写职位");
+      return;
+    }
+    if (_controller.basisInfo[4].text.isEmpty) {
+      DSToast.show(text: "请填写邀请码");
+      return;
+    }
+
+    if ((_controller.category.name ?? "").isEmpty) {
+      DSToast.show(text: "请选择行业分类");
+      return;
+    }
+
+    if (_controller.pname.isEmpty &&
+        _controller.cityname.isEmpty &&
+        _controller.adname.isEmpty) {
+      DSToast.show(text: "请定位您的地址");
+      return;
+    }
+
+    if (_controller.addAddr.isEmpty) {
+      DSToast.show(text: "请填写详细地址");
+      return;
+    }
+
+    final title = "${_userController.userInfo.nickname}邀请您开通智能名片";
+    const bg = IndustryConstant.link_365Invite;
+
+    _shareController.getShareParams(
+      model: ShareSettle365Entity(
+        userId: _userController.userId,
+        promoterCode: _controller.basisInfo[4].text,
+        name: _controller.basisInfo[2].text,
+        lat: lat.value.toString(),
+        lng: lng.value.toString(),
+        clerkName: _controller.basisInfo[0].text,
+        clerkHeadimg: _controller.headImg,
+        clerkWx: _controller.basisInfo[1].text,
+        clerkPosition: _controller.basisInfo[3].text,
+        tagCode: _controller.category.code,
+        tagName: _controller.category.name,
       ),
+      path: SharePath.mini,
+      type: ShareType.settle365,
+      callBack: (ShareCallbackEntity result) {
+        if ((result.webPageUrl ?? "").isNotEmpty &&
+            (result.userName ?? "").isNotEmpty) {
+          /// 会话
+          ShareUtil().shareMiniProgram(
+            userName: result.userName!,
+            webPageUrl: result.webPageUrl!,
+            title: title,
+            image: bg,
+          );
+        }
+      },
     );
   }
 
@@ -715,7 +666,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                   ),
                 ),
                 BtnItemFirst(
-                  onTap: () {},
+                  onTap: handleSubmit,
                 ),
               ],
             ),

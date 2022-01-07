@@ -129,6 +129,17 @@ class _LivePlayPageState extends State<LivePlayPage>
         }
       }
     });
+    // 监听红包推送 sid唯一 与上一次不一样才处理 置空文件
+    controller.socketController.onGiftFromGroup((old, next, json) {
+      if (next.textData != null && next.sid != sid) {
+        sid = next.sid ?? 0;
+        try {
+          print('红包');
+        } on Exception catch (e) {
+          Logger().debug("onGiftFromGroup error", error: e);
+        }
+      }
+    });
     // 开启socket
     controller.socketController.start();
 

@@ -1,16 +1,11 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_manager_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_manager_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/business_team_mamager_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/controller/subbranch_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/material.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -31,7 +26,7 @@ class BusinessTeamManagerPage extends GetView<dynamic>
   int into = 1;
   bool searchAction = false;
 
-  final _subbranchController = SubbranchController();
+  // final _subbranchController = SubbranchController();
 
   /// 设置控制器
   final _businessTeamManagerController =
@@ -107,13 +102,13 @@ class BusinessTeamManagerPage extends GetView<dynamic>
       userId = dic["userId"] as String;
     }
 
-    _subbranchController.searchSubbranchListAction(
-        merchantCode: merchantCode,
-        index: pageIndex.toString(),
-        limit: "10",
-        orderBy: "desc",
-        orderValue: "amount",
-        searchValue: searchStr.value.toString());
+    // _subbranchController.searchSubbranchListAction(
+    //     merchantCode: merchantCode,
+    //     index: pageIndex.toString(),
+    //     limit: "10",
+    //     orderBy: "desc",
+    //     orderValue: "amount",
+    //     searchValue: searchStr.value.toString());
 
     _businessTeamManagerController.businseeTeamSaleAction(storeCode: "6");
 // _businessTeamManagerController.businseeTeamSaleAction(storeCode: userInfo.mainStoreCode.toString());
@@ -294,15 +289,15 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                         ]),
                     height: 50,
                     // color: Colors.white,
-                    child: ListTitleHeader(
-                      title: "旗下精英",
-                      subTitle: "查看更多",
-                      rightCpnHidden: true,
-                      tapAction: () {
-                        // Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
-                        // parameters: {"memberType": memberType==MemberType.Merchant?"CareerPartner":"SharesPartner","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
-                      },
-                    ),
+                    // child: ListTitleHeader(
+                    //   title: "旗下精英",
+                    //   subTitle: "查看更多",
+                    //   rightCpnHidden: true,
+                    //   tapAction: () {
+                    //     // Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
+                    //     // parameters: {"memberType": memberType==MemberType.Merchant?"CareerPartner":"SharesPartner","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
+                    //   },
+                    // ),
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -342,18 +337,18 @@ class BusinessTeamManagerPage extends GetView<dynamic>
                   ),
                 ),
                 //
-                Obx(() {
-                  return SliverFixedExtentList(
-                      delegate: SliverChildBuilderDelegate(
-                          _buildListItemPartner,
-                          childCount:
-                              _subbranchController.searchSubbranchList.length >
-                                      4
-                                  ? 4
-                                  : _subbranchController
-                                      .searchSubbranchList.length),
-                      itemExtent: 60.0);
-                }),
+                // Obx(() {
+                //   return SliverFixedExtentList(
+                //       delegate: SliverChildBuilderDelegate(
+                //           _buildListItemPartner,
+                //           childCount:
+                //               _subbranchController.searchSubbranchList.length >
+                //                       4
+                //                   ? 4
+                //                   : _subbranchController
+                //                       .searchSubbranchList.length),
+                //       itemExtent: 60.0);
+                // }),
                 Obx(() {
                   return SliverToBoxAdapter(
                     child: Container(

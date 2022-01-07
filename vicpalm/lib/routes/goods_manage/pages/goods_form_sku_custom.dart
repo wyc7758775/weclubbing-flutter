@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -23,7 +25,6 @@ import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
@@ -64,6 +65,9 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
     if (_goodsFormController.skuInputList.isNotEmpty) {
       _goodsFormSkuCustomController.skuInputList
           .addAll(_goodsFormController.skuInputList);
+      //深拷贝
+      // _goodsFormSkuCustomController.skuInputList =
+      //     _goodsFormController.skuInputList.map((e) => e.copy()).toList();
     }
     if (_goodsFormController.rebateBonusSkuController.text.isNotEmpty) {
       _goodsFormSkuCustomController.rebateBonusSkuController.text =
@@ -828,7 +832,7 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
           }
         }
       }
-    }else {
+    } else {
       name = data.name;
     }
     return FrameSeparateWidget(
@@ -932,27 +936,25 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
   }
 
   ///
-  Widget _buildSkuInputTopLine(BuildContext context, SkuPriceInputListItem data) {
+  Widget _buildSkuInputTopLine(
+      BuildContext context, SkuPriceInputListItem data) {
     List<Widget> skuList = [];
 
     //货源发布商品
-    if (_goodsFormController.sceneType == GoodsPublishSceneType.productEventNew){
+    if (_goodsFormController.sceneType ==
+        GoodsPublishSceneType.productEventNew) {
       if (data.suggestedPrice.text.isNotEmpty) {
         skuList.add(
-          Text(
-              '建议零售价：¥${data.suggestedPrice.text}',
+          Text('建议零售价：¥${data.suggestedPrice.text}',
               style: context.t12.color_2e6dff(context)),
         );
       }
       skuList.add(
-        Text(
-            '出厂价：¥${data.channelPrice}',
+        Text('出厂价：¥${data.channelPrice}',
             style: context.t12.color_2e6dff(context)),
       );
       skuList.add(
-        Text(
-            '库存：${data.stock.text}',
-            style: context.t12.color_2e6dff(context)),
+        Text('库存：${data.stock.text}', style: context.t12.color_2e6dff(context)),
       );
     }
 
@@ -962,16 +964,15 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
         _goodsFormController.switchPreferentialValue &&
         _goodsFormController.discountPriceController.text.isNotEmpty) {
       skuList.add(
-        Text(
-            "分享优惠¥${_goodsFormController.discountPriceController.text}",
+        Text("分享优惠¥${_goodsFormController.discountPriceController.text}",
             style: context.t12.color_2e6dff(context)),
       );
     }
 
     //锁定零售价提示
-    bool bShowLockPrice = _goodsFormController.productEventNewIsLockPrice();
+    bool bLockPrice = _goodsFormController.productEventNewIsLockPrice();
     //锁定分佣提示
-    bool bShowLockInreward = _goodsFormController.isShowLockInreward();
+    bool bLockInreward = _goodsFormController.isLockInreward();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -984,18 +985,16 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
           spacing: 30,
           children: skuList,
         ),
-        if (bShowLockPrice)
+        if (bLockPrice)
           Padding(
             padding: EdgeInsets.only(top: context.wbSize.s8),
-            child: Text(
-                "零售价已经被厂家锁定，不可更改",
-                style: context.t12.color_red(context)),
+            child:
+                Text("零售价已经被厂家锁定，不可更改", style: context.t12.color_red(context)),
           ),
-        if (bShowLockInreward)
+        if (bLockInreward)
           Padding(
             padding: EdgeInsets.only(top: context.wbSize.s8),
-            child: Text(
-                "总店已锁定分佣金额，如有疑问请联系总店",
+            child: Text("总店已锁定分佣金额，如有疑问请联系总店",
                 style: context.t12.color_red(context)),
           ),
       ],

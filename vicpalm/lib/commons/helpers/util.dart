@@ -11,6 +11,7 @@ import 'package:crypton/crypton.dart';
 import 'package:flutter/material.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
+import 'package:decimal/decimal.dart';
 
 /// 时间单位类型
 enum DateUnitType {
@@ -71,7 +72,7 @@ class Util {
       return "";
     }
     final double filterFen = tempPrice * coefficient;
-    final String finalPrice = filterFen.toString();
+    final String finalPrice = filterRadixPoint(filterFen).toString();
 
     return finalPrice;
   }
@@ -83,12 +84,12 @@ class Util {
     if (tempPrice == null) {
       return "";
     }
-    final double filterYuan = tempPrice / coefficient;
-    final String finalPrice = sample
-        ? filterRadixPoint(filterYuan).toString()
-        : filterZeroPoint(filterYuan);
+    final String filterYuan = (tempPrice / coefficient).toString();
+    if (sample) {
+      return Decimal.parse(filterYuan).toString();
+    }
 
-    return finalPrice;
+    return filterYuan;
   }
 
   /// 删除掉转化后的小数点

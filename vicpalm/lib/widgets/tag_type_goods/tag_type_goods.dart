@@ -139,7 +139,7 @@ class TagTypeGoods extends StatelessWidget {
     if (title == '') return const SizedBox();
     return DSBadge(
       content: title,
-      textStyle: TextStyle(color: fontColor),
+      textStyle: TextStyle(fontSize: 11, color: fontColor),
       color: bgColor,
     );
   }

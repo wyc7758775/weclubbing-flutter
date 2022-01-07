@@ -7,7 +7,7 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class InputItemFirst extends StatelessWidget {
   /// 第一种输入框类型
   InputItemFirst({
-    this.img,
+    this.left,
     this.padding,
     this.height = 48,
     this.hint = "标签",
@@ -18,8 +18,8 @@ class InputItemFirst extends StatelessWidget {
     Key? key,
   }) : super(key: key);
 
-  /// 图片路径
-  String? img;
+  /// 左边视图
+  Widget? left;
 
   /// 边距
   final EdgeInsetsGeometry? padding;
@@ -54,7 +54,7 @@ class InputItemFirst extends StatelessWidget {
   ///
   InputItemFirst.input({
     Key? key,
-    this.img,
+    this.left,
     this.padding,
     this.height = 48,
     this.hint = "标签",
@@ -126,15 +126,7 @@ class InputItemFirst extends StatelessWidget {
         children: [
           Row(
             children: [
-              if (img != null)
-                Padding(
-                  padding: EdgeInsets.only(right: context.wbSize.s12),
-                  child: Image.asset(
-                    img!,
-                    width: 20,
-                    height: 20,
-                  ),
-                ),
+              left ?? Container(),
               Text(
                 hint,
                 style: context.t15,
