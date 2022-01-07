@@ -172,7 +172,7 @@ class AgentGoodsListItem extends StatelessWidget {
           goodsHeadImg: itemData.goodsHeadImg,
           goodsTitle: itemData.goodsTitle,
           goodsPrice: itemData.goodsPrice,
-          strStatus: itemData.strStatus,
+          // strStatus: itemData.strStatus,
           typeCode: item.product?.typeCode,
           goodsType: GoodsItemType.agent),
     );

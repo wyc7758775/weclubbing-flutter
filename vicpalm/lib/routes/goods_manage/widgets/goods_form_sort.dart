@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
@@ -56,10 +55,11 @@ class GoodsFormSort extends StatelessWidget {
                 return DSCell(
                     title: '商品属性',
                     value: productTypeCodeName,
-                    showArrow: true,
-                    onPress: () {
-                      _virtualProductTypeCodeSelect();
-                    });
+                    showArrow:
+                        !_goodsFormController.isEventOrProductEditScene(),
+                    onPress: !_goodsFormController.isEventOrProductEditScene()
+                        ? _virtualProductTypeCodeSelect
+                        : null);
               }),
             Obx(() => DSCell(
                 title: '行业分类',
