@@ -708,6 +708,9 @@ mixin BusinessCardService {
   }
 
   /// 我的团队 获取合伙人关联的销售订单
+  /// @storeCode： 企业code
+  /// @userCode： 当前登陆获取的userCode
+  /// @isFinish: 订单状态， 1 -> 已完成 0 -> 进行中
   Future<List<BusinessTeamOrderListList>?> getSellListBySelfTeam({
     required String storeCode,
     required String userCode,

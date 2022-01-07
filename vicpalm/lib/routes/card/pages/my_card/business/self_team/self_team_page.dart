@@ -55,7 +55,7 @@ class SelfTeamPage extends StatefulWidget {
 }
 
 class _SelfTeamPageState extends State<SelfTeamPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   ///
   final _selfTeamController = Get.put(SelfTeamController());
 
@@ -530,7 +530,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
   /// todo： 这里的高度偷懒， 没有研究如何让它自适应，以后有机会再改吧，累了
   Widget _buildBody(BuildContext context) {
     return Container(
-      height: 120 * 3 + 44 + context.wbSize.s12,
+      height: 120 * 3 + 44 + context.wbSize.s12 + 46,
       margin: EdgeInsets.symmetric(
         horizontal: context.wbSize.s12,
       ),
@@ -542,34 +542,14 @@ class _SelfTeamPageState extends State<SelfTeamPage>
       ),
       child: DSTabBarView(
         controller: _tabController,
-        physics: const NeverScrollableScrollPhysics(),
         children: [
           Column(
             children: [
               SizedBox(
                 height: context.wbSize.s12,
               ),
-              SizedBox(
-                width: double.infinity,
-                height: 360,
-                child: Wrap(
-                  runSpacing: context.wbSize.s12,
-                  alignment: WrapAlignment.spaceEvenly,
-                  children: const [
-                    // SelfTeamProduct(),
-                    // SelfTeamProduct(),
-                    // SelfTeamProduct(),
-                    // SelfTeamProduct(),
-                    SizedBox(
-                      width: 100,
-                    ),
-                    SizedBox(
-                      width: 100,
-                    ),
-                  ],
-                ),
-              ),
-              _buildGetMore(),
+              _buildBodyProducts(),
+              _buildGetMore(0),
             ],
           ),
           Column(
@@ -577,20 +557,87 @@ class _SelfTeamPageState extends State<SelfTeamPage>
               SizedBox(
                 height: context.wbSize.s12,
               ),
-              SizedBox(
-                width: double.infinity,
-                height: 360,
-                child: Column(
-                  children: [
-                    _buildSellTitle(),
-                    // SelfTeamSellItem(),
-                  ],
-                ),
-              ),
-              _buildGetMore(),
+              _buildBodySells(),
+              _buildGetMore(1),
             ],
           )
         ],
+      ),
+    );
+  }
+
+  /// 商品列表
+  /// 6是因为这里只需要展示6个参数，不到留就填上，补全6个，是因为这样写简单一些
+  Widget _buildBodyProducts() {
+    return SizedBox(
+      width: double.infinity,
+      height: 360 + 46,
+      child: DSLoader(
+        request: () async {
+          if (_selfTeamController.products.isNotEmpty) {
+            return const DSLoaderEvent.done();
+          }
+
+          await _selfTeamController.getProduct();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) => Obx(
+          () {
+            final tempArray = <Widget>[];
+            for (var element in _selfTeamController.products) {
+              tempArray.add(SelfTeamProduct(
+                item: element,
+              ));
+            }
+            if (tempArray.isNotEmpty && 6 - tempArray.length > 0) {
+              for (var i = 0; i < (6 - tempArray.length + 1); i++) {
+                tempArray.add(
+                  const Expanded(
+                    child: SizedBox(
+                      width: 100,
+                    ),
+                  ),
+                );
+              }
+            }
+
+            return Wrap(
+              runSpacing: context.wbSize.s12,
+              alignment: WrapAlignment.spaceEvenly,
+              children: tempArray,
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBodySells() {
+    return SizedBox(
+      width: double.infinity,
+      height: 360 + 46,
+      child: DSLoader(
+        request: () async {
+          if (_selfTeamController.sells.isNotEmpty) {
+            return const DSLoaderEvent.done();
+          }
+          await _selfTeamController.getSell();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) => Obx(
+          () {
+            final tempArray = <Widget>[_buildSellTitle()];
+
+            for (var element in _selfTeamController.sells) {
+              tempArray.add(SelfTeamSellItem(
+                item: element,
+              ));
+            }
+            return Column(
+              children: tempArray,
+            );
+          },
+        ),
       ),
     );
   }
@@ -635,9 +682,9 @@ class _SelfTeamPageState extends State<SelfTeamPage>
     );
   }
 
-  Widget _buildGetMore() {
+  Widget _buildGetMore(int index) {
     return DSTouchable(
-      onPress: _selfTeamController.navMoreList,
+      onPress: () => _selfTeamController.navMoreList(index),
       child: Container(
         height: 44,
         decoration: BoxDecoration(
@@ -655,4 +702,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

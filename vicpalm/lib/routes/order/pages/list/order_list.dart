@@ -2,9 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/list/order_search.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_finish.dart';
@@ -14,7 +12,6 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'order_list_after.dart';
 import 'order_list_all.dart';
@@ -90,16 +87,20 @@ class _OrderListState extends State<OrderList>
   Widget _buildActions() {
     if (orderType == OrderBelongToType.business) {
       return DSTouchable(
-          onPress: () {
-            Get.toNamed<dynamic>(OrderPageKeys.orderFinish,
-                arguments: OrderFinisProps(
-                    orderBelongTo:
-                        Get.arguments['orderType'] as OrderBelongToType));
-          },
-          child: Text('已完成订单',
-              style: TextStyle(
-                  color: DSColors.black,
-                  fontSize: DSCommonStyles.fontSizePrimary)));
+        onPress: () {
+          Get.toNamed<dynamic>(
+            OrderPageKeys.orderFinish,
+            arguments: OrderFinisProps(
+              orderBelongTo: Get.arguments['orderType'] as OrderBelongToType,
+            ),
+          );
+        },
+        child: Text(
+          '已完成订单',
+          style: TextStyle(
+              color: DSColors.black, fontSize: DSCommonStyles.fontSizePrimary),
+        ),
+      );
     }
     return DSTouchable(
       onPress: () {
@@ -115,19 +116,24 @@ class _OrderListState extends State<OrderList>
 
   Widget _buildSearch() {
     return DSTouchable(
-        onPress: () {
-          Get.toNamed<dynamic>(OrderPageKeys.orderSearchList,
-              arguments: OrderSearchProps(
-                  orderBelongTo:
-                      Get.arguments['orderType'] as OrderBelongToType));
-        },
-        child: DSSearchTheme(
-            data: DSSearchThemeData(padding: 12),
-            child: DSSearch(
-                textAlign: TextAlign.center,
-                placeholder: "搜索订单",
-                showIcon: true,
-                enable: false)));
+      onPress: () {
+        Get.toNamed<dynamic>(
+          OrderPageKeys.orderSearchList,
+          arguments: OrderSearchProps(
+            orderBelongTo: Get.arguments['orderType'] as OrderBelongToType,
+          ),
+        );
+      },
+      child: DSSearchTheme(
+        data: DSSearchThemeData(padding: 12),
+        child: DSSearch(
+          textAlign: TextAlign.center,
+          placeholder: "搜索订单",
+          showIcon: true,
+          enable: false,
+        ),
+      ),
+    );
   }
 
   /// 订单tags
@@ -135,15 +141,18 @@ class _OrderListState extends State<OrderList>
     return Container(
       color: DSColors.white,
       child: TabBar(
-          unselectedLabelColor: DSColors.black,
-          labelColor: Get.context!.color_primary,
-          indicatorSize: TabBarIndicatorSize.label,
-          controller: _tabController,
-          tabs: titles.asMap().keys.map((index) {
+        unselectedLabelColor: DSColors.black,
+        labelColor: Get.context!.color_primary,
+        indicatorSize: TabBarIndicatorSize.label,
+        controller: _tabController,
+        tabs: titles.asMap().keys.map(
+          (index) {
             return Tab(
               text: titles[index],
             );
-          }).toList()),
+          },
+        ).toList(),
+      ),
     );
   }
 

@@ -16,16 +16,17 @@ class SellBySelfTeamProductList extends StatefulWidget {
       _SellBySelfTeamProductListState();
 }
 
-class _SellBySelfTeamProductListState extends State<SellBySelfTeamProductList> {
+class _SellBySelfTeamProductListState extends State<SellBySelfTeamProductList>
+    with AutomaticKeepAliveClientMixin {
   ///
-  final _sellBySelfteamPageController =
-      Get.find<SellBySelfTeamPageController>();
+  final sellBySelfTeamPageController = Get.find<SellBySelfTeamPageController>();
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return DSList<BusinessTeamProductListList>.waterfallFlow(
       requestNetworkData: (int index) async {
-        return _sellBySelfteamPageController.getProductList(index, 20);
+        return sellBySelfTeamPageController.getProductList(index, 20);
       },
       waterfallFlowMainAxisSpacing: context.wbSize.s8,
       waterfallFlowCrossAxisCount: 3,
@@ -50,4 +51,7 @@ class _SellBySelfTeamProductListState extends State<SellBySelfTeamProductList> {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

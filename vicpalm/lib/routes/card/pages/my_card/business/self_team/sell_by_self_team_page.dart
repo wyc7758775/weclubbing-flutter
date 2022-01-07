@@ -1,13 +1,11 @@
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/self_team_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/self_team/self_team_sell_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team_sell_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/self_team_bindings.dart';
@@ -19,6 +17,7 @@ class SellBySelfTeamProps {
   SellBySelfTeamProps({
     required this.storeCode,
     required this.userCode,
+    required this.index,
   });
 
   ///
@@ -26,6 +25,9 @@ class SellBySelfTeamProps {
 
   ///
   final String userCode;
+
+  /// 初始化tab 的index
+  final int index;
 }
 
 @GetXRouteGetPage(
@@ -38,17 +40,16 @@ class SellBySelfTeamProps {
 /// 销售订单列表
 class SellBySelfTeam extends StatefulWidget {
   ///
-  const SellBySelfTeam({Key? key}) : super(key: key);
+  const SellBySelfTeam({
+    Key? key,
+  }) : super(key: key);
 
   @override
   _SellBySelfTeamState createState() => _SellBySelfTeamState();
 }
 
 class _SellBySelfTeamState extends State<SellBySelfTeam>
-    with SingleTickerProviderStateMixin {
-  ///
-  final _sellBySelfTeamPageController = Get.put(SellBySelfTeamPageController());
-
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   /// 标签控制器
   late TabController _tabController;
 
@@ -71,7 +72,9 @@ class _SellBySelfTeamState extends State<SellBySelfTeam>
   @override
   void initState() {
     super.initState();
+    final props = Get.arguments as SellBySelfTeamProps;
     _tabController = TabController(
+      initialIndex: props.index,
       length: _tabBarList.length,
       vsync: this,
     );
@@ -85,6 +88,7 @@ class _SellBySelfTeamState extends State<SellBySelfTeam>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return PageWidget(
       titleLabel: '销售列表',
       body: Column(
@@ -106,4 +110,7 @@ class _SellBySelfTeamState extends State<SellBySelfTeam>
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

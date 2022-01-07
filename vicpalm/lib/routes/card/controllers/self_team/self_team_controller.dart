@@ -1,10 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
@@ -123,14 +124,75 @@ class SelfTeamController extends GetxController with BusinessCardService {
     }
   }
 
+  final _products = <BusinessTeamProductListList>[].obs;
+
+  ///
+  List<BusinessTeamProductListList> get products => _products;
+
+  ///
+  set products(List<BusinessTeamProductListList> value) {
+    _products(value);
+  }
+
+  /// 获取商品列表
+  Future<void> getProduct() async {
+    final props = Get.arguments as SelfTeamPageProps;
+    List<BusinessTeamProductListList>? _result;
+    try {
+      _result = await getProductListBySelfTeam(
+        storeCode: props.storeCode,
+        userCode: props.userCode,
+        pageIndex: 1,
+        pageLimit: 6,
+      );
+      _products(_result);
+    } catch (error) {
+      Logger().debug(
+        'getProduct',
+        error: error,
+      );
+    }
+  }
+
+  final _sells = <BusinessTeamOrderListList>[].obs;
+
+  ///
+  List<BusinessTeamOrderListList> get sells => _sells;
+
+  ///
+  set sells(List<BusinessTeamOrderListList> value) {
+    _sells(value);
+  }
+
+  ///
+  Future<void> getSell() async {
+    final props = Get.arguments as SelfTeamPageProps;
+    List<BusinessTeamOrderListList>? _result;
+    try {
+      _result = await getSellListBySelfTeam(
+        storeCode: props.storeCode,
+        userCode: props.userCode,
+        pageIndex: 1,
+        pageLimit: 4,
+      );
+      _sells(_result);
+    } catch (error) {
+      Logger().debug(
+        'getProductList',
+        error: error,
+      );
+    }
+  }
+
   /// 跳转更多
-  void navMoreList() {
+  void navMoreList(int index) {
     final props = Get.arguments as SelfTeamPageProps;
     Get.toNamed<dynamic>(
       CardPageKeys.sellListByTeam,
       arguments: SellBySelfTeamProps(
         storeCode: props.storeCode,
         userCode: props.userCode,
+        index: index,
       ),
     );
   }
