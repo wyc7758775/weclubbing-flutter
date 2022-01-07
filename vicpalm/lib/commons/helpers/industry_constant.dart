@@ -99,6 +99,14 @@ class IndustryConstant {
   static const String link_ultimateInvite =
       "https://oss.vicpalm.com/static/miniProgramBusiness-zcrs/assets/invitedInbalack.png";
 
+  /// 智能名片
+  static const String link_365Invite =
+      "https://oss.vicpalm.com/static/miniProgramBusiness-zcrs/assets/365.png";
+
+  /// 个人专属小程序
+  static const String link_personalInvite =
+      "https://oss.vicpalm.com/static/miniProgramBusiness-zcrs/assets/personalCard.jpg";
+
   /// 团队说明
   static const String link_groupIntroduce =
       "https://oss.vicpalm.com/static/weclubbing/protocol-zcrs/team.html";

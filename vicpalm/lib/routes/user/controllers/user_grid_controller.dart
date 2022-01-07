@@ -1,19 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/customer_data/pages/customer_data_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -60,25 +59,32 @@ class UserGripController {
         Get.toNamed<dynamic>(MemberCardManagerKeys.memberCardListManager);
         break;
       case '人员管理':
-        Get.toNamed<dynamic>(MemberManagerPageKeys.memberListFirst,
-            parameters: {
-              'merchantCode': merchatCode,
-              'role': role,
-              'userId': userId
-            });
+        Get.toNamed<void>(
+          CustomerDataPageKeys.customerDataMemberManager,
+          arguments: CustomerDataPageProps(
+            merchantCode: merchatCode,
+            role: role,
+            userId: userId,
+          ),
+        );
         break;
       case '客户数据':
-        Get.toNamed<dynamic>(CustomerDataPageKeys.customerData, parameters: {
-          'merchantCode': merchatCode,
-          'role': role,
-          'userId': userId
-        });
+        Get.toNamed<void>(
+          CustomerDataPageKeys.customerData,
+          arguments: CustomerDataPageProps(
+            merchantCode: merchatCode,
+            role: role,
+            userId: userId,
+          ),
+        );
         break;
       case '我的收益':
         Get.toNamed<dynamic>(UserPageKeys.myProfit);
         break;
       case '分店管理':
-        Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);
+        Get.toNamed<void>(
+          CustomerDataPageKeys.customerDataSubbranch,
+        );
         break;
       case '商品管理':
         Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange);
@@ -105,6 +111,9 @@ class UserGripController {
         break;
       case '邀请名片':
         Get.toNamed<dynamic>(UserPageKeys.inviteCardPage);
+        break;
+      case '专属小程序':
+        Get.toNamed<dynamic>(UserPageKeys.exclusiveMiniPage);
         break;
 
       case '全部订单':
@@ -439,7 +448,17 @@ class UserGripController {
         onPress: () {
           _navRoutersPress('邀请名片');
         },
-      )
+      ),
+      DSGridItem(
+        text: "专属小程序",
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_tuiguangguanli.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
+        onPress: () {
+          _navRoutersPress('专属小程序');
+        },
+      ),
     ];
   }
 

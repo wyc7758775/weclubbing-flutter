@@ -50,6 +50,10 @@ class WBSocketMsgPushType {
   /// 直播资料文件消息类型
   /// typeCode
   static const liveFile = 'file';
+
+  /// 直播红包消息类型
+  /// typeCode
+  static const liveGift = 'gift';
 }
 
 /// 客户端/服务端推送消息监听类型

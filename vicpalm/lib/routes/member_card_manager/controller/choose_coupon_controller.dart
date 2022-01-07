@@ -16,6 +16,25 @@ class ChooseCouponController extends GetxController with CouponService {
   ///  用户要充值的金额
   final _price = 0.obs;
 
+  ///  券列表
+  final _couponList = <CouponList>[].obs;
+
+  ///  优惠金额
+  ///  优惠券title
+
+  ///   get set
+  List<CouponList> get couponList => _couponList;
+  set couponList(List<CouponList> value) {
+    _couponList.addAll(value);
+
+    ///  遍历获取举荐券
+    for (int i = 0; i < couponList.length; i++) {
+      if (couponList[i].recommendUse == "1") {
+        userChoose = i;
+      }
+    }
+  }
+
   ///  get set
   int get price => _price.value;
   set price(int value) {
@@ -35,10 +54,13 @@ class ChooseCouponController extends GetxController with CouponService {
   }
 
   ///  获取预充值券
-  Future<List<CouponList>> getPreCharge({required String storeCode}) async {
-    return await getPreChangeCouponList(
+  Future<List<CouponList>> getPreCharge(
+      {required String storeCode, String? changePrice}) async {
+    final result = await getPreChangeCouponList(
         userCode: _userController.userInfo.code ?? "",
         storeCode: storeCode,
-        price: price.toString());
+        price: changePrice ?? price.toString());
+    couponList = result;
+    return result;
   }
 }
