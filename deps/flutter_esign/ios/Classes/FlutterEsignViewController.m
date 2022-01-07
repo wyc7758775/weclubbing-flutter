@@ -224,9 +224,9 @@
 - (UIProgressView *)progressView {
 	if (!_progressView) {
 		_progressView = [[UIProgressView alloc]initWithFrame:CGRectMake(0, getRectNavAndStatusHight, [[UIScreen mainScreen] bounds].size.width, 2)];
-		_progressView.backgroundColor = [UIColor blueColor];
+		_progressView.backgroundColor = [UIColor colorWithRed:90 green:189 blue:255 alpha:1];
 		_progressView.transform = CGAffineTransformMakeScale(1.0f, 1.5f);
-        _progressView.tintColor = [UIColor colorWithRed:52 green:150 blue:231 alpha:1];
+        _progressView.tintColor = [UIColor colorWithRed:46 green:109 blue:255 alpha:1];
 		[self.view addSubview:_progressView];
 	}
 	return _progressView;
