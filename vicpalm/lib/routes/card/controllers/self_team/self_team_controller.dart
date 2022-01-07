@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_t
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/list/list.dart';
 
 /// 我的团队控制器
 class SelfTeamController extends GetxController with BusinessCardService {

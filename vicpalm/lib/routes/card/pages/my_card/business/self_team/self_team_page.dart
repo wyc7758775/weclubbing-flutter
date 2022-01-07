@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/self_team_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -73,6 +74,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return PageWidget(
       backgroundColor: context.color_f8f8f8,
       titleLabel: 'my_team'.tr,
@@ -256,6 +258,10 @@ class _SelfTeamPageState extends State<SelfTeamPage>
               width: context.wbSize.s8,
             ),
             DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(
+                    BusinessTeamManagerPageKeys.businessTeamManagerSearchMore);
+              },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
