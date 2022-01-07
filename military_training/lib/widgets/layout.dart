@@ -1,9 +1,42 @@
 import 'package:flutter/material.dart';
 
 ///
-class DSLayout {
+class Layout {
   /// 子组件
   Widget? _widget;
+
+  /// 子组件数组
+  List<Widget>? _widgets;
+
+  /// 行组件
+  bool _isRow = false;
+
+  /// 列组件
+  bool _isColumn = false;
+
+  /// 帧布局
+  bool _isStack = false;
+
+  /// 主轴大小
+  MainAxisSize _mainAxisSize = MainAxisSize.max;
+
+  ///
+  TextDirection? _textDirection;
+
+  ///
+  VerticalDirection? _verticalDirection;
+
+  /// 帧布局对齐方式
+  Alignment? _alignment;
+
+  // ///
+  // TextBaseline? _textBaseline;
+
+  /// 主轴对齐
+  MainAxisAlignment? _mainAxisAlignment;
+
+  /// 交叉轴对齐
+  CrossAxisAlignment? _crossAxisAlignment;
 
   /// 内边距
   EdgeInsets? _padding;
@@ -75,12 +108,63 @@ class DSLayout {
   int? _flexible;
 
   ///
-  DSLayout(Widget widget) {
+  Layout();
+
+  Layout.row() {
+    _isRow = true;
+  }
+
+  Layout.column() {
+    _isColumn = true;
+  }
+
+  Layout child(Widget widget) {
     _widget = widget;
+    return this;
+  }
+
+  Layout children(List<Widget>? widgets) {
+    _widgets = widgets;
+    return this;
+  }
+
+  Layout.stack({List<Widget>? widgets}) {
+    _widgets = widgets;
+    _isStack = true;
+  }
+
+  Layout alignment(Alignment alignment) {
+    _alignment = alignment;
+    return this;
+  }
+
+  Layout mainAlign(MainAxisAlignment mainAxisAlignment) {
+    _mainAxisAlignment = mainAxisAlignment;
+    return this;
+  }
+
+  Layout crossAlign(CrossAxisAlignment crossAxisAlignment) {
+    _crossAxisAlignment = crossAxisAlignment;
+    return this;
+  }
+
+  Layout mainSize(MainAxisSize? mainAxisSize) {
+    _mainAxisSize = mainAxisSize ?? MainAxisSize.max;
+    return this;
+  }
+
+  Layout textDirection(TextDirection textDirection) {
+    _textDirection = textDirection;
+    return this;
+  }
+
+  Layout verticalDirection(VerticalDirection verticalDirection) {
+    _verticalDirection = verticalDirection;
+    return this;
   }
 
   /// 内边距
-  DSLayout padding(
+  Layout padding(
       {double left = 0, double right = 0, double top = 0, double bottom = 0}) {
     _padding =
         EdgeInsets.only(left: left, right: right, top: top, bottom: bottom);
@@ -88,19 +172,19 @@ class DSLayout {
   }
 
   /// 内边距
-  DSLayout paddingAll(double? padding) {
+  Layout paddingAll(double? padding) {
     _padding = EdgeInsets.all(padding ?? 0);
     return this;
   }
 
   /// 内边距
-  DSLayout paddingSymmetric({double horizontal = 0, double vertical = 0}) {
+  Layout paddingSymmetric({double horizontal = 0, double vertical = 0}) {
     _padding = EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical);
     return this;
   }
 
   /// 外边距
-  DSLayout margin(
+  Layout margin(
       {double left = 0, double right = 0, double top = 0, double bottom = 0}) {
     _margin =
         EdgeInsets.only(left: left, right: right, top: top, bottom: bottom);
@@ -108,25 +192,25 @@ class DSLayout {
   }
 
   /// 外边距
-  DSLayout marginAll(double? padding) {
+  Layout marginAll(double? padding) {
     _margin = EdgeInsets.all(padding ?? 0);
     return this;
   }
 
   /// 外边距
-  DSLayout marginSymmetric({double horizontal = 0, double vertical = 0}) {
+  Layout marginSymmetric({double horizontal = 0, double vertical = 0}) {
     _margin = EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical);
     return this;
   }
 
   /// 边框
-  DSLayout borderAll({Color? color, double? width}) {
+  Layout borderAll({Color? color, double? width}) {
     _boxBorder = Border.all(color: color ?? Colors.black, width: width ?? 1);
     return this;
   }
 
   /// 边框
-  DSLayout borderOnly({
+  Layout borderOnly({
     BorderSide top = BorderSide.none,
     BorderSide bottom = BorderSide.none,
     BorderSide left = BorderSide.none,
@@ -137,13 +221,13 @@ class DSLayout {
   }
 
   /// 圆角
-  DSLayout borderRadiusAll(double radius) {
+  Layout borderRadiusAll(double radius) {
     _borderRadius = BorderRadius.circular(radius);
     return this;
   }
 
   /// 圆角
-  DSLayout borderRadiusOnly({
+  Layout borderRadiusOnly({
     double topLeft = 0,
     double topRight = 0,
     double bottomLeft = 0,
@@ -159,55 +243,55 @@ class DSLayout {
   }
 
   /// 颜色
-  DSLayout color(Color color) {
+  Layout color(Color color) {
     _color = color;
     return this;
   }
 
   /// 宽
-  DSLayout width(double width) {
+  Layout width(double width) {
     _width = width;
     return this;
   }
 
   /// 高
-  DSLayout height(double height) {
+  Layout height(double height) {
     _height = height;
     return this;
   }
 
   /// 最大宽
-  DSLayout maxWidth(double maxWidth) {
+  Layout maxWidth(double maxWidth) {
     _maxWidth = maxWidth;
     return this;
   }
 
   /// 最大高
-  DSLayout maxHeight(double maxHeight) {
+  Layout maxHeight(double maxHeight) {
     _maxHeight = maxHeight;
     return this;
   }
 
   /// 最小宽
-  DSLayout minWidth(double minWidth) {
+  Layout minWidth(double minWidth) {
     _minWidth = minWidth;
     return this;
   }
 
   /// 最小高
-  DSLayout minHeight(double minHeight) {
+  Layout minHeight(double minHeight) {
     _minHeight = minHeight;
     return this;
   }
 
   /// 裁剪圆角
-  DSLayout clipRRectAll(double radius) {
+  Layout clipRRectAll(double radius) {
     _clipRadius = BorderRadius.circular(radius);
     return this;
   }
 
   /// 裁剪圆角
-  DSLayout clipRRectOnly(
+  Layout clipRRectOnly(
       {double topLeft = 0,
       double topRight = 0,
       double bottomLeft = 0,
@@ -221,7 +305,7 @@ class DSLayout {
   }
 
   /// 基准线
-  DSLayout baseLine(
+  Layout baseLine(
       {required double baseLine, required TextBaseline textBaseline}) {
     _baseLine = baseLine;
     _textBaseline = textBaseline;
@@ -229,49 +313,49 @@ class DSLayout {
   }
 
   /// 填充布局
-  DSLayout expanded({int expanded = 1}) {
+  Layout expanded({int expanded = 1}) {
     _expanded = expanded;
     return this;
   }
 
   /// 填充布局
-  DSLayout flexible({int flexible = 1}) {
+  Layout flexible({int flexible = 1}) {
     _flexible = flexible;
     return this;
   }
 
   /// 居中
-  DSLayout center() {
+  Layout center() {
     _center = true;
     return this;
   }
 
   /// 是否显示 true 为不显示
-  DSLayout offstage(bool offstage) {
+  Layout offstage(bool offstage) {
     _offstage = offstage;
     return this;
   }
 
   /// 单击
-  DSLayout tap(VoidCallback tap) {
+  Layout tap(VoidCallback tap) {
     _tap = tap;
     return this;
   }
 
   /// 双击
-  DSLayout doubleTap(VoidCallback doubleTap) {
+  Layout doubleTap(VoidCallback doubleTap) {
     _doubleTap = doubleTap;
     return this;
   }
 
   /// 长按
-  DSLayout longPress(VoidCallback longPress) {
+  Layout longPress(VoidCallback longPress) {
     _longPress = longPress;
     return this;
   }
 
   /// 定位
-  DSLayout positioned(
+  Layout positioned(
       {double? left, double? right, double? top, double? bottom}) {
     pLeft = left;
     pTop = top;
@@ -281,7 +365,7 @@ class DSLayout {
   }
 
   /// 透明度，0透明，1不透明
-  DSLayout opacity(double opacity) {
+  Layout opacity(double opacity) {
     _opacity = opacity;
     return this;
   }
@@ -307,6 +391,37 @@ class DSLayout {
           minWidth: _minWidth ?? 0,
           maxWidth: _maxWidth ?? double.infinity);
     }
+
+    Widget? content;
+    if (_isRow) {
+      content = Row(
+        mainAxisAlignment: _mainAxisAlignment ?? MainAxisAlignment.start,
+        crossAxisAlignment: _crossAxisAlignment ?? CrossAxisAlignment.start,
+        verticalDirection: _verticalDirection ?? VerticalDirection.down,
+        mainAxisSize: _mainAxisSize,
+        textDirection: _textDirection,
+        textBaseline: _textBaseline,
+        children: _widgets!,
+      );
+    } else if (_isColumn) {
+      content = Column(
+        mainAxisAlignment: _mainAxisAlignment ?? MainAxisAlignment.start,
+        crossAxisAlignment: _crossAxisAlignment ?? CrossAxisAlignment.start,
+        verticalDirection: _verticalDirection ?? VerticalDirection.down,
+        mainAxisSize: _mainAxisSize,
+        textDirection: _textDirection,
+        textBaseline: _textBaseline,
+        children: _widgets!,
+      );
+    } else if (_isStack) {
+      content = Stack(
+        alignment: _alignment ?? Alignment.center,
+        children: _widgets!,
+      );
+    } else {
+      content = _widget;
+    }
+
     Widget res = InkWell(
       onTap: _tap,
       onLongPress: _longPress,
@@ -319,9 +434,9 @@ class DSLayout {
         width: _width,
         height: _height,
         child: _center == null
-            ? _widget
+            ? content
             : Center(
-                child: _widget,
+                child: content,
               ),
       ),
     );

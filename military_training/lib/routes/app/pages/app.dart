@@ -57,46 +57,45 @@ class _AppState extends State<App> {
     }
     final _l10nController = Get.find<L10nController>();
     final _themeController = Get.find<ThemeController>();
-    return WBTheme(
-      child: DSTheme(
-        data: DSThemeData.light(),
-        builder: (context, transitionBuilder, navigatorObservers) {
-          return GetMaterialApp(
-            key: _key,
-            // debug
-            debugShowCheckedModeBanner: Env().data.debugShowCheckedModeBanner,
-            // debug
-            debugShowMaterialGrid: Env().data.debugShowMaterialGrid,
-            // 标题
-            title: AppConfig.appName,
-            // 初始绑定
-            // initialBinding: AppBinding(),
-            // 路由
-            getPages: _appRouter.pages,
-            // 国际化
-            translations: L10NTranslations(),
-            // 当前国际化语言
-            locale: _l10nController.language.value.toLocale(),
-            // 后备（回退）语言
-            fallbackLocale: const Locale('zh', 'CN'),
-            // // 主题模型
-            // themeMode:
-            //    _themeController.themeModel.value.customTheme.themeMode,
-            // // 当前主题数据
-            // theme:
-            //    _themeController.themeModel.value.customTheme.themeData,
-            theme: _themeController.themeData,
-            navigatorObservers: [
-              ...navigatorObservers,
-              routerObserver,
-            ],
-            builder: (BuildContext context, Widget? child) {
-              final Widget _child = transitionBuilder(context, child);
-              return _child;
-            },
-          );
-        },
-      ),
+    return DSTheme(
+      data: DSThemeData.light(),
+      builder: (context, transitionBuilder, navigatorObservers) {
+        return GetMaterialApp(
+          key: _key,
+          // debug
+          debugShowCheckedModeBanner: Env().data.debugShowCheckedModeBanner,
+          // debug
+          debugShowMaterialGrid: Env().data.debugShowMaterialGrid,
+          // 标题
+          title: AppConfig.appName,
+          // 初始绑定
+          // initialBinding: AppBinding(),
+          // 路由
+          getPages: _appRouter.pages,
+          // 国际化
+          translations: L10NTranslations(),
+          // 当前国际化语言
+          locale: _l10nController.language.value.toLocale(),
+          // 后备（回退）语言
+          fallbackLocale: const Locale('zh', 'CN'),
+          // // 主题模型
+          // themeMode:
+          //    _themeController.themeModel.value.customTheme.themeMode,
+          // // 当前主题数据
+          // theme:
+          //    _themeController.themeModel.value.customTheme.themeData,
+          theme: _themeController.themeData,
+          navigatorObservers: [
+            ...navigatorObservers,
+            routerObserver,
+          ],
+          useInheritedMediaQuery: true,
+          builder: (BuildContext context, Widget? child) {
+            final Widget _child = transitionBuilder(context, child);
+            return _child;
+          },
+        );
+      },
     );
   }
 }

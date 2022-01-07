@@ -9,11 +9,15 @@ import 'package:military_training/routes/home/pages/tab_home.dart';
 import 'package:military_training/routes/home/pages/tab_mine.dart';
 import 'package:military_training/routes/home/pages/tab_msg.dart';
 import 'package:military_training/routes/home/pages/tab_study.dart';
+import 'package:military_training/routes/user/controllers/user_controller.dart';
+import 'package:military_training/routes/user/pages/login.dart';
+import 'package:military_training/widgets/page_widget.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+import 'package:get/get.dart';
+import 'package:military_training/widgets/navigator_ex.dart';
 
 export 'package:military_training/routes/home/bindings/home_binding.dart';
 export 'package:military_training/routes/home/constants/page_keys.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
-import 'package:get/get.dart';
 
 /// 主页界面
 @GetXRouteGetPage(name: HomePageKeys.home, binding: HomeBinding)
@@ -75,12 +79,25 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     context.color_white;
-    return WillPopScope(
+    return PageWidget(
+      showAppBar: false,
       onWillPop: _handlePop,
-      child: Scaffold(
-        body: getContent(),
-        bottomNavigationBar: getBottomNavigationBar(),
-      ),
+      body: getContent(),
+      onStart: () {
+        Future.delayed(const Duration(seconds: 1), () {
+          if (!UserController.instance.isLogin) {
+            const Navigator().pushRoute<dynamic>(context, const Login());
+          }
+        });
+      },
+      onResume: () {
+        Future.delayed(const Duration(seconds: 1), () {
+          if (!UserController.instance.isLogin) {
+            const Navigator().pushRoute<dynamic>(context, const Login());
+          }
+        });
+      },
+      bottomNavigationBar: getBottomNavigationBar(),
     );
   }
 
@@ -122,8 +139,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   /// 安卓物理按键返回
-  Future<bool> _handlePop() async {
+  void _handlePop() {
     BackToDesktop.backToDesktop();
-    return false;
   }
 }
