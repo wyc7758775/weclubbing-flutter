@@ -1,13 +1,12 @@
 package com.example.flutter_esign;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
-
-import com.esign.esignsdk.EsignSdk;
 
 import io.flutter.embedding.engine.plugins.FlutterPlugin;
 import io.flutter.embedding.engine.plugins.activity.ActivityAware;
@@ -17,12 +16,16 @@ import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
 import io.flutter.plugin.common.MethodChannel.Result;
 import io.flutter.plugin.common.PluginRegistry;
+import pub.devrel.easypermissions.EasyPermissions;
 
 public class FlutterEsignPlugin implements FlutterPlugin, MethodCallHandler, ActivityAware, PluginRegistry.ActivityResultListener, PluginRegistry.NewIntentListener {
     private static final String TAG = "FlutterEsignPlugin";
     private MethodChannel channel;
     private Activity activity;
     private Context context;
+
+    public static final int REQUEST_PERMISSION_STORAGE = 0x00;
+    public static final int REQUEST_PERMISSION_CAMERA = 0x01;
 
     @Override
     public void onAttachedToEngine(@NonNull FlutterPluginBinding flutterPluginBinding) {
@@ -33,14 +36,21 @@ public class FlutterEsignPlugin implements FlutterPlugin, MethodCallHandler, Act
 
     @Override
     public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
-        if (call.method.equals("init")) {
-            String key = (String) call.argument("key");
-            String license = (String) call.argument("license");
-            EsignSdk.getInstance().init(key, license);
-            result.success(null);
-        } else if (call.method.equals("startH5")) {
+        if (call.method.equals("sign")) {
             String url = (String) call.argument("url");
-            EsignSdk.getInstance().startH5Activity(activity, url);
+            if (url == null || url.trim().isEmpty()) {
+                result.success(null);
+                return;
+            }
+            if (EasyPermissions.hasPermissions(context, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+
+                Intent intent = new Intent(context, H5Activity.class);
+                intent.putExtra("url", url.trim());
+                // intent.putExtra("view_file",viewFile);
+                activity.startActivity(intent);
+            } else {
+                EasyPermissions.requestPermissions(activity, "请同意使用存储功能", REQUEST_PERMISSION_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            }
             result.success(null);
         } else {
             result.notImplemented();

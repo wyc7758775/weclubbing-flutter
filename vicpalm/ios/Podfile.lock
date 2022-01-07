@@ -1,19 +1,4 @@
 PODS:
-  - AFNetworking (4.0.1):
-    - AFNetworking/NSURLSession (= 4.0.1)
-    - AFNetworking/Reachability (= 4.0.1)
-    - AFNetworking/Security (= 4.0.1)
-    - AFNetworking/Serialization (= 4.0.1)
-    - AFNetworking/UIKit (= 4.0.1)
-  - AFNetworking/NSURLSession (4.0.1):
-    - AFNetworking/Reachability
-    - AFNetworking/Security
-    - AFNetworking/Serialization
-  - AFNetworking/Reachability (4.0.1)
-  - AFNetworking/Security (4.0.1)
-  - AFNetworking/Serialization (4.0.1)
-  - AFNetworking/UIKit (4.0.1):
-    - AFNetworking/NSURLSession
   - AlicloudPush (1.9.9.6):
     - AlicloudSender
     - AlicloudUT
@@ -67,13 +52,7 @@ PODS:
     - Flutter
     - MJExtension
   - flutter_esign (0.0.1):
-    - AFNetworking (~> 4.0.1)
     - Flutter
-    - Masonry (~> 1.1.0)
-    - MBProgressHUD (~> 1.1.0)
-    - SDWebImage (~> 5.0.4)
-    - YYCache (~> 1.0.4)
-    - YYModel (~> 1.0.4)
   - flutter_plugin_record (0.0.1):
     - Flutter
   - flutter_sound_core (8.4.2)
@@ -107,8 +86,6 @@ PODS:
   - libwebp/mux (1.2.1):
     - libwebp/demux
   - libwebp/webp (1.2.1)
-  - Masonry (1.1.0)
-  - MBProgressHUD (1.1.0)
   - MJExtension (3.4.1)
   - MMKV (1.2.11):
     - MMKVCore (~> 1.2.11)
@@ -130,9 +107,6 @@ PODS:
     - Flutter
     - MTBBarcodeScanner
   - ReachabilitySwift (5.0.0)
-  - SDWebImage (5.0.6):
-    - SDWebImage/Core (= 5.0.6)
-  - SDWebImage/Core (5.0.6)
   - sensors_plus (0.0.1):
     - Flutter
   - Sentry (7.5.4):
@@ -165,8 +139,6 @@ PODS:
   - webview_flutter_wkwebview (0.0.1):
     - Flutter
   - WechatOpenSDK_Fuck (1.9.2)
-  - YYCache (1.0.4)
-  - YYModel (1.0.4)
 
 DEPENDENCIES:
   - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
@@ -219,7 +191,6 @@ SPEC REPOS:
     - AlicloudUtils
     - EMASRest
   https://github.com/CocoaPods/Specs.git:
-    - AFNetworking
     - AliPlayerSDK_iOS
     - AliyunOSSiOS
     - AMap3DMap
@@ -230,19 +201,14 @@ SPEC REPOS:
     - FMDB
     - HyphenateChat
     - libwebp
-    - Masonry
-    - MBProgressHUD
     - MJExtension
     - MMKV
     - MMKVCore
     - MTBBarcodeScanner
     - ReachabilitySwift
-    - SDWebImage
     - Sentry
     - TXLiteAVSDK_Professional
     - WechatOpenSDK_Fuck
-    - YYCache
-    - YYModel
 
 EXTERNAL SOURCES:
   aliyun_oss:
@@ -321,7 +287,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/webview_flutter_wkwebview/ios"
 
 SPEC CHECKSUMS:
-  AFNetworking: 7864c38297c79aaca1500c33288e429c3451fdce
   AlicloudPush: ab6e76dd02cec791bb9ab789a58ab855b4f33243
   AlicloudSender: 1f468b6bd962a099ffc19d45e3608b0fe98f259d
   AlicloudUT: 6d1cf30d57d096b7e9bb4b069dd0ba6ad59a3338
@@ -345,7 +310,7 @@ SPEC CHECKSUMS:
   EMASRest: 8df6f87836767a9415ad5cc4af739bc9d215b475
   Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
   flutter_aliplayer: ceb07021f2af6498550bd2726d1e1bfeda36627a
-  flutter_esign: 14f071dfc2c66dc104272aecd24e3dc631842f0c
+  flutter_esign: 53656b3b948db22aeb093eaea1297f48041282fe
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
   flutter_sound_core: 55a1665e7ef8cdb95ab9dd06581c746dd9c96e48
   flutter_sound_lite: dc418fa70c21fd9783ae93925b10041bca2df469
@@ -358,8 +323,6 @@ SPEC CHECKSUMS:
   image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
   integration_test: a1e7d09bd98eca2fc37aefd79d4f41ad37bdbbe5
   libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
-  Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
-  MBProgressHUD: e7baa36a220447d8aeb12769bf0585582f3866d9
   MJExtension: 21c5f6f8c4d5d8844b7ae8fbae08fed0b501f961
   MMKV: 217b643c181c3d2f71983206ca1972d0a6e99881
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
@@ -371,7 +334,6 @@ SPEC CHECKSUMS:
   photo_manager: 84fa94fbeb82e607333ea9a13c43b58e0903a463
   qr_code_scanner: bb67d64904c3b9658ada8c402e8b4d406d5d796e
   ReachabilitySwift: 985039c6f7b23a1da463388634119492ff86c825
-  SDWebImage: 920f1a2ff1ca8296ad34f6e0510a1ef1d70ac965
   sensors_plus: 5717760720f7e6acd96fdbd75b7428f5ad755ec2
   Sentry: 5c5dd4005f3b7b9765d5a8871232cddbd0d888b7
   sentry_flutter: 4cd99764f9fe01c9415790d1f3fb1c7fd3a5cbe9
@@ -386,9 +348,7 @@ SPEC CHECKSUMS:
   wakelock: d0fc7c864128eac40eba1617cb5264d9c940b46f
   webview_flutter_wkwebview: 005fbd90c888a42c5690919a1527ecc6649e1162
   WechatOpenSDK_Fuck: aa8f4b0af902837e887a1d40c62f06c060c1dc98
-  YYCache: 8105b6638f5e849296c71f331ff83891a4942952
-  YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
 
 PODFILE CHECKSUM: d58b5a21b0e6fb13b199e9449d1dcd82abd278b2
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.10.2
