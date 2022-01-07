@@ -163,7 +163,7 @@ class GoodsInfoWidget extends StatelessWidget {
     }
     return Text(
       endTime ?? "",
-      style: context.t14.color_27292b(context),
+      style: context.t12.color_27292b(context),
     );
   }
 

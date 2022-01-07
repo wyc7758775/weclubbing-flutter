@@ -540,6 +540,19 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     return pushToGroupWithData(groupId, data: data);
   }
 
+  /// 推送红包给群组
+  /// [forceNeedResponse] 强制需要响应
+  Future<bool> pushGiftToGroup(
+    String groupId, {
+    Map<String, dynamic>? data,
+  }) async {
+    if (data != null) {
+      data['type'] = WBSocketMsgPushType.liveGift;
+      data['typeCode'] = WBSocketMsgPushType.liveGift;
+    }
+    return pushToGroupWithData(groupId, data: data);
+  }
+
   /// 添加监听
   WBSocketMessageSubscription on(WBSocketPushType type,
       WBSocketMessageListenerCallbackForServer listener) {
@@ -648,6 +661,47 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
           (next.textData!['type'] ?? next.textData!['typeCode']).toString() ==
               WBSocketMsgPushType.liveProduct) {
         listener(old, next, json);
+        return true;
+      }
+      return false;
+    }
+
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNoneResponse,
+        _listener,
+      ),
+    );
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNeedResponse,
+        _listener,
+      ),
+    );
+    return WBSocketMessageSubscription(
+      type: WBSocketPushType.toGroupNeedResponse,
+      worker: () {
+        for (final e in _workers) {
+          e.cancel();
+        }
+      },
+      listener: _listener,
+    );
+  }
+
+  /// 添加群组红包监听
+  WBSocketMessageSubscription onGiftFromGroup(
+      WBSocketMessageListenerCallback listener) {
+    final _workers = <WBSocketMessageSubscription>[];
+    bool _listener(
+      WBSocketPushBaseModel old,
+      WBSocketPushBaseModel next,
+      Map<String, dynamic>? jsonMap,
+    ) {
+      if (next.textData != null &&
+          (next.textData!['type'] ?? next.textData!['typeCode']).toString() ==
+              WBSocketMsgPushType.liveGift) {
+        listener(old, next, jsonMap);
         return true;
       }
       return false;

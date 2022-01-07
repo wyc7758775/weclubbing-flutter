@@ -16,15 +16,6 @@ A new flutter plugin project.
   s.source_files = 'Classes/**/*'
   s.public_header_files = 'Classes/**/*.h'
   s.dependency 'Flutter'
-  s.dependency 'AFNetworking', '~> 4.0.1' 
-  s.dependency 'Masonry', '~> 1.1.0'
-  s.dependency 'YYModel', '~> 1.0.4'
-  s.dependency 'YYCache', '~> 1.0.4'
-  s.dependency 'MBProgressHUD', '~> 1.1.0'
-  s.dependency 'SDWebImage', '~> 5.0.4'
-
-  s.vendored_frameworks = ['EsignSDK/EsignSDK.framework']
-  s.resources = ['EsignSDK/EsignSDKRes.bundle']
 
   s.platform = :ios, '10.0'
 

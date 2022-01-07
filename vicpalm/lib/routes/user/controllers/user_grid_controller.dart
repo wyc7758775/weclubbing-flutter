@@ -112,6 +112,9 @@ class UserGripController {
       case '邀请名片':
         Get.toNamed<dynamic>(UserPageKeys.inviteCardPage);
         break;
+      case '专属小程序':
+        Get.toNamed<dynamic>(UserPageKeys.exclusiveMiniPage);
+        break;
 
       case '全部订单':
       case '待支付':
@@ -131,8 +134,7 @@ class UserGripController {
             arguments: {'index': 0, 'orderType': OrderBelongToType.business});
         break;
       case '收货地址':
-        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,
-            parameters: {"needBack": "true"});
+        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
         break;
       case '企业续费':
         Get.toNamed<dynamic>(SettlePageKeys.settleInUpgrade);
@@ -445,7 +447,17 @@ class UserGripController {
         onPress: () {
           _navRoutersPress('邀请名片');
         },
-      )
+      ),
+      DSGridItem(
+        text: "专属小程序",
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_tuiguangguanli.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
+        onPress: () {
+          _navRoutersPress('专属小程序');
+        },
+      ),
     ];
   }
 

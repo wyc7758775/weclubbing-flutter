@@ -43,7 +43,17 @@ class _TabHomeState extends State<TabHome>
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(showAppBar: false, body: getContent());
+    return PageWidget(
+      showAppBar: false,
+      /*
+      body: Loader(
+        controller: loaderController,
+        onRefresh: _refresh,
+        child: getContent(),
+      ),
+       */
+      body: getContent(),
+    );
   }
 
   Future<void> _refresh() async {
@@ -56,129 +66,42 @@ class _TabHomeState extends State<TabHome>
     return;
   }
 
-  Widget getTemp() {
-    /*
-    return RefreshIndicator(
-      notificationPredicate: (ScrollNotification notifation) {
-        //该属性包含当前ViewPort及滚动位置等信息
-        ScrollMetrics scrollMetrics = notifation.metrics;
-        if (scrollMetrics.minScrollExtent == 0) {
-          return true;
-        } else {
-          return false;
-        }
-      },
-      onRefresh: () async {
-        await Future<dynamic>.delayed(Duration(seconds: 2));
-        return;
-      },
-      child: ExtendedNestedScrollView(
-        headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-          return [
-            SliverToBoxAdapter(
-              child: Container(
-                height: 500,
-                color: Colors.blue,
-              ),
-            )
-          ];
-        },
-        body: getTabBarView(),
-        /*
-        body: DSListView(
-          controller: null,
-          child: Container(
-            height: 500,
-            color: Colors.red,
-          ),
-        ),
-
-         */
-      ),
-    );
-
-     */
-
-    return EasyRefresh.builder(
-      builder: (BuildContext context, ScrollPhysics physics, Widget? header,
-          Widget? footer) {
-        return NestedScrollView(
-          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-            return [
-              SliverToBoxAdapter(
-                child: Container(
-                  height: 500,
-                  color: Colors.blue,
-                ),
-              )
-            ];
-          },
-          body: getTabBarView(),
-          /*
-        body: DSListView(
-          controller: null,
-          child: Container(
-            height: 500,
-            color: Colors.red,
-          ),
-        ),
-
-         */
-        );
-      },
-    );
-
-    /*
-    return EasyRefresh(
-        child: NestedScrollView(
-      body: Container(),
-      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-        return [];
-      },
-    ));
-
-     */
-  }
-
   Widget getContent() {
-    return Loader(
-        controller: loaderController,
-        onRefresh: _refresh,
-        child: ExtendedNestedScrollView(
-          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-            return [
-              SliverPersistentHeader(
-                delegate: MerchantHeaderDelegate(
-                  minHeight: MediaQueryData.fromWindow(window).padding.top + 50,
-                  maxHeight: 380,
-                  minWidget: getSearch(),
-                  maxWidget: getHeader(),
-                ),
-                pinned: true,
-              ),
-              SliverToBoxAdapter(
-                child: getSchoolElegant(),
-              ),
-              SliverToBoxAdapter(
-                child: getExcellentEnterprise(),
-              ),
-              SliverPersistentHeader(
-                delegate: CustomSliverDelegate(
-                  minHeight: 44,
-                  maxHeight: 44,
-                  child: getTabBar(),
-                ),
-                pinned: true,
-              ),
-              const SliverToBoxAdapter(
-                child: SizedBox(
-                  height: 4,
-                ),
-              )
-            ];
-          },
-          body: getTabBarView(),
-        ));
+    return ExtendedNestedScrollView(
+      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+        return [
+          SliverPersistentHeader(
+            delegate: MerchantHeaderDelegate(
+              minHeight: MediaQueryData.fromWindow(window).padding.top + 50,
+              maxHeight: 380,
+              minWidget: getSearch(),
+              maxWidget: getHeader(),
+            ),
+            pinned: true,
+          ),
+          SliverToBoxAdapter(
+            child: getSchoolElegant(),
+          ),
+          SliverToBoxAdapter(
+            child: getExcellentEnterprise(),
+          ),
+          SliverPersistentHeader(
+            delegate: CustomSliverDelegate(
+              minHeight: 44,
+              maxHeight: 44,
+              child: getTabBar(),
+            ),
+            pinned: true,
+          ),
+          const SliverToBoxAdapter(
+            child: SizedBox(
+              height: 4,
+            ),
+          )
+        ];
+      },
+      body: getTabBarView(),
+    );
   }
 
   Widget getSearch() {
@@ -215,176 +138,45 @@ class _TabHomeState extends State<TabHome>
       {"title": "安保业务", "icon": "assets/images/icon_action3.png"},
     ];
 
-    return Stack(
-      children: [
-        SizedBox(
-          height: 300,
-          child: Image.asset(
-            "assets/images/icon_home_head.png",
-            fit: BoxFit.cover,
-            height: 300,
-          ),
-        ),
-        /*
-        Container(
-          margin: EdgeInsets.only(
-              top: MediaQueryData.fromWindow(window).padding.top,
-              left: 12,
-              right: 12),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-              color: DSColors.white, borderRadius: BorderRadius.circular(20)),
-          child: Row(
-            children: [
-              Icon(
-                MyIcon.icon_search,
-                size: 15,
-                color: DSColors.black9,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                "请输入关键字",
-                style: TextStyle(color: DSColors.describe, fontSize: 12),
-              )
-            ],
-          ),
-        ),
-        */
-        Container(
-          height: 120,
-          margin: const EdgeInsets.only(top: 260, left: 12, right: 12),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8), color: DSColors.white),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: titles.asMap().keys.map((index) {
-              return InkWell(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      titles[index]["icon"].toString(),
-                      width: 46,
-                      fit: BoxFit.cover,
-                    ),
-                    // const SizedBox(height: 8),
-                    Text(
-                      titles[index]["title"].toString(),
-                      style: TextStyle(color: DSColors.title),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
-          ),
-        )
-      ],
-    );
-  }
-
-  Widget getSchoolElegant() {
     return Container(
-      height: 185,
-      margin: const EdgeInsets.only(top: 12, left: 12, right: 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: DSColors.white,
-      ),
-      child: Column(
+      color: DSColors.f8,
+      child: Stack(
         children: [
-          Container(
-            height: 63,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  DSColors.red1,
-                  Colors.white,
-                ],
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "学校风采",
-                      style: TextStyle(
-                          color: DSColors.title,
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    Text(
-                      "提高政治觉悟，激发爱国热情",
-                      style: TextStyle(color: DSColors.subTitle, fontSize: 12),
-                    ),
-                  ],
-                )),
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Image.asset(
-                      "assets/images/icon_tab_home_school.png",
-                      width: 55,
-                      height: 55,
-                      fit: BoxFit.cover,
-                    ),
-                    Text(
-                      "查看更多",
-                      style: TextStyle(color: DSColors.subTitle, fontSize: 13),
-                    )
-                  ],
-                )
-              ],
+          SizedBox(
+            height: 300,
+            child: Image.asset(
+              "assets/images/icon_home_head.png",
+              fit: BoxFit.cover,
+              height: 300,
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Wrap(
-                spacing: 8,
-                children: AppConfig.imageArray.asMap().keys.map((index) {
-                  return InkWell(
-                    child: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.network(
-                            AppConfig.imageArray[index],
-                            width: 110,
-                            height: 110,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        Positioned(
-                          left: 10,
-                          right: 10,
-                          bottom: 2,
-                          child: Row(
-                            children: [
-                              Flexible(
-                                  child: Text(
-                                "上海浦东新区民 办宏文学校",
-                                style: TextStyle(
-                                    color: DSColors.white, fontSize: 13),
-                                overflow: TextOverflow.ellipsis,
-                                maxLines: 1,
-                              ))
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
+            height: 120,
+            margin: const EdgeInsets.only(top: 260, left: 12, right: 12),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8), color: DSColors.white),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: titles.asMap().keys.map((index) {
+                return InkWell(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        titles[index]["icon"].toString(),
+                        width: 46,
+                        fit: BoxFit.cover,
+                      ),
+                      // const SizedBox(height: 8),
+                      Text(
+                        titles[index]["title"].toString(),
+                        style: TextStyle(color: DSColors.title),
+                      ),
+                    ],
+                  ),
+                );
+              }).toList(),
             ),
           )
         ],
@@ -392,110 +184,169 @@ class _TabHomeState extends State<TabHome>
     );
   }
 
-  Widget getExcellentEnterprise() {
+  /// 校园风采
+  Widget getSchoolElegant() {
     return Container(
-      height: 185,
-      margin: const EdgeInsets.all(12),
+      height: 170,
+      margin: const EdgeInsets.only(top: 12, left: 12, right: 12),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
         color: DSColors.white,
       ),
       child: Column(
         children: [
-          Container(
-            height: 63,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  DSColors.red1,
-                  Colors.white,
-                ],
+          Row(
+            children: [
+              const Icon(
+                Icons.star,
+                size: 25,
+                color: Colors.yellow,
               ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                    child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "优秀企业",
-                      style: TextStyle(
-                          color: DSColors.title,
-                          fontSize: 17,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    Text(
-                      "提高政治觉悟，激发爱国热情",
-                      style: TextStyle(color: DSColors.subTitle, fontSize: 12),
-                    ),
-                  ],
-                )),
-                Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Image.asset(
-                      "assets/images/icon_tab_home_company.png",
-                      width: 55,
-                      height: 55,
-                      fit: BoxFit.cover,
-                    ),
-                    Text(
-                      "查看更多",
-                      style: TextStyle(color: DSColors.subTitle, fontSize: 13),
-                    )
-                  ],
-                )
-              ],
-            ),
+              const SizedBox(width: 6),
+              Text(
+                "学校风采",
+                style: TextStyle(
+                    color: DSColors.title,
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold),
+              ),
+              Expanded(child: Container()),
+              InkWell(
+                onTap: toSchoolMore,
+                child: Text(
+                  "查看更多",
+                  style: TextStyle(color: DSColors.describe, fontSize: 13),
+                ),
+              )
+            ],
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Wrap(
-                spacing: 8,
-                children: AppConfig.imageArray.asMap().keys.map((index) {
-                  return InkWell(
-                    child: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.network(
-                            AppConfig.imageArray[index],
-                            width: 110,
-                            height: 110,
-                            fit: BoxFit.cover,
-                          ),
+          const SizedBox(height: 6),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Wrap(
+              spacing: 8,
+              children: AppConfig.imageArray.asMap().keys.map((index) {
+                return InkWell(
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.network(
+                          AppConfig.imageArray[index],
+                          width: 110,
+                          height: 110,
+                          fit: BoxFit.cover,
                         ),
-                        Positioned(
-                          left: 10,
-                          right: 10,
-                          bottom: 2,
-                          child: Row(
-                            children: [
-                              Flexible(
-                                  child: Text(
-                                "上海浦东新区民 办宏文学校",
-                                style: TextStyle(
-                                    color: DSColors.white, fontSize: 13),
-                                overflow: TextOverflow.ellipsis,
-                                maxLines: 1,
-                              ))
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
-                  );
-                }).toList(),
-              ),
+                      ),
+                      Positioned(
+                        left: 10,
+                        right: 10,
+                        bottom: 2,
+                        child: Row(
+                          children: [
+                            Flexible(
+                                child: Text(
+                              "上海浦东新区民 办宏文学校",
+                              style: TextStyle(
+                                  color: DSColors.white, fontSize: 13),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                            ))
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                );
+              }).toList(),
             ),
           )
+        ],
+      ),
+    );
+  }
+
+  /// 优秀企业
+  Widget getExcellentEnterprise() {
+    return Container(
+      margin: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(15),
+      decoration: const BoxDecoration(
+          image: DecorationImage(
+        image: AssetImage("assets/images/icon_home_company_bg.png"),
+      )),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                  child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "优秀企业盘点",
+                    style: TextStyle(
+                        color: DSColors.title,
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    "军纪如铁 | 纪律如刚",
+                    style: TextStyle(color: DSColors.subTitle, fontSize: 13),
+                  ),
+                ],
+              )),
+              InkWell(
+                onTap: toSchoolMore,
+                child: Text(
+                  "查看更多",
+                  style: TextStyle(color: DSColors.subTitle, fontSize: 13),
+                ),
+              )
+            ],
+          ),
+          const SizedBox(height: 10),
+          Column(
+            children: List.generate(3, (index) {
+              return InkWell(
+                onTap: () {
+                  toNewsDetail();
+                },
+                child: Container(
+                  height: 75,
+                  decoration: BoxDecoration(
+                      border: index != 2
+                          ? Border(
+                              bottom: BorderSide(
+                                  color: DSColors.divider, width: 0.5))
+                          : null),
+                  child: Row(
+                    children: [
+                      Image.network(
+                        AppConfig.squareImage,
+                        width: 70,
+                        height: 50,
+                        fit: BoxFit.cover,
+                      ),
+                      const SizedBox(width: 20),
+                      Expanded(
+                          child: Text(
+                        "广西广西深度拓展体验科技 有限公司",
+                        style: TextStyle(
+                            fontSize: 15,
+                            color: DSColors.title,
+                            fontWeight: FontWeight.bold),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                      )),
+                      const Icon(MyIcon.icon_arrow_right, size: 18),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
         ],
       ),
     );
@@ -574,8 +425,13 @@ class _TabHomeState extends State<TabHome>
       if (msgTypeList.isEmpty) {
         return Container();
       } else {
-        _tabController ??=
-            TabController(length: msgTypeList.length, vsync: this);
+        if (_tabController == null) {
+          _tabController =
+              TabController(length: msgTypeList.length, vsync: this);
+          _tabController!.addListener(() {
+            _tabIndex(_tabController!.index);
+          });
+        }
       }
       return TabBarView(
           controller: _tabController,
@@ -590,6 +446,15 @@ class _TabHomeState extends State<TabHome>
       index: index,
     );
   }
+
+  /// 更多学校
+  void toSchoolMore() {}
+
+  /// 更多企业
+  void toCompanyMore() {}
+
+  /// 跳转动态详情
+  void toNewsDetail() {}
 
   @override
   void detach() {}
@@ -613,7 +478,7 @@ class _NewsViewState extends State<NewsView> with KeepAliveParentDataMixin {
   final loaderController = LoaderController();
 
   Future<void> getData({bool isRefresh = false}) async {
-    await Future<dynamic>.delayed(const Duration(seconds: 10));
+    await Future<dynamic>.delayed(const Duration(seconds: 2));
 
     final list = <String>[];
     for (int i = 0; i < 15; i++) {
@@ -639,105 +504,73 @@ class _NewsViewState extends State<NewsView> with KeepAliveParentDataMixin {
 
   @override
   Widget build(BuildContext context) {
-    return MediaQuery.removePadding(
-      context: context,
-      removeTop: true,
-      removeBottom: true,
-      child: Loader(
-        controller: loaderController,
-        onLoad: getData,
-        child: Obx(() {
-          return ListView.builder(
+    return Obx(() {
+      return Container(
+        margin: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Loader(
+          controller: loaderController,
+          onLoad: getData,
+          child: ListView.builder(
               itemCount: dataList.length,
               itemBuilder: (BuildContext context, int index) {
                 return InkWell(
                   onTap: () {},
                   child: getItem(index),
                 );
-              });
-        }),
-      ),
-    );
+              }),
+        ),
+      );
+    });
   }
 
   Widget getItem(int index) {
     return Container(
-      margin: const EdgeInsets.only(top: 12),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
       decoration: BoxDecoration(
-        gradient: index == 0
-            ? LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  DSColors.f8,
-                  Colors.white,
-                ],
-              )
-            : null,
-        color: index == 0 ? null : DSColors.white,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "军训图片集锦（一）训练风采",
-            style: TextStyle(
-                color: DSColors.title,
-                fontSize: 16,
-                fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            "昨天14:02",
-            style: TextStyle(color: DSColors.describe, fontSize: 13),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                  child: Text(
-                "我们，或许曾是家养无忧的白菊，是父母掌中的宠儿，曾是校园争芳的花雏，是同学眼中佼佼者，但那都不重要了，重要的是，我们现在离乡背井",
-                style: TextStyle(color: DSColors.title, fontSize: 15),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ))
-            ],
-          ),
-          const SizedBox(height: 8),
-          LayoutBuilder(
-            builder: (BuildContext context, BoxConstraints constraints) {
-              final count = index % 9;
-              double spacing = 8;
-              double cellWidth = 0;
-              double cellHeight = 0;
-              if (count == 1) {
-                cellHeight = cellWidth / 2;
-              } else if (count == 2 || count == 4) {
-                cellWidth = (constraints.maxWidth - spacing) / 2;
-                cellHeight = cellWidth;
-              } else {
-                cellWidth = (constraints.maxWidth - 2 * spacing) / 3;
-                cellHeight = cellWidth;
-              }
-              return Wrap(
-                spacing: spacing,
-                runSpacing: spacing,
-                children: List.generate(count, (index) {
-                  return ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      AppConfig.squareImage,
-                      width: cellWidth,
-                      height: cellHeight,
-                      fit: BoxFit.cover,
+          color: DSColors.white,
+          border:
+              Border(bottom: BorderSide(width: 0.5, color: DSColors.divider))),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            Expanded(
+                child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        "国防教育的主要内容包括国防 理论、国防精神、国防知识...",
+                        style: TextStyle(
+                            color: DSColors.title,
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                  );
-                }),
-              );
-            },
-          ),
-        ],
+                  ],
+                ),
+                Text(
+                  "2021-12-30 20:56",
+                  style: TextStyle(color: DSColors.describe, fontSize: 13),
+                )
+              ],
+            )),
+            const SizedBox(width: 22),
+            Image.network(
+              AppConfig.squareImage,
+              width: 110,
+              height: 80,
+              fit: BoxFit.cover,
+            )
+          ],
+        ),
       ),
     );
   }

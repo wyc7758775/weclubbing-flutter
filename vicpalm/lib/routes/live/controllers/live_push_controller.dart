@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:typed_data';
+import 'package:flutter_sound_lite/flutter_sound.dart';
+import 'package:logger/logger.dart' as logger;
 
 import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orientation.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -140,19 +143,26 @@ class LivePushController extends GetxController
       }
     });
     //监听红包推送  sid唯一 与上一次不一样才处理 置空商品
-    // var sid = 0;
-    // _socketController.onFileFromGroup((old, next, json) {
-    //   if (next.textData != null && next.sid != sid) {
-    //     sid = next.sid ?? 0;
-    //     try {
-    //
-    //     } on Exception catch (e) {
-    //       Logger().debug(
-    //           "LivePushGetFileListItem().fromJson(next.textData!) error",
-    //           error: e);
-    //     }
-    //   }
-    // });
+    var sid = 0;
+    _socketController.onGiftFromGroup((old, next, json) {
+      if (next.textData != null && next.sid != sid) {
+        sid = next.sid ?? 0;
+        try {
+          if (next.textData!['giftPrice'] != null) {
+            if (next.textData!['giftPrice'] == 188) {
+              _liveRedEnvelopeAnimationStr(
+                  'assets/images/live/redpaper/red_paper1-%s.png');
+            }
+            if (next.textData!['giftPrice'] == 888) {
+              _liveRedEnvelopeAnimationStr(
+                  'assets/images/live/redpaper/red_paper5-%s.png');
+            }
+          }
+        } on Exception catch (e) {
+          Logger().debug("onGiftFromGroup error", error: e);
+        }
+      }
+    });
     // 开启socket
     _socketController.start();
 
@@ -324,6 +334,15 @@ class LivePushController extends GetxController
 
   set liveMessageText(String value) {
     _liveMessageText(value);
+  }
+
+  /// 直播间红包动画
+  final _liveRedEnvelopeAnimationStr = ''.obs;
+
+  String get liveRedEnvelopeAnimationStr => _liveRedEnvelopeAnimationStr.value;
+
+  set liveRedEnvelopeAnimationStr(String value) {
+    _liveRedEnvelopeAnimationStr(value);
   }
 
   /// 推送文件点击事件
@@ -1058,6 +1077,73 @@ class LivePushController extends GetxController
     } catch (error, stackTrace) {
       Logger().debug(
         'setRecordingSetPlay',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 语音播放控制器
+  FlutterSoundPlayer? voicePlayer =
+      FlutterSoundPlayer(logLevel: logger.Level.nothing);
+
+  /// 语音录制控制器
+  FlutterSoundRecorder? voiceRecorder =
+      FlutterSoundRecorder(logLevel: logger.Level.nothing);
+
+  /// 语音播放控制器是否初始化
+  bool get isVoicePlayerInit => _isVoicePlayerInit.value;
+  final _isVoicePlayerInit = false.obs;
+
+  /// 语音录制控制器是否初始化
+  bool get isVoiceRecorderInit => _isVoiceRecorderInit.value;
+  final _isVoiceRecorderInit = false.obs;
+
+  /// 音频格式
+  final _voiceCodec = Codec.aacADTS;
+
+  /// 开始播放语音
+  Future<Duration?> startPlayVoice({
+    String? localPath,
+    String? remotePath,
+    TWhenFinished? whenFinished,
+  }) async {
+    /// TODO 请求系统权限
+    if (_isVoicePlayerInit.value) {
+      try {
+        if (!voicePlayer!.isStopped) {
+          await stopPlayVoice();
+        }
+        Uint8List? _data;
+        if (localPath != null) {
+          final _file = File(localPath);
+          if (await _file.exists()) {
+            _data = await _file.readAsBytes();
+          }
+        }
+        return voicePlayer!.startPlayer(
+          fromURI: _data != null && _data.isNotEmpty ? null : remotePath,
+          fromDataBuffer: _data,
+          codec: _voiceCodec,
+          whenFinished: whenFinished,
+        );
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'startPlayVoice',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+  }
+
+  /// 停止播放语音
+  Future<void> stopPlayVoice() async {
+    try {
+      return voicePlayer!.stopPlayer();
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'stopPlayVoice',
         error: error,
         stackTrace: stackTrace,
       );

@@ -31,11 +31,16 @@ class ChooseCouponItem extends StatefulWidget {
 class _ChooseCouponItemState extends State<ChooseCouponItem> {
   ///  控制器
   final controller = Get.find<ChooseCouponController>();
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     var item = widget.item;
-    // var index = widget.index;
+
     ///  优惠金额
     var count = '';
     switch (item.typeCode) {
@@ -49,6 +54,7 @@ class _ChooseCouponItemState extends State<ChooseCouponItem> {
         count = item.cashAmountYuan.toString();
         break;
     }
+
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: Stack(
@@ -58,6 +64,18 @@ class _ChooseCouponItemState extends State<ChooseCouponItem> {
             "assets/images/membercard/coupon_item_bg@3x.png",
             height: 128,
           ),
+
+          ///  推荐使用
+          if (item.recommendUse == "1")
+            Positioned(
+              top: 0,
+              left: 0,
+              child: DSImage.asset(
+                "assets/images/membercard/recommend@3x.png",
+                height: 16,
+                width: 38,
+              ),
+            ),
           // 内容
           DSTouchable(
             onPress: () {

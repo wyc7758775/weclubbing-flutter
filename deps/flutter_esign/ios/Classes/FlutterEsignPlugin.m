@@ -1,38 +1,28 @@
 #import "FlutterEsignPlugin.h"
 
-@interface FlutterEsignPlugin () <EsignProtocol> {
-	UIViewController *_viewController;
-}
-
-@end
-
 @implementation FlutterEsignPlugin
 
 FlutterMethodChannel *channel = nil;
-
-- (instancetype)initWithViewController:(UIViewController *)viewController {
-	self = [super init];
-	if (self) {
-		_viewController = viewController;
-	}
-	return self;
-}
 
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar>*)registrar {
 	channel = [FlutterMethodChannel
 	           methodChannelWithName:@"flutter_esign"
 	           binaryMessenger:[registrar messenger]];
-	UIViewController *viewController = [UIApplication sharedApplication].delegate.window.rootViewController;
-	FlutterEsignPlugin* instance = [[FlutterEsignPlugin alloc] initWithViewController:viewController];
+	FlutterEsignPlugin *instance = [[FlutterEsignPlugin alloc] init];
 	[registrar addMethodCallDelegate:instance channel:channel];
 }
 
 - (void)handleMethodCall:(FlutterMethodCall*)call result:(FlutterResult)result {
-	if ([@"init" isEqualToString:call.method]) {
-		result(nil);
-	} else if ([@"startH5" isEqualToString:call.method]) {
+	if ([@"sign" isEqualToString:call.method]) {
 		NSString* url = call.arguments[@"url"];
-		[EsignSDK esignCtrlWithUrl:url ctrl:_viewController esignProtocol:self];
+		UIViewController *viewController = [UIApplication sharedApplication].keyWindow.rootViewController;
+		FlutterEsignViewController *ctrl = [[FlutterEsignViewController alloc] init];
+		ctrl.modalPresentationStyle = UIModalPresentationFullScreen;
+		ctrl.realnameUrl = url;
+        UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:ctrl];
+        nav.navigationBar.barTintColor = [UIColor whiteColor];
+        nav.modalPresentationStyle = UIModalPresentationFullScreen;
+		[viewController presentViewController:nav animated:YES completion:nil];
 		result(nil);
 	} else {
 		result(FlutterMethodNotImplemented);

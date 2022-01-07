@@ -24,6 +24,9 @@ class MyIcon {
   static const IconData icon_eyes_outline =
       IconData(0xe851, fontFamily: 'MyIcon');
 
+  static const IconData icon_eyes_shut_outline =
+      IconData(0xe86e, fontFamily: 'MyIcon');
+
   static const IconData icon_contacts_outline =
       IconData(0xe847, fontFamily: 'MyIcon');
 

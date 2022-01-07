@@ -232,6 +232,7 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
                       ),
                     ],
                   ),
+                  const SizedBox(height: 40),
                 ],
               ),
             ),

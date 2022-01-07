@@ -26,6 +26,16 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
+			<string>com.vicpalm.weclubbing</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>esign</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
 			<string>weixin</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
@@ -41,6 +51,7 @@
 	<string></string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
+		<string>esign</string>
 		<string>weixin</string>
 		<string>weixinULAPI</string>
 		<string>iosamap</string>

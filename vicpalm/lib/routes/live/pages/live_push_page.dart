@@ -2,11 +2,13 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_red_envelope_animation.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_buttom_widgets.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_head_widgets.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_left_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_right_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_start_widgets.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_red_envelope_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:tx_lite_av_sdk/tx_lite_av_sdk.dart';
@@ -43,6 +45,7 @@ class LivePushPage extends GetView<LivePushController> {
             const LivePushBottomWidgets(),
             LivePushRightWidget(),
             LivePushLeftWidget(),
+            const LiveRedEnvelopeWidgets(),
           ],
         ),
       ),

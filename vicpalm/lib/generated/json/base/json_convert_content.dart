@@ -231,8 +231,11 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_
 import 'package:com_weclubbing_vicpalm/generated/json/member_card_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pre_charge_helper.dart';
+<<<<<<< HEAD
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge_type.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pre_charge_type_helper.dart';
+=======
+>>>>>>> ae139efa92365afcd63aa9e513dfdeb83011a071
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/recharge_cpopon_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/recharge_cpopon_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
@@ -1309,8 +1312,11 @@ class JsonConvert<T> {
       case PreChargeListValue:
         return preChargeListValueFromJson(data as PreChargeListValue, json)
             as T;
+<<<<<<< HEAD
       case PreChargeType:
         return preChargeTypeFromJson(data as PreChargeType, json) as T;
+=======
+>>>>>>> ae139efa92365afcd63aa9e513dfdeb83011a071
       case RechargeCpoponListEntity:
         return rechargeCpoponListEntityFromJson(
             data as RechargeCpoponListEntity, json) as T;
@@ -3164,8 +3170,11 @@ class JsonConvert<T> {
         return preChargeListToJson(data as PreChargeList);
       case PreChargeListValue:
         return preChargeListValueToJson(data as PreChargeListValue);
+<<<<<<< HEAD
       case PreChargeType:
         return preChargeTypeToJson(data as PreChargeType);
+=======
+>>>>>>> ae139efa92365afcd63aa9e513dfdeb83011a071
       case RechargeCpoponListEntity:
         return rechargeCpoponListEntityToJson(data as RechargeCpoponListEntity);
       case RecordListEntity:
@@ -5034,9 +5043,12 @@ class JsonConvert<T> {
     if (type == (PreChargeListValue).toString()) {
       return PreChargeListValue().fromJson(json);
     }
+<<<<<<< HEAD
     if (type == (PreChargeType).toString()) {
       return PreChargeType().fromJson(json);
     }
+=======
+>>>>>>> ae139efa92365afcd63aa9e513dfdeb83011a071
     if (type == (RechargeCpoponListEntity).toString()) {
       return RechargeCpoponListEntity().fromJson(json);
     }
@@ -7889,11 +7901,14 @@ class JsonConvert<T> {
           .map<PreChargeListValue>((e) => PreChargeListValue().fromJson(e))
           .toList() as M;
     }
+<<<<<<< HEAD
     if (<PreChargeType>[] is M) {
       return data
           .map<PreChargeType>((e) => PreChargeType().fromJson(e))
           .toList() as M;
     }
+=======
+>>>>>>> ae139efa92365afcd63aa9e513dfdeb83011a071
     if (<RechargeCpoponListEntity>[] is M) {
       return data
           .map<RechargeCpoponListEntity>(

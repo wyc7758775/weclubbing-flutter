@@ -6,7 +6,7 @@ import 'package:dio/dio.dart';
 
 // import 'package:military_training/commons/get_x/get_x.dart';
 
-// import 'package:military_training/routes/sign/controllers/sign_controller.dart';
+// import 'package:military_training/routes/sign/controllers/registration_form_controller.dart';
 // import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 权限拦截器

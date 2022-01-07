@@ -28,7 +28,11 @@ class ChooseCouponPage extends StatelessWidget {
   // 商品优惠券时要传
   // "type"
 
+  /// 控制器
   final controller = Get.find<ChooseCouponController>();
+
+  ///  列表控制器
+  final listController = DSListController<CouponList>();
 
   @override
   Widget build(BuildContext context) {
@@ -47,17 +51,20 @@ class ChooseCouponPage extends StatelessWidget {
   ///  body
   Widget body() {
     return (Get.parameters["type"] == "1")
-        ? DSList<CouponList>.list(requestNetworkData: (int index) async {
-            final result = await controller.getPreCharge(
-                storeCode: Get.parameters["storeCode"] ?? "");
-            return DSListRequestNetworkResult<CouponList>(
-                data: result, noMore: true);
-          }, itemBuilder: (CouponList item, int index) {
-            return ChooseCouponItem(
-              item: item,
-              index: index,
-            );
-          })
+        ? DSList<CouponList>.list(
+            listController: listController,
+            requestNetworkData: (int index) async {
+              final result = await controller.getPreCharge(
+                  storeCode: Get.parameters["storeCode"] ?? "");
+              return DSListRequestNetworkResult<CouponList>(
+                  data: result, noMore: true);
+            },
+            itemBuilder: (CouponList item, int index) {
+              return ChooseCouponItem(
+                item: item,
+                index: index,
+              );
+            })
         : const Text("type else");
   }
 
@@ -72,13 +79,43 @@ class ChooseCouponPage extends StatelessWidget {
           const SizedBox(width: 12),
           Text("赠送", style: Get.context!.t14.color_858c96(Get.context!)),
           Text("¥", style: Get.context!.t12.color_2e6dff(Get.context!)),
-          Text("0", style: Get.context!.t14.color_2e6dff(Get.context!)),
+          Obx(() {
+            if (controller.userChoose >= 0) {
+              ///  优惠金额
+              var count = '';
+              var item = controller.couponList[controller.userChoose];
+              switch (item.typeCode) {
+                case "full_reduction_coupon":
+                  count = item.rebatePriceYuan.toString();
+                  break;
+                case "pre_charge_coupon":
+                  count = item.rebatePriceYuan.toString();
+                  break;
+                case "cash_coupon":
+                  count = item.cashAmountYuan.toString();
+                  break;
+              }
+              return Text(count,
+                  style: Get.context!.t14.color_2e6dff(Get.context!));
+            } else {
+              return Text("0",
+                  style: Get.context!.t14.color_2e6dff(Get.context!));
+            }
+          }),
           Expanded(child: Container()),
-          Text("已选0张券", style: Get.context!.t12.color_858c96(Get.context!)),
+          Obx(
+            () => controller.userChoose >= 0
+                ? Text("已选1张券",
+                    style: Get.context!.t12.color_858c96(Get.context!))
+                : Text("已选0张券",
+                    style: Get.context!.t12.color_858c96(Get.context!)),
+          ),
           const SizedBox(width: 12),
           DSTouchable(
             onPress: () {
               //  确定
+              Get.back<dynamic>(
+                  result: controller.couponList[controller.userChoose]);
             },
             child: Container(
               height: 36,

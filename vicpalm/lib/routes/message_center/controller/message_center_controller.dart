@@ -111,7 +111,7 @@ class MessageCenterController extends GetxController with MessageCenterService {
   void refreshData(int permission) async {
     pageIndex = 1;
     final result = await getMessageList(
-        index: pageIndex + 1,
+        index: pageIndex,
         limit: limit,
         roles: role,
         types: type,
@@ -128,7 +128,7 @@ class MessageCenterController extends GetxController with MessageCenterService {
   ///加载下一页,permission 页面传进来的
   void loadMoreData(int permission) async {
     final result = await getMessageList(
-        index: pageIndex,
+        index: pageIndex + 1,
         limit: limit,
         roles: role,
         types: type,
@@ -144,9 +144,11 @@ class MessageCenterController extends GetxController with MessageCenterService {
   }
 
   ///页面路由
-  void pageRouter(MessageType type, MessageCenterList entity) {
+  String pageRouter(MessageType type, MessageCenterList entity) {
     dynamic json = jsonDecode(entity.json ?? "");
     final typeData = entity.type; //细化的消息类型
+
+    String pageKey = "";
 
     switch (type) {
       case MessageType.merchant:
@@ -233,6 +235,7 @@ class MessageCenterController extends GetxController with MessageCenterService {
         } else if (typeData == 'type_income') {}
         break;
     }
+    return pageKey;
   }
 
   ///跳转参数

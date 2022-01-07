@@ -5,6 +5,17 @@ class ShareSettleExclusiveEntity {
     this.promoterCode,
     this.userId,
     this.merchantType = "pbc",
+    this.company,
+    this.lat,
+    this.lng,
+    this.addr,
+    this.phone,
+    this.userName,
+    this.headimg,
+    this.wechatCode,
+    this.position,
+    this.tagCode,
+    this.tagName,
   })  : assert(promoterCode != null && promoterCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
 

@@ -8,8 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_r
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -158,7 +158,10 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
 
   ///去地址管理
   void toReceivingAddressPage() {
-    Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
+    Get.toNamed<dynamic>(
+      AddressPageKeys.receivingAddressPage,
+      parameters: {"needBack": "false"},
+    );
   }
 
   /// 收藏
