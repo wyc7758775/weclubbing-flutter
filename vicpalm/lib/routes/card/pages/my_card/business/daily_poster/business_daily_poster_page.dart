@@ -10,7 +10,6 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/deily_poster_bindings.dart';
@@ -41,16 +40,26 @@ class _BusinessDailyPosterPageState extends State<BusinessDailyPosterPage> {
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
         child: DSList<DailyPosterListEntity>.waterfallFlow(
-          padding: EdgeInsets.only(top: context.wbSize.s12),
+          padding: EdgeInsets.only(
+            top: context.wbSize.s12,
+          ),
           waterfallFlowCrossAxisCount: 2,
           waterfallFlowMainAxisSpacing: context.wbSize.s12,
           waterfallFlowCrossAxisSpacing: context.wbSize.s12,
           requestNetworkData: (int index) async =>
-              _dailyPosterController.getDailyPosterApi(index),
+              _dailyPosterController.getDailyPosterApi(
+            index,
+          ),
           itemBuilder: _itemBuilder,
+          frameRendering: true,
+          frameRenderingPlaceholderBuilder: _placeholderBuilder,
         ),
       ),
     );
+  }
+
+  Widget _placeholderBuilder(DailyPosterListEntity item, int index) {
+    return const SizedBox();
   }
 
   Widget _itemBuilder(DailyPosterListEntity item, int index) {

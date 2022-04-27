@@ -13,7 +13,6 @@ import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popu
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';

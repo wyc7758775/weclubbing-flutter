@@ -58,19 +58,23 @@ class _OrderListPayState extends State<OrderListPay>
     return Column(
       children: [
         Expanded(
-            child: DSList<OrderInfoEntity>.list(
-          listController: payGoodSListController,
-          padding: EdgeInsets.symmetric(
-            horizontal: context.wbSize.s12,
-            vertical: context.wbSize.s12,
+          child: DSList<OrderInfoEntity>.list(
+            listController: payGoodSListController,
+            padding: EdgeInsets.symmetric(
+              horizontal: context.wbSize.s12,
+              vertical: context.wbSize.s12,
+            ),
+            frameRendering: true,
+            requestNetworkData: (int index) async => _orderController.getList(
+              index,
+              widget.orderBelongToType,
+              OrderStatusType.pay,
+            ),
+            itemBuilder: _itemBuilder,
+            frameRenderingPlaceholderBuilder: _placeholderBuilder,
           ),
-          frameRendering: true,
-          requestNetworkData: (int index) async => _orderController.getList(
-              index, widget.orderBelongToType, OrderStatusType.pay),
-          itemBuilder: _itemBuilder,
-          frameRenderingPlaceholderBuilder: _placeholderBuilder,
-        )),
-        _buildBatchPay(context)
+        ),
+        _buildBatchPay(context),
       ],
     );
   }
@@ -92,10 +96,11 @@ class _OrderListPayState extends State<OrderListPay>
         );
       },
       child: OrderItem(
-          order: item,
-          isShowRadio: widget.orderBelongToType == OrderBelongToType.user,
-          listController: payGoodSListController,
-          orderBelongTo: widget.orderBelongToType),
+        order: item,
+        isShowRadio: widget.orderBelongToType == OrderBelongToType.user,
+        listController: payGoodSListController,
+        orderBelongTo: widget.orderBelongToType,
+      ),
     );
   }
 

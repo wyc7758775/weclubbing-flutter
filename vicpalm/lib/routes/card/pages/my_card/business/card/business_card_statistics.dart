@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/widgets/animated_card/index.dart';
 import 'package:com_weclubbing_vicpalm/widgets/animated_digit/abunated_digit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -25,38 +26,53 @@ class _BusinessCardStatisticsState extends State<BusinessCardStatistics>
   late AnimatedSwitchController secondAnimationSwitchController =
       AnimatedSwitchController();
 
+  ///
+  late InfiniteCardController _controller;
+
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance!.addPostFrameCallback((_) => {startAnimation()});
+    // SchedulerBinding.instance!.addPostFrameCallback((_) => {startAnimation()});
+    _controller = InfiniteCardController(
+      itemCount: 2,
+      itemBuilder: _itemBuilder,
+    );
   }
 
-  void startAnimation() async {
-    if (oneAnimationSwitchController.startAnimation != null &&
-        secondAnimationSwitchController.startAnimation != null) {
-      oneAnimationSwitchController.startAnimation!();
-      await Future<dynamic>.delayed(const Duration(seconds: 5));
-      secondAnimationSwitchController.startAnimation!();
-    }
+  List<Widget> _itemBuilder() {
+    return [
+      Container(
+        width: 343,
+        height: 80,
+        color: Colors.red,
+      ),
+      Container(
+        width: 343,
+        height: 80,
+        color: Colors.green,
+      ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Stack(
-          children: [
-            AnimatedSwitchWidget(
-              controller: oneAnimationSwitchController,
-            ),
-            AnimatedSwitchWidget(
-              controller: secondAnimationSwitchController,
-              titles: const ['总销售额', '总销售单量'],
-            ),
-          ],
-        ),
+        // Stack(
+        //   children: [
+        //     AnimatedSwitchWidget(
+        //       controller: secondAnimationSwitchController,
+        //       titles: const ['总销售额', '总销售单量'],
+        //     ),
+        //   ],
+        // ),
         SizedBox(
           height: context.wbSize.s12,
+        ),
+        InfiniteCards(
+          controller: _controller,
+          width: 343,
+          height: 100,
         ),
       ],
     );

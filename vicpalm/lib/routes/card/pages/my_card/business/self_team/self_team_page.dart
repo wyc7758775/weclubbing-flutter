@@ -78,6 +78,16 @@ class _SelfTeamPageState extends State<SelfTeamPage>
     return PageWidget(
       backgroundColor: context.color_f8f8f8,
       titleLabel: 'my_team'.tr,
+      action: [
+        DSTouchable(
+          onPress: _selfTeamController.handleAction,
+          child: Icon(
+            WBIcons.icon_circle_other_features_outline,
+            color: context.color_27292b,
+            size: context.wbSize.iconSize24,
+          ),
+        ),
+      ],
       body: _buildContainer(context),
     );
   }

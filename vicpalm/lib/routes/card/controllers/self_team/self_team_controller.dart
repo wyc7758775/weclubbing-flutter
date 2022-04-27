@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_t
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/sell_by_self_team_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 
 /// 我的团队控制器
 class SelfTeamController extends GetxController with BusinessCardService {
@@ -235,6 +236,26 @@ class SelfTeamController extends GetxController with BusinessCardService {
         userCode: props.userCode,
         index: index,
       ),
+    );
+  }
+
+  /// 我的团队更多的操作
+  void handleAction() {
+    DSActionSheet.show(
+      actions: <DSActionSheetItem>[
+        const DSActionSheetItem(
+          name: '删除合伙人',
+        ),
+        const DSActionSheetItem(
+          name: '降级为共享合伙人',
+        ),
+      ],
+      onSelect: (item, index) async {
+        if (index == 0) {
+        } else if (index == 1) {}
+      },
+      cancelText: 'cancel'.tr,
+      fullWidth: true,
     );
   }
 }

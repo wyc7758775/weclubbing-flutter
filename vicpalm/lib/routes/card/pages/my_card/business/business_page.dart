@@ -24,6 +24,7 @@ import 'card/business_card_live.dart';
 import 'card/business_card_news.dart';
 import 'card/business_card_preview.dart';
 import 'card/business_card_sign.dart';
+import 'card/business_card_statistics.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -267,7 +268,7 @@ class _BusinessPageState extends State<BusinessPage>
             BusinessCardFunctions(
               editCallBack: widget.editCallBack,
             ),
-            // const BusinessCardStatistics(),
+            BusinessCardStatistics(),
             BusinessCardSign(),
             // BusinessCardMap(),
             BusinessCardCopartner(),
